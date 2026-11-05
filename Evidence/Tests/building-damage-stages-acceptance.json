@@ -1,0 +1,76 @@
+{
+  "recorded_utc": "2026-11-02T21:08:24.097158+00:00",
+  "passed": true,
+  "scope": "Requested 1080p windowed startup and health-derived progressive Cryo Farm damage in shared real-game package; not native parity or full game completion",
+  "inner_exe_sha256": "5182a2e42f5447da15d6054eef5952c4a192949b3363e3fe3287fbe2e8843e1b",
+  "identical_runtime_files": 28,
+  "executed": {
+    "editor": "PASS 19.27s",
+    "package": "PASS 80.70s; interrupted previous cook replaced, material-error gate passed",
+    "building_damage_helper": "PASS thresholds, construction exclusion, finite guards, 0/2/4/7/9 detached counts",
+    "strict_structure_combat": "PASS; Evidence/Tests/structure-combat.log",
+    "WindowTest": {
+      "passed": true,
+      "width": 1920,
+      "height": 1080,
+      "windowed": true,
+      "explicit_resolution_flags": false
+    },
+    "BuildingTest": {
+      "passed": true,
+      "placement": true,
+      "builder_construction": true,
+      "demolition": true,
+      "enemy_building_combat": true,
+      "damage_stages_25_50_75": true,
+      "viewport_width": 1920,
+      "viewport_height": 1080,
+      "save_replay": true,
+      "scope": "Placement and explicit building attacks/demolition; weapon balance, full fracture, refunds and native parity remain unfinished"
+    },
+    "ControlsTest": {
+      "passed": true,
+      "selection": true,
+      "orders": true,
+      "layers": 3,
+      "save_load": true,
+      "batched_modifiers": true,
+      "camera_rotation": true,
+      "world_objects": 7,
+      "same_type_selection": true,
+      "stop_button": true,
+      "scope": "Packaged input handlers and PlayerController event-stack checks; OS mouse orbit delivery separate; native gameplay/art fidelity remains incomplete"
+    }
+  },
+  "runtime_captures_inspected": [
+    "Evidence/Runs/building/building_damage_25.png",
+    "Evidence/Runs/building/building_damage_50.png",
+    "Evidence/Runs/building/building_damage_75.png"
+  ],
+  "presentation": {
+    "thresholds_damage_percent": [
+      25,
+      50,
+      75
+    ],
+    "detached_components": [
+      2,
+      4,
+      7
+    ],
+    "death_components": 9,
+    "health_driven": true,
+    "new_construction_excluded": true,
+    "save": "Logical health persisted; physical poses reconstructed rather than exact rigid-body persistence"
+  },
+  "delivery": "Candidate/Main/Demo same runtime hashes; Saved excluded from sync; only requested resolution/window-position/mode keys updated in existing Main/Demo settings",
+  "limits": [
+    "Detailed progressive breakup currently Cryo Farm only; city scenery is not destructible",
+    "Visual damage stages are presentation choices, not recovered native component damage mechanics",
+    "Other native unit/building/combat systems, production, missions, AI and full multiplayer remain incomplete",
+    "CombinedTest/WorldTest not rerun for this presentation/window-only revision"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine runtime captures inspected; no new FPS benchmark or director final art approval",
+  "vm": "No VM operations or original payload access; previously recorded authenticated-guest blocker unchanged",
+  "next": "3A.2 construction cancellation/refund/workforce lifecycle, then energy infrastructure and factory production"
+}

@@ -1,0 +1,449 @@
+{
+  "passed": true,
+  "opaque_mesh_materials_valid": true,
+  "nanite_normal_precision": 12,
+  "fallback_relative_error": 0.15,
+  "meshes": [
+    {
+      "style": "RimTech",
+      "part": "Torso",
+      "bounds_error_cm": 5.7220458984375e-06,
+      "source_sha256": "36875c8b6356eace1605b2b1a3c16740f15732463f4f9c1678f29f8c0559839e",
+      "triangles": 125730,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Arm_L",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "65feeb2ae3857f7440635ae974279aa4144534bbe19193d6010e24c398009f6e",
+      "triangles": 52732,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Arm_R",
+      "bounds_error_cm": 2.86102294921875e-06,
+      "source_sha256": "02ce7195e6df89f9231606237470e75597ff88992c4de46b312f62ac07d68adb",
+      "triangles": 52732,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_L",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "b41b52731321f2edfc5dbbe2e469575160c9bde0a23a6a0d2a19c0ae07c8cc5f",
+      "triangles": 59156,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_R",
+      "bounds_error_cm": 1.430511474609375e-05,
+      "source_sha256": "dc62072fcb3cd24b6b997f219a87c91fa12ab66a39d2519f78b00a487f623493",
+      "triangles": 74160,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Pelvis",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "d3c80ed2bd2e48be256a8fa6c0fb7fbd68780f90436980ddcf931a044f082b6a",
+      "triangles": 50392,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Thigh_L",
+      "bounds_error_cm": 1.3113021850585938e-06,
+      "source_sha256": "e30a505070d85284c4835dde5e57eea9992b4c54540ce7d999c9eb7edc099aa1",
+      "triangles": 49096,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Thigh_R",
+      "bounds_error_cm": 1.3113021850585938e-06,
+      "source_sha256": "52b2eb16e2b1c022e88ca1b20e7393b8d6cc815fb6eae540ed7d5d2070622d56",
+      "triangles": 49096,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Shin_L",
+      "bounds_error_cm": 2.6226043701171875e-06,
+      "source_sha256": "dc5f0a40eac2f97aa1d5c4d058afc4a77970851b7336df15f8d406d0867ac2ed",
+      "triangles": 82920,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Shin_R",
+      "bounds_error_cm": 1.430511474609375e-06,
+      "source_sha256": "48a4e7fafb55c6bd1008e8d5d11c18da2be9352c6afe1fdd0719ead0e5e6052b",
+      "triangles": 82920,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Foot_L",
+      "bounds_error_cm": 9.5367431640625e-07,
+      "source_sha256": "43c0cafc32d33097f0482f4bd528d4ebb5afba26f658d133b98adfa75f0f0d5b",
+      "triangles": 14796,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Foot_R",
+      "bounds_error_cm": 9.5367431640625e-07,
+      "source_sha256": "316d9977b13b713b5352da24fc290fd891df1612ee6e3a9d9c6fc3e7b505af88",
+      "triangles": 14796,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Shield",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "c6d8e67afab07096c5569ca209268febfc7f10e839a83671425a772bd1cba76b",
+      "triangles": 35742,
+      "lods": 4,
+      "nanite": false
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_L_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "b592a383b82fe4c5675604757dccab0ebb5f51b0da1aab41cd57d13537e868a8",
+      "triangles": 59156,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_L_Ranged",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "32d111b0a501d51db868eb869c244a42c676dc95e508486053c90869bbc75e29",
+      "triangles": 57546,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_R_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "be01052fade32f00848d5bf686958255798109d3c87608d91e142c9e98bc071d",
+      "triangles": 59156,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "RimTech",
+      "part": "Forearm_R_Ranged",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "d530df20da662e5c461591f0bd893f6c23831fbc57f3eaa3b2d3c2d9bfe87ec4",
+      "triangles": 57546,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Torso",
+      "bounds_error_cm": 5.7220458984375e-06,
+      "source_sha256": "8fc8dc94cadbbf1b97e38359d7127fa13ed138ef9504b562e119920659ee080b",
+      "triangles": 127498,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Arm_L",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "7355705f2253c5531e270af2ef1697c03db839bc615967f25731c6bdc1a68588",
+      "triangles": 56722,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Arm_R",
+      "bounds_error_cm": 2.86102294921875e-06,
+      "source_sha256": "876b6311eeb7b7cdd0c25f275d953fc1b3fb943d663c36979fb5a13bf017efa6",
+      "triangles": 56722,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_L",
+      "bounds_error_cm": 7.62939453125e-06,
+      "source_sha256": "22ceeca5cf2f3b73ec76247f8f3466a0c44bdc9eac0827e9b3fe2262ea52dcaa",
+      "triangles": 89384,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_R",
+      "bounds_error_cm": 7.62939453125e-06,
+      "source_sha256": "0e6a90eee7abd406b07d1084ab93b59b2bc90b8b89dede38fc1ba21a8026c6a1",
+      "triangles": 89384,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Pelvis",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "6daac209f87c0ee58bf5b0853ec3bf0ed12a75ac9f6a40172f7aef68b1e701e7",
+      "triangles": 50392,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Thigh_L",
+      "bounds_error_cm": 4.76837158203125e-06,
+      "source_sha256": "0639c6eb8eb59f1c1ff03254e4534780d62f5cfcec2846cd76ef342c93d864f5",
+      "triangles": 49096,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Thigh_R",
+      "bounds_error_cm": 4.76837158203125e-06,
+      "source_sha256": "c12d57cf450c820e90dbdb99613c375773f041e197ecfa5b94a2ea5e478fd203",
+      "triangles": 49096,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Shin_L",
+      "bounds_error_cm": 4.76837158203125e-06,
+      "source_sha256": "812a2c817cb848c260ca5c2493906ac4c19073a3e68885f8e99887ea2cec6cdd",
+      "triangles": 84372,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Shin_R",
+      "bounds_error_cm": 4.76837158203125e-06,
+      "source_sha256": "4f35aed740fd32760c8dcf73b6228eb53e4656c2cf80f350d30964bb1e4ceac8",
+      "triangles": 84372,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Foot_L",
+      "bounds_error_cm": 9.5367431640625e-07,
+      "source_sha256": "d86e751767289374de789eb4df8b994478ebfe856a7d58a53ee41775fd7aaec8",
+      "triangles": 14796,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Foot_R",
+      "bounds_error_cm": 9.5367431640625e-07,
+      "source_sha256": "706f039b70aab76a31869a48eb04c15a7238732b8e4af78b5ed91f362442b773",
+      "triangles": 14796,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_L_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "73899da96625dbe6b581d0fd20329ba9057c9cbcc0fe4ea46120f401f7cf3d08",
+      "triangles": 66456,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_L_Ranged",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "bbfbed47148630c605383f75a0b20a5ca4e3e31c49e01a5b90a6bc92fbb83cab",
+      "triangles": 60710,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_R_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "dd31d89e8cac13b2fff8400ac468bc13ed0cef957602e36ce882648f040b9ab4",
+      "triangles": 66456,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "MilAgro",
+      "part": "Forearm_R_Ranged",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "5c0b1f3f232d21bbf428a2ebbdf54362b13b069eebdfa9cf5b98166422a04925",
+      "triangles": 60710,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Torso",
+      "bounds_error_cm": 5.7220458984375e-06,
+      "source_sha256": "4fcdd33964d07857c5a847bddb2606325b11650e3a6efa2b0df05e1da885da22",
+      "triangles": 94872,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Arm_L",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "11a4b54131fb3d2e0916448dddc1b8e5b2b4e6f9cfe56e053522876c51ffa761",
+      "triangles": 35446,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Arm_R",
+      "bounds_error_cm": 2.86102294921875e-06,
+      "source_sha256": "7dd21a2826408beffe6775abc46cecd42906fb628ada17609590ea38c36dc23f",
+      "triangles": 35446,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_L",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "e725f3b8f98fa7df0e1dbc805f9a4ff27a1271fd9a36ca1c4ef962b400d39267",
+      "triangles": 51174,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_R",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "8c3d524f02e9f789cee66a99922b220f906fc2344e8baefddbbd2a1f29ddc525",
+      "triangles": 51174,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Pelvis",
+      "bounds_error_cm": 2.6226043701171875e-06,
+      "source_sha256": "c8770ec2aa9e6e040f9724e65a51b26342471f0ceb9da040a82cf67087804cfa",
+      "triangles": 50680,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Thigh_L",
+      "triangles": 34120,
+      "lods": 4,
+      "nanite": true,
+      "previous_completed_import": true,
+      "source_sha256": "ec8093a8ecb842f29838ffd7f7197ace6d1673b66b0be787d595eefb0c0ad72a"
+    },
+    {
+      "style": "Neuropa",
+      "part": "Thigh_R",
+      "triangles": 34120,
+      "lods": 4,
+      "nanite": true,
+      "previous_completed_import": true,
+      "source_sha256": "1b3aa60ddab29148151384d2f308fc23ea39bf86dd60909acb5ddd9a301a4513"
+    },
+    {
+      "style": "Neuropa",
+      "part": "Shin_L",
+      "bounds_error_cm": 1.430511474609375e-06,
+      "source_sha256": "d6a9d5bf9557e439b1b7e442c3367a0279d5d4510c2520d812335021cf395a30",
+      "triangles": 62290,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Shin_R",
+      "bounds_error_cm": 2.86102294921875e-06,
+      "source_sha256": "ae1ed16b112d490decdea4236a143b3184cea100dd0dff269a0972781f34b456",
+      "triangles": 62290,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Foot_L",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "e4c689ef2a1a04d0539c100ec237483491c330f685326a1f4f28164f54702cba",
+      "triangles": 37720,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Foot_R",
+      "bounds_error_cm": 1.9073486328125e-06,
+      "source_sha256": "c76614268d7c1504d848bfeb4b3dd0659a8bc449cb977e4e5cbb17336b51b9e4",
+      "triangles": 37720,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_L_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "8878ea7be0df14ed2cf83e39e7c909d2ee3e95a526683c8936e59a63ed8933a7",
+      "triangles": 51174,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_L_Ranged",
+      "triangles": 28220,
+      "lods": 4,
+      "nanite": true,
+      "previous_completed_import": true,
+      "source_sha256": "ab07228b5ba309d2c2dab6c43532a7520dfe26623656c59a830dcb24c2d637d9"
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_R_Basic",
+      "bounds_error_cm": 3.814697265625e-06,
+      "source_sha256": "beda3a02e4f7851cf7941162d12c78833700d505ff7c822ee2720c29f3b06bb8",
+      "triangles": 51174,
+      "lods": 4,
+      "nanite": true
+    },
+    {
+      "style": "Neuropa",
+      "part": "Forearm_R_Ranged",
+      "triangles": 28220,
+      "lods": 4,
+      "nanite": true,
+      "previous_completed_import": true,
+      "source_sha256": "057d6e4b5863878ae8a38ec9ca75cd1332b730288d0a990ffee735243d6074dd"
+    }
+  ]
+}

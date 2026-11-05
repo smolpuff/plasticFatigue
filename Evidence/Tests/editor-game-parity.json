@@ -1,0 +1,8 @@
+{
+  "scope": "Actual rebuilt editor opened DevelopmentMatch and ran Play In Editor, inspected via native UI; real RMB attack issued. Final visible-button increment rebuilt afterward.",
+  "game_mode": true,
+  "game_started": true,
+  "navigation_initialized": true,
+  "native_target_order": true,
+  "editor_startup_map": "/Game/Maps/DevelopmentMatch"
+}

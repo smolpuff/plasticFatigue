@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "units": "centimetres",
+  "author": "New project-authored geometry",
+  "reference_status": "Original-inspired pipeline sample; visual identity UNVERIFIED; artistic approval PENDING",
+  "parts": [
+    {
+      "name": "Torso",
+      "pivot_cm": [
+        0.0,
+        0.0,
+        470.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -119.5,
+          -176.0,
+          -67.109
+        ],
+        [
+          103.7,
+          176.0,
+          139.0
+        ]
+      ],
+      "vertices": 43644,
+      "triangles": 86316,
+      "materials": [
+        "Gunmetal",
+        "Optics",
+        "Steel",
+        "Rubber",
+        "Paint_White",
+        "Paint_Blue"
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "pivot_cm": [
+        0.0,
+        -174.0,
+        575.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -58.0,
+          -57.5,
+          -130.28
+        ],
+        [
+          78.7,
+          52.3969,
+          55.45
+        ]
+      ],
+      "vertices": 24592,
+      "triangles": 48920,
+      "materials": [
+        "Steel",
+        "Gunmetal",
+        "Paint_Blue",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Forearm_L",
+      "pivot_cm": [
+        12.0,
+        -174.0,
+        472.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -51.6221,
+          -49.5,
+          -270.4647
+        ],
+        [
+          75.5,
+          51.7,
+          53.1411
+        ]
+      ],
+      "vertices": 10312,
+      "triangles": 20472,
+      "materials": [
+        "Gunmetal",
+        "Steel",
+        "Paint_Blue",
+        "Paint_White",
+        "Rubber"
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "pivot_cm": [
+        0.0,
+        174.0,
+        575.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -58.0,
+          -52.3969,
+          -130.28
+        ],
+        [
+          78.7,
+          59.7,
+          55.45
+        ]
+      ],
+      "vertices": 24592,
+      "triangles": 48920,
+      "materials": [
+        "Steel",
+        "Gunmetal",
+        "Paint_Blue",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Forearm_R",
+      "pivot_cm": [
+        12.0,
+        174.0,
+        472.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -51.6221,
+          -49.5,
+          -87.342
+        ],
+        [
+          195.2,
+          51.7,
+          53.1411
+        ]
+      ],
+      "vertices": 36442,
+      "triangles": 71604,
+      "materials": [
+        "Gunmetal",
+        "Steel",
+        "Rubber",
+        "Paint_Blue",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "pivot_cm": [
+        0.0,
+        0.0,
+        335.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -68.5,
+          -104.9516,
+          -45.0
+        ],
+        [
+          78.7,
+          104.9516,
+          71.0
+        ]
+      ],
+      "vertices": 7752,
+      "triangles": 15460,
+      "materials": [
+        "Gunmetal",
+        "Steel",
+        "Paint_White",
+        "Paint_Blue"
+      ]
+    },
+    {
+      "name": "Thigh_L",
+      "pivot_cm": [
+        0.0,
+        -69.0,
+        322.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -52.4566,
+          -48.9732,
+          -123.64
+        ],
+        [
+          65.4,
+          42.9824,
+          -1.36
+        ]
+      ],
+      "vertices": 9682,
+      "triangles": 19252,
+      "materials": [
+        "Gunmetal",
+        "Steel",
+        "Paint_White",
+        "Paint_Blue",
+        "Rubber"
+      ]
+    },
+    {
+      "name": "Shin_L",
+      "pivot_cm": [
+        10.0,
+        -69.0,
+        185.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -53.8,
+          -51.5,
+          -143.8
+        ],
+        [
+          56.25,
+          53.7,
+          31.2089
+        ]
+      ],
+      "vertices": 25224,
+      "triangles": 50160,
+      "materials": [
+        "Steel",
+        "Gunmetal",
+        "Paint_Blue",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Foot_L",
+      "pivot_cm": [
+        6.0,
+        -69.0,
+        42.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -55.5,
+          -55.0,
+          -41.5
+        ],
+        [
+          107.2,
+          52.0,
+          20.0
+        ]
+      ],
+      "vertices": 4824,
+      "triangles": 9580,
+      "materials": [
+        "Steel",
+        "Paint_Blue",
+        "Rubber",
+        "Gunmetal",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Thigh_R",
+      "pivot_cm": [
+        0.0,
+        69.0,
+        322.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -52.4566,
+          -42.9824,
+          -123.64
+        ],
+        [
+          65.4,
+          48.9732,
+          -1.36
+        ]
+      ],
+      "vertices": 9682,
+      "triangles": 19252,
+      "materials": [
+        "Gunmetal",
+        "Steel",
+        "Paint_White",
+        "Paint_Blue",
+        "Rubber"
+      ]
+    },
+    {
+      "name": "Shin_R",
+      "pivot_cm": [
+        10.0,
+        69.0,
+        185.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -53.8,
+          -51.5,
+          -143.8
+        ],
+        [
+          56.25,
+          53.7,
+          31.2089
+        ]
+      ],
+      "vertices": 25224,
+      "triangles": 50160,
+      "materials": [
+        "Steel",
+        "Gunmetal",
+        "Paint_Blue",
+        "Paint_White"
+      ]
+    },
+    {
+      "name": "Foot_R",
+      "pivot_cm": [
+        6.0,
+        69.0,
+        42.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -55.5,
+          -52.0,
+          -41.5
+        ],
+        [
+          107.2,
+          55.0,
+          20.0
+        ]
+      ],
+      "vertices": 4824,
+      "triangles": 9580,
+      "materials": [
+        "Steel",
+        "Paint_Blue",
+        "Rubber",
+        "Gunmetal",
+        "Paint_White"
+      ]
+    }
+  ],
+  "environment": [
+    {
+      "name": "Terrain",
+      "pivot_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -7000.0,
+          -7000.0,
+          -68.8206
+        ],
+        [
+          7000.0,
+          7000.0,
+          8.8206
+        ]
+      ],
+      "vertices": 10201,
+      "triangles": 20000,
+      "materials": [
+        "Gunmetal"
+      ]
+    },
+    {
+      "name": "Rock",
+      "pivot_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_bounds_cm": [
+        [
+          -101.097,
+          -86.2351,
+          -66.5942
+        ],
+        [
+          95.8199,
+          86.2351,
+          68.4641
+        ]
+      ],
+      "vertices": 4236,
+      "triangles": 8468,
+      "materials": [
+        "Gunmetal"
+      ]
+    }
+  ]
+}

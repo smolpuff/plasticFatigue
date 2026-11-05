@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-02T22:25:48.963105+00:00",
+  "inner_exe_sha256": "eaeae8fb54044749be151acf10feb0f9a25ba8ccfecf0247837264cb03b3a5fe",
+  "identical_runtime_files": 28,
+  "features": [
+    "Farm builds up from actual base/controller/pod/pipe components according to construction progress",
+    "Damaged buildings continuously emit bounded fire/smoke increasing as health decreases",
+    "Destroyed farm has charred scattered components, dissolves from 8 to 14 seconds, then clears visual fragments without respawning",
+    "Building health label shows percent left",
+    "Compact semi-transparent top-right live FPS/frame/game/render/GPU/tick/entity panel; F toggles; default engine tilde console binding retained"
+  ],
+  "executed": {
+    "material_authoring": "PASS PF_RUIN_MATERIAL_PASS after correcting Python property access",
+    "editor": "PASS 15.51s",
+    "package": "PASS 68.61s; material compile gate passed",
+    "one_focused_BuildingTest": {
+      "passed": true,
+      "placement": true,
+      "builder_construction": true,
+      "demolition": true,
+      "enemy_building_combat": true,
+      "damage_stages_25_50_75": true,
+      "construction_phases": true,
+      "ruin_fade_cleanup": true,
+      "performance_panel": true,
+      "viewport_width": 1920,
+      "viewport_height": 1080,
+      "save_replay": true,
+      "scope": "Placement and explicit building attacks/demolition; weapon balance, full fracture, refunds and native parity remain unfinished"
+    }
+  },
+  "captures_inspected": [
+    "building_build_25",
+    "building_build_75",
+    "building_03_demolition",
+    "building_damage_25",
+    "building_06_fading",
+    "building_07_cleared"
+  ],
+  "validation_scope": "Only the affected packaged building check was run; no new ControlsTest/CombinedTest/WorldTest/multiplayer or full regression sweep",
+  "remaining": [
+    "Detailed construction/component damage presentation is Cryo Farm only; other structures still use basic death geometry",
+    "Death debris age/poses are cosmetic and reconstructed on load; no exact debris persistence",
+    "City scenery remains non-destructible",
+    "3A.2 lifecycle/refunds/workforce and 3A.3 economy remain incomplete before 3B factories",
+    "Reported elevator issue remains unresolved"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; actual runtime captures/live timing panel, no new aggregate FPS benchmark or art approval",
+  "vm": "No VM operations or original payload access; authenticated guest-execution blocker unchanged",
+  "next": "3A.2 construction cancellation/refund/workforce lifecycle"
+}

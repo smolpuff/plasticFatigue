@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-05T02:33:56.8218230Z",
+  "artifacts": "Evidence/Runs/lan-connections-20261105T023143416",
+  "inner_exe_sha256": "d061adbda76088ef41f5373ecf76fed72a3dd5ec3bd156f1e46ea2c59f6dc250",
+  "client_departure_stops_units": true,
+  "host_loss_freezes_client_and_rejects_orders": true,
+  "leave_restores_prior_local_session": true,
+  "reports": [
+    {
+      "passed": true,
+      "host": true,
+      "host_leaves": false,
+      "stage": 91
+    },
+    {
+      "passed": true,
+      "host": false,
+      "host_leaves": false,
+      "stage": 91
+    },
+    {
+      "passed": true,
+      "host": true,
+      "host_leaves": true,
+      "stage": 91
+    },
+    {
+      "passed": true,
+      "host": false,
+      "host_leaves": true,
+      "stage": 92
+    }
+  ],
+  "scope": "Two rendered packaged processes in each departure direction over TCP loopback; reconnect, abrupt process crash and cable/router loss unqualified"
+}

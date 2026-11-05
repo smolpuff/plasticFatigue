@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-03T02:32:21.834213+00:00",
+  "scope": "Real parts manufacture -> explicit truck cargo -> bay storage -> selected foreign research -> reproduction. Actual assembly/crew still unfinished.",
+  "inner_exe_sha256": "b2046fbb6a29373a3eebd92dfe4464593c800ca03e0db36c7c67c45592c9e3a1",
+  "identical_runtime_files": 28,
+  "native_component_classes": 51,
+  "features": [
+    "Three additional player build choices: Parts Factory, Combot Assembly Bay storage and Research Facility",
+    "Native component IDs/costs/health/build durations; inferred role/basic-unlock rules",
+    "Explicit per-recipe manufacturing queues/cancel/refund, resource/staff/output stalls, non-overlapping reachable physical output",
+    "Explicit one-component truck pickup/delivery/drop; component ownership changes on pickup; carrier/bay death ejects parts; Stop/Move cancel jobs without discarding cargo",
+    "Delivered unfamiliar components become selectable research; funded progress/cancel and player-wide duplicate reservation prevention; completed research unlocks exact native variant production",
+    "New recipe/cargo/work/knowledge state encoded in v11, older v10 reader retained; no new original-save compatibility claim"
+  ],
+  "executed": {
+    "focused_new_MSVCSuite": "PASS /W4 /WX /fp:strict, about3s: manufacture/payment/cancel, contested pickup/delivery, no unsolicited jobs, research gate/unlock, death drops, queue duplication races, blocked/separated output, malformed new state",
+    "package": "PASS BuildCookRun42.68s exit0",
+    "new_feature_runtime": {
+      "passed": true,
+      "manufacture": true,
+      "physical_cargo": true,
+      "explicit_pickup_delivery": true,
+      "research_unlock_reproduction": true
+    },
+    "review": "One actual independent read-only review limited to new workshop code; duplicate research and invalid output placement corrected; no further critical state/order finding. Root also fixed stacking exits.",
+    "earlier_compile_errors": "Corrected new renderer shadowed variables and TObjectPtr pointer deduction; warning gates preserved",
+    "validation_scope": "Director explicitly narrowed checks to new/directly affected code. Removed repeated generic save/load acceptance from workshop runtime and repeated round-trip assertions from workshop suite. No old BaseTest/controls/MP regression sweep rerun."
+  },
+  "captures_inspected": [
+    "Evidence/Runs/workshop/workshop_01_manufactured.png",
+    "Evidence/Runs/workshop/workshop_04_reproduced.png"
+  ],
+  "provenance": "Existing sanitized native registration/parameter metadata plus supplied manual; no original payload or VM work. New visuals reuse three separated remake mech meshes and existing structure proxies, not native per-part art completion.",
+  "remaining": [
+    "Actual assembly editor and crew production/assignment",
+    "Dynamic produced Combot combat integration beyond fixed sample fighters",
+    "Original tech-tree/faction availability, research formulas and exact cargo/production algorithms",
+    "Salvage generation from combat-detached native components and physical component damage",
+    "Full native component geometry/abilities; other building systems/units/campaign/AI/MP"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine engine captures, no new aggregate benchmark/final art approval",
+  "vm": "Deferred and untouched",
+  "next": "Actual selected torso/arms/legs/crew assembly and dynamic combat integration; do not repeat generic proven-feature audits"
+}

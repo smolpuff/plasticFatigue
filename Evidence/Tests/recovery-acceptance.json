@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-04T22:16:58.145361+00:00",
+  "passed": true,
+  "scope": "Director-requested permanent reveal and captured-part recovery/refit/research/manufacture, not full native parity",
+  "inner_exe_sha256": "79350af34d66e4934076a37285c78f3ef658fd8319507831cb9ef812c891ae89",
+  "strict_tests": {
+    "Tools/test-recovery.ps1": "PASS",
+    "Tools/test-recon.ps1": "PASS_DIRECTLY_AFFECTED"
+  },
+  "engine": {
+    "package_seconds": 46.37,
+    "editor_seconds": 25.46,
+    "material_error_gate": "PASS",
+    "packaged_feature_test": "Evidence/Tests/recovery-runtime.json",
+    "failed_check_assertions": 0,
+    "captures": "Evidence/Runs/recovery"
+  },
+  "runtime_files": 28,
+  "saved_files_preserved": {
+    "Development": 67,
+    "Combined": 62,
+    "CombatHUDCandidate": 27
+  },
+  "limits": [
+    "Permanent reveal is a director override of original returning fog",
+    "51x3 fitting/stat coverage does not mean complete part special abilities",
+    "Native faction availability/timing/AI/maps/MP/parity remain unfinished",
+    "No new aggregate FPS/final art approval",
+    "VM deferred and untouched",
+    "Old saves have no recoverable historic surface exploration"
+  ]
+}

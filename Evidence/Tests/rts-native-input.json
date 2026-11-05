@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "native_group_store": true,
+    "native_group_recall": true,
+    "native_save": true,
+    "native_load": true,
+    "native_layer_switch": true,
+    "no_debug_viewmode_change": true
+  },
+  "source": "Computer Use desktop inputs and genuine runtime log",
+  "wheel_zoom_observed": true,
+  "scope": "Final desktop modifier/function-key fix recheck; held mouse gesture and numeric native quit exit-code coverage are incomplete",
+  "log": "Evidence/Logs/rts-native-final.log",
+  "exe_sha256": "A3CAB448B1D02A3382BC4FF9903906C4053ECD7AEBCC7A718766E76A6BDC413D"
+}

@@ -1,0 +1,2844 @@
+{
+  "schema": "mf.entity-registry.v1",
+  "source_build_sha256": "26d428f1ee8da3c2c499d85f2c3f002fa19e4cd63f4ae9cdc82c08d9b8547cde",
+  "evidence": "VERIFIED_BINARY",
+  "registration_routine_va": "0x0042A260",
+  "registry_record_bytes": 16,
+  "scope": "All 202 direct static registrations; class existence is not proof of legal in-game availability or implemented behavior",
+  "entries": [
+    {
+      "native_class": "CPointDefenseSystem",
+      "native_class_key": 15572816,
+      "registration_call_va": 4683231,
+      "factory_va": 4685680,
+      "extra_data_binding_va": 5678856,
+      "parameter_binding": {
+        "symbol": "PointDefenseSystem_UnitParams",
+        "key": 447650600,
+        "initializer_va": 4683152
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CCBombs",
+      "native_class_key": 16951819,
+      "registration_call_va": 4742255,
+      "factory_va": 4752256,
+      "extra_data_binding_va": 5709228,
+      "parameter_binding": {
+        "symbol": "CBombs_UnitParams",
+        "key": 1325497760,
+        "initializer_va": 4742176
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMiniMap",
+      "native_class_key": 57011039,
+      "registration_call_va": 4659708,
+      "factory_va": 4662592,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMobileWall",
+      "native_class_key": 63698336,
+      "registration_call_va": 4670191,
+      "factory_va": 4678960,
+      "extra_data_binding_va": 5678112,
+      "parameter_binding": {
+        "symbol": "MobileWall_UnitParams",
+        "key": 1743210009,
+        "initializer_va": 4670112
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDebugResourceDisplay",
+      "native_class_key": 69150286,
+      "registration_call_va": 4617644,
+      "factory_va": 4618848,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMobileWallLaserTurret",
+      "native_class_key": 70043896,
+      "registration_call_va": 4666239,
+      "factory_va": 4678192,
+      "extra_data_binding_va": 5678496,
+      "parameter_binding": {
+        "symbol": "MobileWallLaserTurret_UnitParams",
+        "key": 2679222360,
+        "initializer_va": 4666160
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPowerPulseLegs",
+      "native_class_key": 70345383,
+      "registration_call_va": 4827599,
+      "factory_va": 4840336,
+      "extra_data_binding_va": 5717716,
+      "parameter_binding": {
+        "symbol": "PowerPulseLegs_UnitParams",
+        "key": 235094173,
+        "initializer_va": 4827520
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHighLight",
+      "native_class_key": 89737751,
+      "registration_call_va": 4707260,
+      "factory_va": 4729024,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHoverJet",
+      "native_class_key": 102723040,
+      "registration_call_va": 4627151,
+      "factory_va": 4628336,
+      "extra_data_binding_va": 5672800,
+      "parameter_binding": {
+        "symbol": "HoverJet_UnitParams",
+        "key": 927976552,
+        "initializer_va": 4627072
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CCombatEnhancer",
+      "native_class_key": 121036181,
+      "registration_call_va": 4565135,
+      "factory_va": 4567072,
+      "extra_data_binding_va": 5671020,
+      "parameter_binding": {
+        "symbol": "CombatEnhancer_UnitParams",
+        "key": 3944089822,
+        "initializer_va": 4565056
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMobileArtillery",
+      "native_class_key": 161748120,
+      "registration_call_va": 4571247,
+      "factory_va": 4571488,
+      "extra_data_binding_va": 5671104,
+      "parameter_binding": {
+        "symbol": "MobileArtillery_UnitParams",
+        "key": 2177779721,
+        "initializer_va": 4571168
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHJLaser",
+      "native_class_key": 172460889,
+      "registration_call_va": 4741119,
+      "factory_va": 4750272,
+      "extra_data_binding_va": 5709304,
+      "parameter_binding": {
+        "symbol": "HJLaser_UnitParams",
+        "key": 2878461156,
+        "initializer_va": 4741040
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPlasmaBullet",
+      "native_class_key": 186707054,
+      "registration_call_va": 4740895,
+      "factory_va": 4749872,
+      "extra_data_binding_va": 5709316,
+      "parameter_binding": {
+        "symbol": "PlasmaBullet_UnitParams",
+        "key": 2445125851,
+        "initializer_va": 4740816
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopTimer",
+      "native_class_key": 259314521,
+      "registration_call_va": 4975484,
+      "factory_va": 4992496,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CLongMissile",
+      "native_class_key": 263185732,
+      "registration_call_va": 4739951,
+      "factory_va": 4749136,
+      "extra_data_binding_va": 5709340,
+      "parameter_binding": {
+        "symbol": "LongMissile_UnitParams",
+        "key": 842571126,
+        "initializer_va": 4739872
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CGameTimer",
+      "native_class_key": 270618638,
+      "registration_call_va": 4419548,
+      "factory_va": 4247808,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CDrunkMissile",
+      "native_class_key": 317592887,
+      "registration_call_va": 4739791,
+      "factory_va": 4748896,
+      "extra_data_binding_va": 5709352,
+      "parameter_binding": {
+        "symbol": "DrunkMissile_UnitParams",
+        "key": 1843797747,
+        "initializer_va": 4739712
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CEMPTurret",
+      "native_class_key": 322734169,
+      "registration_call_va": 4759487,
+      "factory_va": 4766608,
+      "extra_data_binding_va": 5710244,
+      "parameter_binding": {
+        "symbol": "EMPTurret_UnitParams",
+        "key": 3284657496,
+        "initializer_va": 4759408
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobot",
+      "native_class_key": 406421603,
+      "registration_call_va": 4771391,
+      "factory_va": 4793664,
+      "extra_data_binding_va": 5710808,
+      "parameter_binding": {
+        "symbol": "Robot_UnitParams",
+        "key": 3884907169,
+        "initializer_va": 4771312
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPreBuildBorderBottomRight",
+      "native_class_key": 426212498,
+      "registration_call_va": 4731628,
+      "factory_va": 4735888,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHowitzerShell",
+      "native_class_key": 435500938,
+      "registration_call_va": 4741967,
+      "factory_va": 4751536,
+      "extra_data_binding_va": 5709252,
+      "parameter_binding": {
+        "symbol": "HowitzerShell_UnitParams",
+        "key": 2864933532,
+        "initializer_va": 4741888
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobotPartFactory",
+      "native_class_key": 466393959,
+      "registration_call_va": 4811455,
+      "factory_va": 4822416,
+      "extra_data_binding_va": 5711640,
+      "parameter_binding": {
+        "symbol": "RobotPartFactory_UnitParams",
+        "key": 81040303,
+        "initializer_va": 4811376
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CLaserTankBullet",
+      "native_class_key": 551888807,
+      "registration_call_va": 4739695,
+      "factory_va": 4748656,
+      "extra_data_binding_va": 5709360,
+      "parameter_binding": {
+        "symbol": "LaserTankBullet_UnitParams",
+        "key": 2521342161,
+        "initializer_va": 4739616
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRailGun",
+      "native_class_key": 577291991,
+      "registration_call_va": 4760895,
+      "factory_va": 4767312,
+      "extra_data_binding_va": 5709560,
+      "parameter_binding": {
+        "symbol": "RailGun_UnitParams",
+        "key": 2459529980,
+        "initializer_va": 4760816
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSBullet",
+      "native_class_key": 596607570,
+      "registration_call_va": 4743007,
+      "factory_va": 4753152,
+      "extra_data_binding_va": 5709204,
+      "parameter_binding": {
+        "symbol": "SBullet_UnitParams",
+        "key": 2441322567,
+        "initializer_va": 4742928
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CArmorTorso",
+      "native_class_key": 616167168,
+      "registration_call_va": 4832399,
+      "factory_va": 4842256,
+      "extra_data_binding_va": 5717516,
+      "parameter_binding": {
+        "symbol": "ArmorTorso_UnitParams",
+        "key": 3213470832,
+        "initializer_va": 4832320
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CTracerFireTorso",
+      "native_class_key": 635316365,
+      "registration_call_va": 4836831,
+      "factory_va": 4843392,
+      "extra_data_binding_va": 5717328,
+      "parameter_binding": {
+        "symbol": "TracerFireTorso_UnitParams",
+        "key": 3891559524,
+        "initializer_va": 4836752
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienGenericArm",
+      "native_class_key": 681260839,
+      "registration_call_va": 4824111,
+      "factory_va": 4837600,
+      "extra_data_binding_va": 5717948,
+      "parameter_binding": {
+        "symbol": "AlienGenericArm_UnitParams",
+        "key": 763565908,
+        "initializer_va": 4824032
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHomingMissile",
+      "native_class_key": 681606185,
+      "registration_call_va": 4740047,
+      "factory_va": 4749376,
+      "extra_data_binding_va": 5709332,
+      "parameter_binding": {
+        "symbol": "HomingMissile_UnitParams",
+        "key": 3584302424,
+        "initializer_va": 4739968
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopBuildObject",
+      "native_class_key": 694857476,
+      "registration_call_va": 4974460,
+      "factory_va": 4992368,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CPhaseCharge",
+      "native_class_key": 706061639,
+      "registration_call_va": 4746799,
+      "factory_va": 4756240,
+      "extra_data_binding_va": 5709120,
+      "parameter_binding": {
+        "symbol": "PhaseCharge_UnitParams",
+        "key": 1505549030,
+        "initializer_va": 4746720
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CFlakTorso",
+      "native_class_key": 746207239,
+      "registration_call_va": 4832063,
+      "factory_va": 4842032,
+      "extra_data_binding_va": 5717532,
+      "parameter_binding": {
+        "symbol": "FlakTorso_UnitParams",
+        "key": 2526847775,
+        "initializer_va": 4831984
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CKeyboardSnooper",
+      "native_class_key": 753040215,
+      "registration_call_va": 4307324,
+      "factory_va": 4310928,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CCameraInTheSky",
+      "native_class_key": 756670220,
+      "registration_call_va": 4582412,
+      "factory_va": 4582496,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CJumpJetLegs",
+      "native_class_key": 777151805,
+      "registration_call_va": 4829807,
+      "factory_va": 4841152,
+      "extra_data_binding_va": 5717612,
+      "parameter_binding": {
+        "symbol": "JumpJetLegs_UnitParams",
+        "key": 53984772,
+        "initializer_va": 4829728
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMatterConverter",
+      "native_class_key": 810604847,
+      "registration_call_va": 4654415,
+      "factory_va": 4658448,
+      "extra_data_binding_va": 5675676,
+      "parameter_binding": {
+        "symbol": "MatterConverter_UnitParams",
+        "key": 732396760,
+        "initializer_va": 4654336
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopForBlastOff",
+      "native_class_key": 860722155,
+      "registration_call_va": 4988444,
+      "factory_va": 4993792,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CImagingPoleSalvoUpgrade",
+      "native_class_key": 867203865,
+      "registration_call_va": 4744639,
+      "factory_va": 4754336,
+      "extra_data_binding_va": 5709172,
+      "parameter_binding": {
+        "symbol": "ImagingPoleSalvoUpgrade_UnitParams",
+        "key": 1896864093,
+        "initializer_va": 4744560
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CNemesis",
+      "native_class_key": 924641273,
+      "registration_call_va": 4680607,
+      "factory_va": 4681808,
+      "extra_data_binding_va": 5678688,
+      "parameter_binding": {
+        "symbol": "Nemesis_UnitParams",
+        "key": 2146964309,
+        "initializer_va": 4680528
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CLaserLegs",
+      "native_class_key": 937078596,
+      "registration_call_va": 4831039,
+      "factory_va": 4841280,
+      "extra_data_binding_va": 5717588,
+      "parameter_binding": {
+        "symbol": "LaserLegs_UnitParams",
+        "key": 1060430064,
+        "initializer_va": 4830960
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDrunkMissileLegs",
+      "native_class_key": 943406337,
+      "registration_call_va": 4829519,
+      "factory_va": 4840864,
+      "extra_data_binding_va": 5717636,
+      "parameter_binding": {
+        "symbol": "DrunkMissileLegs_UnitParams",
+        "key": 2644344484,
+        "initializer_va": 4829440
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CZObjectiveManager",
+      "native_class_key": 944537797,
+      "registration_call_va": 4989628,
+      "factory_va": 4993904,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CClouds",
+      "native_class_key": 1000107552,
+      "registration_call_va": 4582892,
+      "factory_va": 4583424,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CNanoCloudArm",
+      "native_class_key": 1018340133,
+      "registration_call_va": 4825887,
+      "factory_va": 4839440,
+      "extra_data_binding_va": 5717820,
+      "parameter_binding": {
+        "symbol": "NanoCloudArm_UnitParams",
+        "key": 1611553409,
+        "initializer_va": 4825808
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CRobotCrew5",
+      "native_class_key": 1021220279,
+      "registration_call_va": 4797359,
+      "factory_va": 4804160,
+      "extra_data_binding_va": 5711024,
+      "parameter_binding": {
+        "symbol": "RobotCrew_UnitParams",
+        "key": 3331756389,
+        "initializer_va": 4797008
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CGRPCammoTorso",
+      "native_class_key": 1033417294,
+      "registration_call_va": 4833919,
+      "factory_va": 4842800,
+      "extra_data_binding_va": 5717428,
+      "parameter_binding": {
+        "symbol": "GRPCammoTorso_UnitParams",
+        "key": 1804598644,
+        "initializer_va": 4833840
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHomingMissilesArm",
+      "native_class_key": 1035701127,
+      "registration_call_va": 4825455,
+      "factory_va": 4838976,
+      "extra_data_binding_va": 5717852,
+      "parameter_binding": {
+        "symbol": "HomingMissilesArm_UnitParams",
+        "key": 44234340,
+        "initializer_va": 4825376
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPreBuildBorderTopLeft",
+      "native_class_key": 1057177294,
+      "registration_call_va": 4732956,
+      "factory_va": 4736304,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CRubberBand",
+      "native_class_key": 1080222871,
+      "registration_call_va": 4708460,
+      "factory_va": 4729232,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CLlaser",
+      "native_class_key": 1082447523,
+      "registration_call_va": 4742159,
+      "factory_va": 4752016,
+      "extra_data_binding_va": 5709236,
+      "parameter_binding": {
+        "symbol": "Llaser_UnitParams",
+        "key": 414382093,
+        "initializer_va": 4742080
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CReconTorso",
+      "native_class_key": 1092563585,
+      "registration_call_va": 4836159,
+      "factory_va": 4843152,
+      "extra_data_binding_va": 5717344,
+      "parameter_binding": {
+        "symbol": "ReconTorso_UnitParams",
+        "key": 2563102323,
+        "initializer_va": 4836080
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CTextScroll",
+      "native_class_key": 1093809967,
+      "registration_call_va": 4937660,
+      "factory_va": 4247856,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CSnoopForDeath",
+      "native_class_key": 1100880118,
+      "registration_call_va": 4976556,
+      "factory_va": 4992640,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHTHupgradeLegs",
+      "native_class_key": 1111840787,
+      "registration_call_va": 4828751,
+      "factory_va": 4840560,
+      "extra_data_binding_va": 5717660,
+      "parameter_binding": {
+        "symbol": "HTHupgradeLegs_UnitParams",
+        "key": 3694986974,
+        "initializer_va": 4828672
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopSpecialRobotCount",
+      "native_class_key": 1115988649,
+      "registration_call_va": 4987276,
+      "factory_va": 4993584,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CSolarPanel",
+      "native_class_key": 1124734906,
+      "registration_call_va": 4862559,
+      "factory_va": 4862880,
+      "extra_data_binding_va": 5718416,
+      "parameter_binding": {
+        "symbol": "SolarPanel_UnitParams",
+        "key": 2659767036,
+        "initializer_va": 4862480
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CNeutronBomb",
+      "native_class_key": 1193739305,
+      "registration_call_va": 4745599,
+      "factory_va": 4755440,
+      "extra_data_binding_va": 5709148,
+      "parameter_binding": {
+        "symbol": "NeutronBomb_UnitParams",
+        "key": 1454201609,
+        "initializer_va": 4745520
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CConstructionEnhancer",
+      "native_class_key": 1200021952,
+      "registration_call_va": 4565295,
+      "factory_va": 4567632,
+      "extra_data_binding_va": 5671008,
+      "parameter_binding": {
+        "symbol": "ConstructionEnhancer_UnitParams",
+        "key": 1293838622,
+        "initializer_va": 4565216
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAxeArm",
+      "native_class_key": 1232919541,
+      "registration_call_va": 4824591,
+      "factory_va": 4838064,
+      "extra_data_binding_va": 5717916,
+      "parameter_binding": {
+        "symbol": "AxeArm_UnitParams",
+        "key": 1327898227,
+        "initializer_va": 4824512
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CCarpetBombArm",
+      "native_class_key": 1261177078,
+      "registration_call_va": 4824783,
+      "factory_va": 4838288,
+      "extra_data_binding_va": 5717900,
+      "parameter_binding": {
+        "symbol": "CarpetBombArm_UnitParams",
+        "key": 1755607236,
+        "initializer_va": 4824704
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobotCrew4",
+      "native_class_key": 1272554785,
+      "registration_call_va": 4797327,
+      "factory_va": 4803696,
+      "extra_data_binding_va": 5711024,
+      "parameter_binding": {
+        "symbol": "RobotCrew_UnitParams",
+        "key": 3331756389,
+        "initializer_va": 4797008
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CLongMissileArm",
+      "native_class_key": 1302429093,
+      "registration_call_va": 4825791,
+      "factory_va": 4839328,
+      "extra_data_binding_va": 5717828,
+      "parameter_binding": {
+        "symbol": "LongMissileArm_UnitParams",
+        "key": 2089662657,
+        "initializer_va": 4825712
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CStatusBar",
+      "native_class_key": 1308930784,
+      "registration_call_va": 4952796,
+      "factory_va": 4248048,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "COrbitalBomb",
+      "native_class_key": 1339968784,
+      "registration_call_va": 4746479,
+      "factory_va": 4755920,
+      "extra_data_binding_va": 5709128,
+      "parameter_binding": {
+        "symbol": "OrbitalBomb_UnitParams",
+        "key": 2392157326,
+        "initializer_va": 4746400
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHoverBomberBomb",
+      "native_class_key": 1399291081,
+      "registration_call_va": 4747999,
+      "factory_va": 4756944,
+      "extra_data_binding_va": 5709104,
+      "parameter_binding": {
+        "symbol": "HoverBomberBomb_UnitParams",
+        "key": 3210927850,
+        "initializer_va": 4747920
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CSelfRepairTorso",
+      "native_class_key": 1405631137,
+      "registration_call_va": 4836591,
+      "factory_va": 4843264,
+      "extra_data_binding_va": 5717336,
+      "parameter_binding": {
+        "symbol": "SelfRepairTorso_UnitParams",
+        "key": 4258042701,
+        "initializer_va": 4836512
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAIFacility",
+      "native_class_key": 1419166130,
+      "registration_call_va": 4769535,
+      "factory_va": 4770144,
+      "extra_data_binding_va": 5710312,
+      "parameter_binding": {
+        "symbol": "AIFacility_UnitParams",
+        "key": 748373423,
+        "initializer_va": 4769456
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPointDefenseSystemDisc",
+      "native_class_key": 1431001308,
+      "registration_call_va": 4685615,
+      "factory_va": 4685904,
+      "extra_data_binding_va": 5678840,
+      "parameter_binding": {
+        "symbol": "PointDefenseSystemDisc_UnitParams",
+        "key": 3761095903,
+        "initializer_va": 4685536
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopForDeathAllVehicles",
+      "native_class_key": 1472181064,
+      "registration_call_va": 4977820,
+      "factory_va": 4992848,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CCrewTrainingFacility",
+      "native_class_key": 1541739341,
+      "registration_call_va": 4871663,
+      "factory_va": 4872352,
+      "extra_data_binding_va": 5718736,
+      "parameter_binding": {
+        "symbol": "CrewTrainingFacility_UnitParams",
+        "key": 2871579687,
+        "initializer_va": 4871584
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPointer",
+      "native_class_key": 1562012626,
+      "registration_call_va": 4709164,
+      "factory_va": 4247616,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CPowerShieldLegs",
+      "native_class_key": 1564625048,
+      "registration_call_va": 4828591,
+      "factory_va": 4840464,
+      "extra_data_binding_va": 5717668,
+      "parameter_binding": {
+        "symbol": "PowerShieldLegs_UnitParams",
+        "key": 3131452306,
+        "initializer_va": 4828512
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMultiplayDataUpdaterInGame",
+      "native_class_key": 1564676448,
+      "registration_call_va": 4320444,
+      "factory_va": 4344592,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CTankBullet",
+      "native_class_key": 1620622430,
+      "registration_call_va": 4739599,
+      "factory_va": 4748416,
+      "extra_data_binding_va": 5709368,
+      "parameter_binding": {
+        "symbol": "TankBullet_UnitParams",
+        "key": 3410427122,
+        "initializer_va": 4739520
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "COrbitalBombTurret",
+      "native_class_key": 1635008900,
+      "registration_call_va": 4759583,
+      "factory_va": 4766784,
+      "extra_data_binding_va": 5710236,
+      "parameter_binding": {
+        "symbol": "OrbitalBombTurret_UnitParams",
+        "key": 2435458077,
+        "initializer_va": 4759504
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CJetPackTorso",
+      "native_class_key": 1652238399,
+      "registration_call_va": 4834927,
+      "factory_va": 4843024,
+      "extra_data_binding_va": 5717368,
+      "parameter_binding": {
+        "symbol": "JetPackTorso_UnitParams",
+        "key": 1719296223,
+        "initializer_va": 4834848
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPowerGunLegs",
+      "native_class_key": 1671470348,
+      "registration_call_va": 4831135,
+      "factory_va": 4841376,
+      "extra_data_binding_va": 5717580,
+      "parameter_binding": {
+        "symbol": "PowerGunLegs_UnitParams",
+        "key": 3855995589,
+        "initializer_va": 4831056
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopForCapture",
+      "native_class_key": 1712579545,
+      "registration_call_va": 4981164,
+      "factory_va": 4993136,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CAircraftHanger",
+      "native_class_key": 1736662434,
+      "registration_call_va": 4624351,
+      "factory_va": 4627584,
+      "extra_data_binding_va": 5672848,
+      "parameter_binding": {
+        "symbol": "AircraftHanger_UnitParams",
+        "key": 3730471465,
+        "initializer_va": 4624272
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CShadowchaff",
+      "native_class_key": 1790501576,
+      "registration_call_va": 4745151,
+      "factory_va": 4754720,
+      "extra_data_binding_va": 5709164,
+      "parameter_binding": {
+        "symbol": "Shadowchaff_UnitParams",
+        "key": 4256538672,
+        "initializer_va": 4745072
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CLaserSwordArm",
+      "native_class_key": 1791482146,
+      "registration_call_va": 4825647,
+      "factory_va": 4839200,
+      "extra_data_binding_va": 5717836,
+      "parameter_binding": {
+        "symbol": "LaserSwordArm_UnitParams",
+        "key": 3931009652,
+        "initializer_va": 4825568
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienTank",
+      "native_class_key": 1797525618,
+      "registration_call_va": 4927855,
+      "factory_va": 4928656,
+      "extra_data_binding_va": 5721180,
+      "parameter_binding": {
+        "symbol": "AlienTank_UnitParams",
+        "key": 3702214554,
+        "initializer_va": 4927776
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CEnergyBank",
+      "native_class_key": 1815722742,
+      "registration_call_va": 4613343,
+      "factory_va": 4614256,
+      "extra_data_binding_va": 5672580,
+      "parameter_binding": {
+        "symbol": "EnergyBank_UnitParams",
+        "key": 697717848,
+        "initializer_va": 4613264
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRocket",
+      "native_class_key": 1873236206,
+      "registration_call_va": 4741311,
+      "factory_va": 4750800,
+      "extra_data_binding_va": 5709288,
+      "parameter_binding": {
+        "symbol": "Rocket_UnitParams",
+        "key": 1969167167,
+        "initializer_va": 4741232
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMissileCar",
+      "native_class_key": 1895394391,
+      "registration_call_va": 4663535,
+      "factory_va": 4664080,
+      "extra_data_binding_va": 5678048,
+      "parameter_binding": {
+        "symbol": "MissileCar_UnitParams",
+        "key": 3636062706,
+        "initializer_va": 4663456
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDataRelayManager",
+      "native_class_key": 1930096081,
+      "registration_call_va": 4591964,
+      "factory_va": 4596528,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CEnergyBlasterArm",
+      "native_class_key": 1980331543,
+      "registration_call_va": 4824975,
+      "factory_va": 4838512,
+      "extra_data_binding_va": 5717884,
+      "parameter_binding": {
+        "symbol": "EnergyBlasterArm_UnitParams",
+        "key": 2169812208,
+        "initializer_va": 4824896
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMobileWallGate",
+      "native_class_key": 1983782839,
+      "registration_call_va": 4666815,
+      "factory_va": 4678512,
+      "extra_data_binding_va": 5678480,
+      "parameter_binding": {
+        "symbol": "MobileWallGate_UnitParams",
+        "key": 2458833730,
+        "initializer_va": 4666736
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CFrameRateDisplay",
+      "native_class_key": 1991682202,
+      "registration_call_va": 4616924,
+      "factory_va": 4618416,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CBasicHandArm",
+      "native_class_key": 2001478988,
+      "registration_call_va": 4824687,
+      "factory_va": 4838176,
+      "extra_data_binding_va": 5717908,
+      "parameter_binding": {
+        "symbol": "BasicHandArm_UnitParams",
+        "key": 2320453065,
+        "initializer_va": 4824608
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDataRelay",
+      "native_class_key": 2006043491,
+      "registration_call_va": 4590591,
+      "factory_va": 4591456,
+      "extra_data_binding_va": 5672036,
+      "parameter_binding": {
+        "symbol": "DataRelay_UnitParams",
+        "key": 1036353945,
+        "initializer_va": 4590512
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CEnergyBlast",
+      "native_class_key": 2029509647,
+      "registration_call_va": 4742623,
+      "factory_va": 4752512,
+      "extra_data_binding_va": 5709220,
+      "parameter_binding": {
+        "symbol": "EnergyBlast_UnitParams",
+        "key": 1017696712,
+        "initializer_va": 4742544
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHammerHandArm",
+      "native_class_key": 2036703157,
+      "registration_call_va": 4825359,
+      "factory_va": 4838864,
+      "extra_data_binding_va": 5717860,
+      "parameter_binding": {
+        "symbol": "HammerHandArm_UnitParams",
+        "key": 2980085222,
+        "initializer_va": 4825280
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CReconEnhancer",
+      "native_class_key": 2049469058,
+      "registration_call_va": 4565615,
+      "factory_va": 4568784,
+      "extra_data_binding_va": 5670984,
+      "parameter_binding": {
+        "symbol": "ReconEnhancer_UnitParams",
+        "key": 3888547607,
+        "initializer_va": 4565536
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CTectonicTorpedo",
+      "native_class_key": 2049959055,
+      "registration_call_va": 4747039,
+      "factory_va": 4756624,
+      "extra_data_binding_va": 5709112,
+      "parameter_binding": {
+        "symbol": "TectonicTorpedo_UnitParams",
+        "key": 3499105593,
+        "initializer_va": 4746960
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CGattlingGunArm",
+      "native_class_key": 2057506770,
+      "registration_call_va": 4825263,
+      "factory_va": 4838752,
+      "extra_data_binding_va": 5717868,
+      "parameter_binding": {
+        "symbol": "GattlingGunArm_UnitParams",
+        "key": 4174829814,
+        "initializer_va": 4825184
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CWTBullet",
+      "native_class_key": 2062382856,
+      "registration_call_va": 4743455,
+      "factory_va": 4753872,
+      "extra_data_binding_va": 5709180,
+      "parameter_binding": {
+        "symbol": "WTBullet_UnitParams",
+        "key": 3653955688,
+        "initializer_va": 4743376
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHowitzerTorso",
+      "native_class_key": 2067282418,
+      "registration_call_va": 4834831,
+      "factory_va": 4842928,
+      "extra_data_binding_va": 5717376,
+      "parameter_binding": {
+        "symbol": "HowitzerTorso_UnitParams",
+        "key": 732801600,
+        "initializer_va": 4834752
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAsteroid",
+      "native_class_key": 2070084121,
+      "registration_call_va": 4572303,
+      "factory_va": 4573232,
+      "extra_data_binding_va": 5671264,
+      "parameter_binding": {
+        "symbol": "Asteroid_UnitParams",
+        "key": 3490686674,
+        "initializer_va": 4572224
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CExplosion",
+      "native_class_key": 2090327099,
+      "registration_call_va": 4615820,
+      "factory_va": 4612864,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CAlienGenericLegs",
+      "native_class_key": 2109901688,
+      "registration_call_va": 4826431,
+      "factory_va": 4840016,
+      "extra_data_binding_va": 5717780,
+      "parameter_binding": {
+        "symbol": "AlienGenericLegs_UnitParams",
+        "key": 3224522980,
+        "initializer_va": 4826352
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CNetworkGameSnooper",
+      "native_class_key": 2123121441,
+      "registration_call_va": 4336556,
+      "factory_va": 4345072,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMultiClawArm",
+      "native_class_key": 2138588795,
+      "registration_call_va": 4823823,
+      "factory_va": 4836848,
+      "extra_data_binding_va": 5717972,
+      "parameter_binding": {
+        "symbol": "MultiClawArm_UnitParams",
+        "key": 301344334,
+        "initializer_va": 4823744
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CKatanaSwordArm",
+      "native_class_key": 2142168350,
+      "registration_call_va": 4825551,
+      "factory_va": 4839088,
+      "extra_data_binding_va": 5717844,
+      "parameter_binding": {
+        "symbol": "KatanaSwordArm_UnitParams",
+        "key": 3389657802,
+        "initializer_va": 4825472
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "AIPlayer",
+      "native_class_key": 2148404415,
+      "registration_call_va": 4529932,
+      "factory_va": 4233264,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CEmbassy",
+      "native_class_key": 2223120941,
+      "registration_call_va": 4769375,
+      "factory_va": 4770032,
+      "extra_data_binding_va": 5710324,
+      "parameter_binding": {
+        "symbol": "Embassy_UnitParams",
+        "key": 80086369,
+        "initializer_va": 4769296
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CPlasmaTrail",
+      "native_class_key": 2235026066,
+      "registration_call_va": 4741020,
+      "factory_va": 4750192,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CSnoopForDeathRobotCrew",
+      "native_class_key": 2244479261,
+      "registration_call_va": 4976748,
+      "factory_va": 4992736,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CDefenseEnhancer",
+      "native_class_key": 2251031149,
+      "registration_call_va": 4565455,
+      "factory_va": 4568208,
+      "extra_data_binding_va": 5670996,
+      "parameter_binding": {
+        "symbol": "DefenseEnhancer_UnitParams",
+        "key": 75253673,
+        "initializer_va": 4565376
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CForceFieldTorso",
+      "native_class_key": 2264780345,
+      "registration_call_va": 4833743,
+      "factory_va": 4842672,
+      "extra_data_binding_va": 5717436,
+      "parameter_binding": {
+        "symbol": "ForceFieldTorso_UnitParams",
+        "key": 2917421658,
+        "initializer_va": 4833664
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPhaseChargeTurret",
+      "native_class_key": 2265683225,
+      "registration_call_va": 4759775,
+      "factory_va": 4767136,
+      "extra_data_binding_va": 5710220,
+      "parameter_binding": {
+        "symbol": "PhaseChargeTurret_UnitParams",
+        "key": 3220608927,
+        "initializer_va": 4759696
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSteadyLegs",
+      "native_class_key": 2327677883,
+      "registration_call_va": 4831679,
+      "factory_va": 4841584,
+      "extra_data_binding_va": 5717564,
+      "parameter_binding": {
+        "symbol": "SteadyLegs_UnitParams",
+        "key": 3447559187,
+        "initializer_va": 4831600
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CVehicleFactory",
+      "native_class_key": 2333289782,
+      "registration_call_va": 4970239,
+      "factory_va": 4971712,
+      "extra_data_binding_va": 5730736,
+      "parameter_binding": {
+        "symbol": "VehicleFactory_UnitParams",
+        "key": 1597443959,
+        "initializer_va": 4970160
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnotGoober",
+      "native_class_key": 2333392142,
+      "registration_call_va": 4861788,
+      "factory_va": 4862192,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CProtoBlastArm",
+      "native_class_key": 2353530413,
+      "registration_call_va": 4823919,
+      "factory_va": 4837376,
+      "extra_data_binding_va": 5717964,
+      "parameter_binding": {
+        "symbol": "ProtoBlastArm_UnitParams",
+        "key": 738177294,
+        "initializer_va": 4823840
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHighSpeedLegs",
+      "native_class_key": 2362602719,
+      "registration_call_va": 4829615,
+      "factory_va": 4840960,
+      "extra_data_binding_va": 5717628,
+      "parameter_binding": {
+        "symbol": "HighSpeedLegs_UnitParams",
+        "key": 1465381542,
+        "initializer_va": 4829536
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDrillRock",
+      "native_class_key": 2400614423,
+      "registration_call_va": 4601196,
+      "factory_va": 4612192,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CDrunkMissileTorso",
+      "native_class_key": 2415012574,
+      "registration_call_va": 4832495,
+      "factory_va": 4842352,
+      "extra_data_binding_va": 5717508,
+      "parameter_binding": {
+        "symbol": "DrunkMissileTorso_UnitParams",
+        "key": 2703823020,
+        "initializer_va": 4832416
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHoverBomber",
+      "native_class_key": 2459556572,
+      "registration_call_va": 4626815,
+      "factory_va": 4627888,
+      "extra_data_binding_va": 5672820,
+      "parameter_binding": {
+        "symbol": "HoverBomber_UnitParams",
+        "key": 565857450,
+        "initializer_va": 4626736
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CProtoBullet",
+      "native_class_key": 2476125666,
+      "registration_call_va": 4742815,
+      "factory_va": 4752832,
+      "extra_data_binding_va": 5709212,
+      "parameter_binding": {
+        "symbol": "ProtoBullet_UnitParams",
+        "key": 1545633054,
+        "initializer_va": 4742736
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CElectroGripArm",
+      "native_class_key": 2483762009,
+      "registration_call_va": 4824879,
+      "factory_va": 4838400,
+      "extra_data_binding_va": 5717892,
+      "parameter_binding": {
+        "symbol": "ElectroGripArm_UnitParams",
+        "key": 402595644,
+        "initializer_va": 4824800
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPlasmaCannonArm",
+      "native_class_key": 2490871685,
+      "registration_call_va": 4825983,
+      "factory_va": 4839552,
+      "extra_data_binding_va": 5717812,
+      "parameter_binding": {
+        "symbol": "PlasmaCannonArm_UnitParams",
+        "key": 196439511,
+        "initializer_va": 4825904
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSpecialEffectGobject",
+      "native_class_key": 2492575598,
+      "registration_call_va": 4868172,
+      "factory_va": 4870640,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CBlastPulseLegs",
+      "native_class_key": 2522857595,
+      "registration_call_va": 4826623,
+      "factory_va": 4840208,
+      "extra_data_binding_va": 5717764,
+      "parameter_binding": {
+        "symbol": "BlastPulseLegs_UnitParams",
+        "key": 1609501111,
+        "initializer_va": 4826544
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CEMPTorso",
+      "native_class_key": 2524602568,
+      "registration_call_va": 4832687,
+      "factory_va": 4842544,
+      "extra_data_binding_va": 5717492,
+      "parameter_binding": {
+        "symbol": "EMPTorso_UnitParams",
+        "key": 3348781392,
+        "initializer_va": 4832608
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienStruct01",
+      "native_class_key": 2525785546,
+      "registration_call_va": 4564815,
+      "factory_va": 4565904,
+      "extra_data_binding_va": 5671044,
+      "parameter_binding": {
+        "symbol": "AlienStruct01_UnitParams",
+        "key": 78022410,
+        "initializer_va": 4564736
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CBasicTorso",
+      "native_class_key": 2561209770,
+      "registration_call_va": 4831775,
+      "factory_va": 4841680,
+      "extra_data_binding_va": 5717556,
+      "parameter_binding": {
+        "symbol": "BasicTorso_UnitParams",
+        "key": 2454457179,
+        "initializer_va": 4831696
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CTechTreeManager",
+      "native_class_key": 2581555389,
+      "registration_call_va": 4928844,
+      "factory_va": 4929696,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CCamera",
+      "native_class_key": 2583823861,
+      "registration_call_va": 4573548,
+      "factory_va": 4247984,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CRobotAssemblyBay",
+      "native_class_key": 2599104682,
+      "registration_call_va": 4813151,
+      "factory_va": 4415520,
+      "extra_data_binding_va": 5711224,
+      "parameter_binding": {
+        "symbol": "RobotAssemblyBay_UnitParams",
+        "key": 1179675088,
+        "initializer_va": 4813072
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMissileCarTurret",
+      "native_class_key": 2639939790,
+      "registration_call_va": 4663375,
+      "factory_va": 4663984,
+      "extra_data_binding_va": 5678060,
+      "parameter_binding": {
+        "symbol": "MissileCarTurret_UnitParams",
+        "key": 370775233,
+        "initializer_va": 4663296
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CImagingPole",
+      "native_class_key": 2687055613,
+      "registration_call_va": 4646991,
+      "factory_va": 4648240,
+      "extra_data_binding_va": 5675556,
+      "parameter_binding": {
+        "symbol": "ImagingPole_UnitParams",
+        "key": 3304744415,
+        "initializer_va": 4646912
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CWTLaser",
+      "native_class_key": 2718762133,
+      "registration_call_va": 4743359,
+      "factory_va": 4753632,
+      "extra_data_binding_va": 5709188,
+      "parameter_binding": {
+        "symbol": "WTLaser_UnitParams",
+        "key": 624446847,
+        "initializer_va": 4743280
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobotCrew2",
+      "native_class_key": 2730098708,
+      "registration_call_va": 4797263,
+      "factory_va": 4802720,
+      "extra_data_binding_va": 5711024,
+      "parameter_binding": {
+        "symbol": "RobotCrew_UnitParams",
+        "key": 3331756389,
+        "initializer_va": 4797008
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CArmorLegs",
+      "native_class_key": 2732309038,
+      "registration_call_va": 4829423,
+      "factory_va": 4840768,
+      "extra_data_binding_va": 5717644,
+      "parameter_binding": {
+        "symbol": "ArmorLegs_UnitParams",
+        "key": 1020512822,
+        "initializer_va": 4829344
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "COutpost",
+      "native_class_key": 2751433188,
+      "registration_call_va": 4931407,
+      "factory_va": 4936864,
+      "extra_data_binding_va": 5721316,
+      "parameter_binding": {
+        "symbol": "Outpost_UnitParams",
+        "key": 2110105983,
+        "initializer_va": 4931328
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDrillTruck",
+      "native_class_key": 2759656519,
+      "registration_call_va": 4605727,
+      "factory_va": 4612928,
+      "extra_data_binding_va": 5672232,
+      "parameter_binding": {
+        "symbol": "DrillTruck_UnitParams",
+        "key": 227622936,
+        "initializer_va": 4605648
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPreBuildButton",
+      "native_class_key": 2762602737,
+      "registration_call_va": 4733260,
+      "factory_va": 4247920,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CGunTankTurret",
+      "native_class_key": 2777828040,
+      "registration_call_va": 4927471,
+      "factory_va": 4928368,
+      "extra_data_binding_va": 5721208,
+      "parameter_binding": {
+        "symbol": "GunTankTurret_UnitParams",
+        "key": 2651581215,
+        "initializer_va": 4927392
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienGenericTorso",
+      "native_class_key": 2792233712,
+      "registration_call_va": 4832159,
+      "factory_va": 4842128,
+      "extra_data_binding_va": 5717524,
+      "parameter_binding": {
+        "symbol": "AlienGenericTorso_UnitParams",
+        "key": 3618176530,
+        "initializer_va": 4832080
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopForResearch",
+      "native_class_key": 2859150989,
+      "registration_call_va": 4983068,
+      "factory_va": 4993264,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CBlastOff",
+      "native_class_key": 2893054984,
+      "registration_call_va": 4658335,
+      "factory_va": 4658800,
+      "extra_data_binding_va": 5675640,
+      "parameter_binding": {
+        "symbol": "BlastOff_UnitParams",
+        "key": 3642301696,
+        "initializer_va": 4658256
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CImagingPoleSalvoTurret",
+      "native_class_key": 2932265488,
+      "registration_call_va": 4759295,
+      "factory_va": 4766272,
+      "extra_data_binding_va": 5710260,
+      "parameter_binding": {
+        "symbol": "ImagingPoleSalvoTurret_UnitParams",
+        "key": 2409761956,
+        "initializer_va": 4759216
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopToLocation",
+      "native_class_key": 2966966290,
+      "registration_call_va": 4985436,
+      "factory_va": 4993472,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CReconLegs",
+      "native_class_key": 3033005430,
+      "registration_call_va": 4831231,
+      "factory_va": 4841472,
+      "extra_data_binding_va": 5717572,
+      "parameter_binding": {
+        "symbol": "ReconLegs_UnitParams",
+        "key": 1927832391,
+        "initializer_va": 4831152
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CBlastPulse",
+      "native_class_key": 3058541399,
+      "registration_call_va": 4831871,
+      "factory_va": 4841840,
+      "extra_data_binding_va": 5717548,
+      "parameter_binding": {
+        "symbol": "BlastPulse_UnitParams",
+        "key": 4165755903,
+        "initializer_va": 4831792
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopLocation",
+      "native_class_key": 3071703705,
+      "registration_call_va": 4984284,
+      "factory_va": 4993360,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CArmorFistArm",
+      "native_class_key": 3115274638,
+      "registration_call_va": 4824303,
+      "factory_va": 4837824,
+      "extra_data_binding_va": 5717932,
+      "parameter_binding": {
+        "symbol": "ArmorFistArm_UnitParams",
+        "key": 3770619313,
+        "initializer_va": 4824224
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CFlyCam",
+      "native_class_key": 3116214228,
+      "registration_call_va": 4582444,
+      "factory_va": 4582688,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CEnergyShieldArm",
+      "native_class_key": 3150247982,
+      "registration_call_va": 4825071,
+      "factory_va": 4838624,
+      "extra_data_binding_va": 5717876,
+      "parameter_binding": {
+        "symbol": "EnergyShieldArm_UnitParams",
+        "key": 3550363976,
+        "initializer_va": 4824992
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMobileWallTruck",
+      "native_class_key": 3177674866,
+      "registration_call_va": 4667103,
+      "factory_va": 4678688,
+      "extra_data_binding_va": 5678468,
+      "parameter_binding": {
+        "symbol": "MobileWallTruck_UnitParams",
+        "key": 1551478788,
+        "initializer_va": 4667024
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CUndergroundElevator",
+      "native_class_key": 3188986123,
+      "registration_call_va": 4599727,
+      "factory_va": 4611808,
+      "extra_data_binding_va": 5672384,
+      "parameter_binding": {
+        "symbol": "UndergroundElevator_UnitParams",
+        "key": 1658450648,
+        "initializer_va": 4599648
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMultiplayDataUpdater",
+      "native_class_key": 3213568611,
+      "registration_call_va": 4324620,
+      "factory_va": 4344688,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CPrison",
+      "native_class_key": 3222970762,
+      "registration_call_va": 4871199,
+      "factory_va": 4872032,
+      "extra_data_binding_va": 5718744,
+      "parameter_binding": {
+        "symbol": "Prison_UnitParams",
+        "key": 2694499272,
+        "initializer_va": 4871120
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHighStrengthLegs",
+      "native_class_key": 3283394307,
+      "registration_call_va": 4829711,
+      "factory_va": 4841056,
+      "extra_data_binding_va": 5717620,
+      "parameter_binding": {
+        "symbol": "HighStrengthLegs_UnitParams",
+        "key": 1941035531,
+        "initializer_va": 4829632
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPowerPulse",
+      "native_class_key": 3289955330,
+      "registration_call_va": 4831967,
+      "factory_va": 4841936,
+      "extra_data_binding_va": 5717540,
+      "parameter_binding": {
+        "symbol": "PowerPulse_UnitParams",
+        "key": 4054866472,
+        "initializer_va": 4831888
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CResearchFacility",
+      "native_class_key": 3347163033,
+      "registration_call_va": 4767695,
+      "factory_va": 4769792,
+      "extra_data_binding_va": 5710336,
+      "parameter_binding": {
+        "symbol": "ResearchFacility_UnitParams",
+        "key": 3552655984,
+        "initializer_va": 4767616
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAttackEnhancer",
+      "native_class_key": 3393842352,
+      "registration_call_va": 4564975,
+      "factory_va": 4566496,
+      "extra_data_binding_va": 5671032,
+      "parameter_binding": {
+        "symbol": "AttackEnhancer_UnitParams",
+        "key": 1431674031,
+        "initializer_va": 4564896
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSurfaceElevator",
+      "native_class_key": 3400515978,
+      "registration_call_va": 4599631,
+      "factory_va": 4611424,
+      "extra_data_binding_va": 5672392,
+      "parameter_binding": {
+        "symbol": "SurfaceElevator_UnitParams",
+        "key": 3088101127,
+        "initializer_va": 4599552
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CShadowChaffTurret",
+      "native_class_key": 3409540226,
+      "registration_call_va": 4759679,
+      "factory_va": 4766960,
+      "extra_data_binding_va": 5710228,
+      "parameter_binding": {
+        "symbol": "ShadowChaffTurret_UnitParams",
+        "key": 3809851446,
+        "initializer_va": 4759600
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CCryoFarm",
+      "native_class_key": 3424898157,
+      "registration_call_va": 4587871,
+      "factory_va": 4589328,
+      "extra_data_binding_va": 5671472,
+      "parameter_binding": {
+        "symbol": "CryoFarm_UnitParams",
+        "key": 4005805350,
+        "initializer_va": 4587792
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSonarLegs",
+      "native_class_key": 3434188750,
+      "registration_call_va": 4828847,
+      "factory_va": 4840656,
+      "extra_data_binding_va": 5717652,
+      "parameter_binding": {
+        "symbol": "SonarLegs_UnitParams",
+        "key": 2568001886,
+        "initializer_va": 4828768
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CHoverJetWings",
+      "native_class_key": 3445373780,
+      "registration_call_va": 4626991,
+      "factory_va": 4628208,
+      "extra_data_binding_va": 5672812,
+      "parameter_binding": {
+        "symbol": "HoverJetWings_UnitParams",
+        "key": 663094782,
+        "initializer_va": 4626912
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CLevelAutoRun",
+      "native_class_key": 3477043204,
+      "registration_call_va": 4618332,
+      "factory_va": 4619056,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CShieldArm",
+      "native_class_key": 3505021238,
+      "registration_call_va": 4826239,
+      "factory_va": 4839792,
+      "extra_data_binding_va": 5717796,
+      "parameter_binding": {
+        "symbol": "ShieldArm_UnitParams",
+        "key": 1479072122,
+        "initializer_va": 4826160
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CWTMissile",
+      "native_class_key": 3505284156,
+      "registration_call_va": 4743263,
+      "factory_va": 4753392,
+      "extra_data_binding_va": 5709196,
+      "parameter_binding": {
+        "symbol": "WTMissile_UnitParams",
+        "key": 21109686,
+        "initializer_va": 4743184
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CGattlingBullet",
+      "native_class_key": 3508186895,
+      "registration_call_va": 4740143,
+      "factory_va": 4749616,
+      "extra_data_binding_va": 5709324,
+      "parameter_binding": {
+        "symbol": "GattlingBullet_UnitParams",
+        "key": 2259024519,
+        "initializer_va": 4740064
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienTurret",
+      "native_class_key": 3540257641,
+      "registration_call_va": 4927759,
+      "factory_va": 4928560,
+      "extra_data_binding_va": 5721188,
+      "parameter_binding": {
+        "symbol": "AlienTurret_UnitParams",
+        "key": 1633164550,
+        "initializer_va": 4927680
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CArcheologyStation",
+      "native_class_key": 3552813643,
+      "registration_call_va": 4871103,
+      "factory_va": 4871728,
+      "extra_data_binding_va": 5718752,
+      "parameter_binding": {
+        "symbol": "ArcheologyStation_UnitParams",
+        "key": 3346544215,
+        "initializer_va": 4871024
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAlienRocket",
+      "native_class_key": 3563048786,
+      "registration_call_va": 4748095,
+      "factory_va": 4757184,
+      "extra_data_binding_va": 5709096,
+      "parameter_binding": {
+        "symbol": "AlienRocket_UnitParams",
+        "key": 3783633207,
+        "initializer_va": 4748016
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CBasicLegs",
+      "native_class_key": 3579447967,
+      "registration_call_va": 4826527,
+      "factory_va": 4840112,
+      "extra_data_binding_va": 5717772,
+      "parameter_binding": {
+        "symbol": "BasicLegs_UnitParams",
+        "key": 4221267145,
+        "initializer_va": 4826448
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobotCrew3",
+      "native_class_key": 3585945730,
+      "registration_call_va": 4797295,
+      "factory_va": 4803232,
+      "extra_data_binding_va": 5711024,
+      "parameter_binding": {
+        "symbol": "RobotCrew_UnitParams",
+        "key": 3331756389,
+        "initializer_va": 4797008
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMobileArtilleryTurret",
+      "native_class_key": 3590441729,
+      "registration_call_va": 4570879,
+      "factory_va": 4571376,
+      "extra_data_binding_va": 5671116,
+      "parameter_binding": {
+        "symbol": "MobileArtilleryTurret_UnitParams",
+        "key": 2978891303,
+        "initializer_va": 4570800
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSnoopForDeathAll",
+      "native_class_key": 3639723798,
+      "registration_call_va": 4978780,
+      "factory_va": 4992944,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHoverBomberWings",
+      "native_class_key": 3653054684,
+      "registration_call_va": 4626447,
+      "factory_va": 4627744,
+      "extra_data_binding_va": 5672832,
+      "parameter_binding": {
+        "symbol": "HoverBomberWings_UnitParams",
+        "key": 4137487506,
+        "initializer_va": 4626368
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CBladeFistArm",
+      "native_class_key": 3701877458,
+      "registration_call_va": 4824207,
+      "factory_va": 4837712,
+      "extra_data_binding_va": 5717940,
+      "parameter_binding": {
+        "symbol": "BladeFistArm_UnitParams",
+        "key": 2820291769,
+        "initializer_va": 4824128
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRobotCrew",
+      "native_class_key": 3715196433,
+      "registration_call_va": 4797519,
+      "factory_va": 4804624,
+      "extra_data_binding_va": 5711024,
+      "parameter_binding": {
+        "symbol": "RobotCrew_UnitParams",
+        "key": 3331756389,
+        "initializer_va": 4797008
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CTracerBullet",
+      "native_class_key": 3719685963,
+      "registration_call_va": 4742063,
+      "factory_va": 4751776,
+      "extra_data_binding_va": 5709244,
+      "parameter_binding": {
+        "symbol": "TracerBullet_UnitParams",
+        "key": 3739617363,
+        "initializer_va": 4741984
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CEMPTorsoShell",
+      "native_class_key": 3729784551,
+      "registration_call_va": 4832591,
+      "factory_va": 4842448,
+      "extra_data_binding_va": 5717500,
+      "parameter_binding": {
+        "symbol": "EMPTorsoShell_UnitParams",
+        "key": 402690277,
+        "initializer_va": 4832512
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CDrillTruckTurret",
+      "native_class_key": 3749038681,
+      "registration_call_va": 4602335,
+      "factory_va": 4612656,
+      "extra_data_binding_va": 5672348,
+      "parameter_binding": {
+        "symbol": "DrillTruckTurret_UnitParams",
+        "key": 842342856,
+        "initializer_va": 4602256
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHTBullet",
+      "native_class_key": 3749074063,
+      "registration_call_va": 4741215,
+      "factory_va": 4750512,
+      "extra_data_binding_va": 5709296,
+      "parameter_binding": {
+        "symbol": "HTBullet_UnitParams",
+        "key": 2300009900,
+        "initializer_va": 4741136
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CRotaryBladeArm",
+      "native_class_key": 3757585979,
+      "registration_call_va": 4826079,
+      "factory_va": 4839664,
+      "extra_data_binding_va": 5717804,
+      "parameter_binding": {
+        "symbol": "RotaryBladeArm_UnitParams",
+        "key": 585292389,
+        "initializer_va": 4826000
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPowerBullet",
+      "native_class_key": 3771108200,
+      "registration_call_va": 4741871,
+      "factory_va": 4751296,
+      "extra_data_binding_va": 5709260,
+      "parameter_binding": {
+        "symbol": "PowerBullet_UnitParams",
+        "key": 3684742295,
+        "initializer_va": 4741792
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMobileWallGunTurret",
+      "native_class_key": 3790027823,
+      "registration_call_va": 4666143,
+      "factory_va": 4678032,
+      "extra_data_binding_va": 5678504,
+      "parameter_binding": {
+        "symbol": "MobileWallGunTurret_UnitParams",
+        "key": 3443693784,
+        "initializer_va": 4666064
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CNeutronBombTurret",
+      "native_class_key": 3802080588,
+      "registration_call_va": 4758751,
+      "factory_va": 4766064,
+      "extra_data_binding_va": 5710268,
+      "parameter_binding": {
+        "symbol": "NeutronBombTurret_UnitParams",
+        "key": 932958253,
+        "initializer_va": 4758672
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAcidSpitterArm",
+      "native_class_key": 3822416261,
+      "registration_call_va": 4824015,
+      "factory_va": 4837488,
+      "extra_data_binding_va": 5717956,
+      "parameter_binding": {
+        "symbol": "AcidSpitterArm_UnitParams",
+        "key": 4070945023,
+        "initializer_va": 4823936
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CSnoopSpecialDefenseRing",
+      "native_class_key": 3828359109,
+      "registration_call_va": 4988348,
+      "factory_va": 4993696,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CMarkSelected",
+      "native_class_key": 3878548379,
+      "registration_call_va": 4706508,
+      "factory_va": 4728496,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CHoverTruck",
+      "native_class_key": 3927000144,
+      "registration_call_va": 4631663,
+      "factory_va": 4646256,
+      "extra_data_binding_va": 5673236,
+      "parameter_binding": {
+        "symbol": "HoverTruck_UnitParams",
+        "key": 2460365983,
+        "initializer_va": 4631584
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CAIStratPoint",
+      "native_class_key": 3928130089,
+      "registration_call_va": 4559196,
+      "factory_va": 4559376,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CTectonicTorpedoTurret",
+      "native_class_key": 3960032844,
+      "registration_call_va": 4759391,
+      "factory_va": 4766416,
+      "extra_data_binding_va": 5710252,
+      "parameter_binding": {
+        "symbol": "TectonicTorpedoTurret_UnitParams",
+        "key": 61553959,
+        "initializer_va": 4759312
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CGunTank",
+      "native_class_key": 3991551018,
+      "registration_call_va": 4927631,
+      "factory_va": 4928464,
+      "extra_data_binding_va": 5721196,
+      "parameter_binding": {
+        "symbol": "GunTank_UnitParams",
+        "key": 1015363989,
+        "initializer_va": 4927552
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CPowerFistArm",
+      "native_class_key": 4006797934,
+      "registration_call_va": 4824447,
+      "factory_va": 4837936,
+      "extra_data_binding_va": 5717924,
+      "parameter_binding": {
+        "symbol": "PowerFistArm_UnitParams",
+        "key": 4232337521,
+        "initializer_va": 4824368
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CSniperLaserArm",
+      "native_class_key": 4016335721,
+      "registration_call_va": 4826335,
+      "factory_va": 4839904,
+      "extra_data_binding_va": 5717788,
+      "parameter_binding": {
+        "symbol": "SniperLaserArm_UnitParams",
+        "key": 3887485231,
+        "initializer_va": 4826256
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CNullGobject",
+      "native_class_key": 4065961561,
+      "registration_call_va": 4861628,
+      "factory_va": 4862112,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CQueueCommandManager",
+      "native_class_key": 4072289892,
+      "registration_call_va": 4584492,
+      "factory_va": 4587120,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CEMPShell",
+      "native_class_key": 4105662128,
+      "registration_call_va": 4745359,
+      "factory_va": 4755056,
+      "extra_data_binding_va": 5709156,
+      "parameter_binding": {
+        "symbol": "EMPShell_UnitParams",
+        "key": 1190435212,
+        "initializer_va": 4745280
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMArtillery",
+      "native_class_key": 4146634558,
+      "registration_call_va": 4741407,
+      "factory_va": 4751040,
+      "extra_data_binding_va": 5709280,
+      "parameter_binding": {
+        "symbol": "MArtillery_UnitParams",
+        "key": 1389997932,
+        "initializer_va": 4741328
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMobileWallMissileLauncher",
+      "native_class_key": 4154925012,
+      "registration_call_va": 4666335,
+      "factory_va": 4678352,
+      "extra_data_binding_va": 5678488,
+      "parameter_binding": {
+        "symbol": "MobileWallMissileLauncher_UnitParams",
+        "key": 2503470680,
+        "initializer_va": 4666256
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": true
+    },
+    {
+      "native_class": "CMenuPointer",
+      "native_class_key": 4177628356,
+      "registration_call_va": 4305068,
+      "factory_va": 4247744,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CWorld",
+      "native_class_key": 4200984516,
+      "registration_call_va": 4995196,
+      "factory_va": 4247680,
+      "extra_data_binding_va": 0,
+      "parameter_binding": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    },
+    {
+      "native_class": "CLava",
+      "native_class_key": 4253672279,
+      "registration_call_va": 4648671,
+      "factory_va": 4652912,
+      "extra_data_binding_va": 5675616,
+      "parameter_binding": {
+        "symbol": "Lava_UnitParams",
+        "key": 3522107638,
+        "initializer_va": 4648592
+      },
+      "implementation": "NOT_IMPLEMENTED",
+      "behavior_comparison": "NOT_RUN",
+      "parameter_records_decoded": false
+    }
+  ]
+}

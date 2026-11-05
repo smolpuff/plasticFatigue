@@ -1,0 +1,195 @@
+{
+  "schema": "pf.fixture-breakup.v1",
+  "provenance": "New partitions of project-authored CryoFarm geometry; no original-game assets",
+  "entities": [
+    {
+      "name": "CryoFarm_Break0",
+      "offset_cm": [
+        0.0,
+        0.0,
+        35.5
+      ],
+      "bounds_cm": [
+        [
+          -352.5,
+          -262.5,
+          -35.5
+        ],
+        [
+          352.5,
+          262.5,
+          35.5
+        ]
+      ],
+      "triangles": 3000
+    },
+    {
+      "name": "CryoFarm_Break1",
+      "offset_cm": [
+        200.5,
+        0.0,
+        257.5
+      ],
+      "bounds_cm": [
+        [
+          -105.5,
+          -223.5,
+          -202.5
+        ],
+        [
+          105.5,
+          223.5,
+          202.5
+        ]
+      ],
+      "triangles": 16160
+    },
+    {
+      "name": "CryoFarm_Break2",
+      "offset_cm": [
+        -235.0,
+        -142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break3",
+      "offset_cm": [
+        -235.0,
+        142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break4",
+      "offset_cm": [
+        -80.0,
+        -142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break5",
+      "offset_cm": [
+        -80.0,
+        142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break6",
+      "offset_cm": [
+        75.0,
+        -142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break7",
+      "offset_cm": [
+        75.0,
+        142.0,
+        207.25
+      ],
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25
+        ],
+        [
+          57.0,
+          57.0,
+          147.25
+        ]
+      ],
+      "triangles": 5872
+    },
+    {
+      "name": "CryoFarm_Break8",
+      "offset_cm": [
+        -10.0,
+        0.0,
+        352.0
+      ],
+      "bounds_cm": [
+        [
+          -270.0,
+          -142.0,
+          -11.0
+        ],
+        [
+          270.0,
+          142.0,
+          11.0
+        ]
+      ],
+      "triangles": 7648
+    }
+  ]
+}

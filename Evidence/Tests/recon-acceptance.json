@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-04T21:30:49.307906+00:00",
+  "status": "LOCAL_GAMEPLAY_PASS_ORIGINAL_PARITY_UNVERIFIED",
+  "inner_exe_sha256": "c7dda02eb28a8105734307465adfb712b38210fec7bad4be5938801c616fcb10",
+  "strict_cpp": {
+    "command": "Tools/test-recon.ps1",
+    "passed": true,
+    "scope": [
+      "Ordered pole build/Stop/resume",
+      "Per-owner/layer/radius coverage, hidden target rejection and cancellation",
+      "New underground exploration persistence/malformed-payload rejection",
+      "Native recon-component production/selected assembly/leg loss"
+    ]
+  },
+  "engine": {
+    "package_seconds": 44.17,
+    "editor_seconds": 29.85,
+    "material_error_gate": "PASS",
+    "runtime": "Evidence/Tests/recon-runtime.json",
+    "assertion_failures": 0,
+    "actual_game_captures": "Evidence/Runs/recon"
+  },
+  "delivery": {
+    "runtime_files": 28,
+    "archives": [
+      "Candidate",
+      "Development",
+      "Combined",
+      "CombatHUDCandidate"
+    ],
+    "saved_files_preserved": {
+      "Development": 67,
+      "Combined": 62,
+      "CombatHUDCandidate": 25
+    }
+  },
+  "test_failures_retained": [
+    "Evidence/Logs/recon-underground-first.log: driver selected components before prior tick; corrected with authoritative tick wait",
+    "Evidence/Logs/recon-underground-corrected-driver.log: functional pass but first underground fixture truck was embedded in rock; opened acceptance-only chamber and recaptured"
+  ],
+  "limits": [
+    "Radii, LOS, sharing and native tech availability INFERRED",
+    "Recon Enhancer UNKNOWN",
+    "Original game runtime comparison NOT_RUN",
+    "No old controls/base/save UI/multiplayer suites rerun",
+    "No new aggregate FPS or final art approval",
+    "VM deferred and untouched"
+  ]
+}

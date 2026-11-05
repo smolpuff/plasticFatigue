@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "records": 411,
+  "fields_compared": 4110,
+  "native_types_compared": 202,
+  "comparison": "Compiled remake values vs static original resource metadata; not original runtime"
+}

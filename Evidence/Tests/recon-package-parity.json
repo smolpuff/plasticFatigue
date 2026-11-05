@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-04T21:29:54.747901+00:00",
+  "scope": "Tested surface/underground fog, persistent exploration, Imaging Pole and assembled recon-component gameplay. Provisional existing source art, no art pipeline regeneration. Saved preserved.",
+  "archives": [
+    "Candidate",
+    "Development",
+    "Combined",
+    "CombatHUDCandidate"
+  ],
+  "inner_exe_sha256": "c7dda02eb28a8105734307465adfb712b38210fec7bad4be5938801c616fcb10",
+  "files": [
+    {
+      "path": "Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll",
+      "sha256": "26113f7ba29a99ca6dbc2382b358c866a68c5fc216ff5f176f0e974b604893c3"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll",
+      "sha256": "50302d524870b678f4c28afd18bd8ab01e97ddd3a571cd5db655dc4b944716f5"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll",
+      "sha256": "1045346aa09570d6822ab60846faa05c57064b1de6073828c753a83d678b0013"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll",
+      "sha256": "554105bb9b8610c933e05861938d518289b310665d8316dc6200e2c2ab1dc92b"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll",
+      "sha256": "05bfb55d52c5b90df85d423ba89b2a17161fa51180e3b94eb3ad3b0c1b4ecc14"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll",
+      "sha256": "1808c294fa51ace8a2dd2a746aa04b982ae3bbffa622e4c267d224ad83f8254b"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.dll",
+      "sha256": "2f36797f1bec116df070d932cbccae42fe99ec9bdba9b5b87f406e96e8dc61b2"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_crash_diagnostic.dll",
+      "sha256": "8a6ddbc3c1bab3dec3b94130e26b17574361cc87383ebc61bcb388c8ac787b19"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.dll",
+      "sha256": "c1fd377d17d7f91b9caada87f3642244aa80ce19fc235b0c4a57de3a9edb353a"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.dll",
+      "sha256": "02951b037469f48ca295955dfba8c426830463423b5c08b2fac7df40c4fd7e19"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_shader_object.dll",
+      "sha256": "b919c9fafe9fb3d1694a76c5a5ca070201eaa83fe049432f6add39b9d948dc0a"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.dll",
+      "sha256": "477d729cc827daebb5bbe43989b68cc1871e3d9d0b603e3758af61acd28f0620"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.dll",
+      "sha256": "e3efda6fbf877c9f4f1d1d551afc1c889b4892d0af4c4537706a66cc9c2d6315"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64/WinPixEventRuntime.dll",
+      "sha256": "cb8decc98fb12f209d2dc99d46fd113ccabb937bc66ec5c02313a85ae58e434f"
+    },
+    {
+      "path": "Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll",
+      "sha256": "bf0fc3902b3bd84da3406370fca75b3c70bb2f1901aa72d51c689a3d7368babe"
+    },
+    {
+      "path": "Engine/Plugins/NNE/NNERuntimeORT/Binaries/ThirdParty/Onnxruntime/Win64/onnxruntime.dll",
+      "sha256": "3732c47fe88117a50c83b125122676d3637b7edc5624631bca7e7fb9ad073b07"
+    },
+    {
+      "path": "PlasticFatigue.exe",
+      "sha256": "4e3bb3622ca29034b8dbaa2e74f3c37752b1dad73cedfe286a9088850c9df17b"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/D3D12/x64/D3D12Core.dll",
+      "sha256": "81390fdb18051864a687344b2e90dcebd8221f8a3085bb2de61cc4d5d5cd1f7d"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/D3D12/x64/d3d12SDKLayers.dll",
+      "sha256": "a8cf9479634637ccf504768d130bc92eaa3dba40b7e691235034bee513dad5c4"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/DML/x64/DirectML.dll",
+      "sha256": "1360c25e2ea821a7b7167ccdc3240a8bcb62ed1f49179231466ebf36f06c8072"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/PlasticFatigue.exe",
+      "sha256": "c7dda02eb28a8105734307465adfb712b38210fec7bad4be5938801c616fcb10"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/tbb12.dll",
+      "sha256": "691983b2655a47533c5b9022881682f8dbcaecd11e8bdb741d265640d672b1a3"
+    },
+    {
+      "path": "PlasticFatigue/Binaries/Win64/tbbmalloc.dll",
+      "sha256": "7e4c77616dbb7703dcf75670031fd89eb1a930fa6054991e74f5188e7f6dc240"
+    },
+    {
+      "path": "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.pak",
+      "sha256": "3e9a7d0969f078f1ca6386c7d3a04de51438330e229ad6b8deebfcc145367a62"
+    },
+    {
+      "path": "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.ucas",
+      "sha256": "a47e1c39f6cbf339132a604b02ddafd6b780c02e604613a13a8e47f1d9839b64"
+    },
+    {
+      "path": "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.utoc",
+      "sha256": "9bf8f751eeaffd7686b76af3cd13322bc0b7b4a77807bac493012c54469437dc"
+    },
+    {
+      "path": "PlasticFatigue/Content/Paks/global.ucas",
+      "sha256": "7374e5d9d0f2f447d953028cbaff9f8109e12c2fba60434707e4b9380ff848eb"
+    },
+    {
+      "path": "PlasticFatigue/Content/Paks/global.utoc",
+      "sha256": "3345f8485b641a395fe7da77a1eb37f928296d808717382a044bbe91ad126c72"
+    }
+  ],
+  "saved_files_preserved": {
+    "Development": 67,
+    "Combined": 62,
+    "CombatHUDCandidate": 25
+  }
+}

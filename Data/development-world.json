@@ -1,0 +1,31 @@
+{
+  "schema": "pf.development-world.v1",
+  "status": "INFERRED development fixture; not recovered native maps or timings",
+  "rules_evidence": "Data/Original/manual-reference.json: world.layers, world.elevators, world.outpost_launch, world.outpost_teleport",
+  "implemented_by": "Source/PlasticFatigue/Game/LayerWorld.h / MatchState.h",
+  "grid": {
+    "width": 160,
+    "cell_cm": 150,
+    "minimum_cm": -12000
+  },
+  "timing_ticks": {
+    "excavation_stamp": 30,
+    "aircraft_transfer": 45,
+    "launch_elevator": 60,
+    "teleport": 15
+  },
+  "native_parity": "UNVERIFIED",
+  "new_fixture_entities": [
+    "CDrillTruck",
+    "CSurfaceElevator",
+    "CUndergroundElevator",
+    "COutpost"
+  ],
+  "art": "Project-authored development representations; accepted mech retained",
+  "remaining": [
+    "Native terrain formats and exact maps",
+    "Native travel/dig algorithms and timing",
+    "Jet-pack Combot eligibility when component system exists",
+    "Layer-specific fog/shroud and source combat weapons"
+  ]
+}

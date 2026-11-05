@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "started_utc": "2026-11-02T01:05:35.9539782Z",
+  "artifacts": "Evidence/Runs/network-20261102T010535953",
+  "process_ids": [
+    41856,
+    55944,
+    2432
+  ],
+  "processes": 3,
+  "remote_clients": 2,
+  "rejected_handshake_probes": 9,
+  "rendered_clients": 0,
+  "host_renderer": "NullRHI",
+  "endpoint": "127.0.0.1:28741",
+  "reports": [
+    {
+      "passed": true,
+      "client": false,
+      "player": 0,
+      "tick": 180,
+      "hash": "11009159893063867471",
+      "accepted": 4,
+      "rejected": 2,
+      "snapshots": 0,
+      "scope": "Real TCP authoritative UE match processes; early transport fixture, not original multiplayer modes or LAN qualification"
+    },
+    {
+      "passed": true,
+      "client": true,
+      "player": 1,
+      "tick": 180,
+      "hash": "11009159893063867471",
+      "accepted": 2,
+      "rejected": 1,
+      "snapshots": 63,
+      "scope": "Real TCP authoritative UE match processes; early transport fixture, not original multiplayer modes or LAN qualification"
+    },
+    {
+      "passed": true,
+      "client": true,
+      "player": 2,
+      "tick": 180,
+      "hash": "11009159893063867471",
+      "accepted": 2,
+      "rejected": 1,
+      "snapshots": 62,
+      "scope": "Real TCP authoritative UE match processes; early transport fixture, not original multiplayer modes or LAN qualification"
+    }
+  ],
+  "scope": "Real separate UE processes over TCP loopback; no original protocol or 4/8-client LAN/mode qualification"
+}

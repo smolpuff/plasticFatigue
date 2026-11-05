@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/leaves_scatter.leaves_scatter",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x00000178C8AFB560) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/ph_shed_ground_leaves_diff.ph_shed_ground_leaves_diff",
+      "MetallicRoughnessTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/ph_shed_ground_leaves_nor_gl.ph_shed_ground_leaves_nor_gl",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  },
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_glass.modular_urban_apartments_facade_glass",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x00000178D5D6FD60) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha1.modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha1",
+      "MetallicRoughnessTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough1.modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough1",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_nor_gl1.modular_urban_apartments_facade_objects_nor_gl1",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  },
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_objects.modular_urban_apartments_facade_objects",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x00000178489F4560) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha.modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha",
+      "MetallicRoughnessTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough.modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_nor_gl.modular_urban_apartments_facade_objects_nor_gl",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  },
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/potted_plant_01_leaves.potted_plant_01_leaves",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x00000178E1FC1D60) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/potted_plant_01_leaves_diff_1k.potted_plant_01_leaves_diff_1k",
+      "MetallicRoughnessTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/potted_plant_01_leaves_rough_1k.potted_plant_01_leaves_rough_1k",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/potted_plant_01_leaves_nor_gl_1k.potted_plant_01_leaves_nor_gl_1k",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  },
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/tree_small_02_leaves.tree_small_02_leaves",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x0000017837FFDD60) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/tree_small_02_leaves_diff_1k_png.tree_small_02_leaves_diff_1k_png",
+      "MetallicRoughnessTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/tree_small_02_leaves_rough_1k_png.tree_small_02_leaves_rough_1k_png",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/tree_small_02_leaves_nor_gl_1k_png.tree_small_02_leaves_nor_gl_1k_png",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  },
+  {
+    "path": "/Game/VisualProof/Environment/Alley/Alley/Materials/weed_plant_02.weed_plant_02",
+    "parent": "/Game/VisualProof/Materials/ImportedParents/MI_Default_Blend_DS_cbec8c04.MI_Default_Blend_DS_cbec8c04",
+    "overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x0000017882EC8D60) {}>",
+    "textures": {
+      "BaseColorTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/weed_plant_02_diff_1k.weed_plant_02_diff_1k",
+      "MetallicRoughnessTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/weed_plant_02_rough_1k.weed_plant_02_rough_1k",
+      "NormalTexture": "/Game/VisualProof/Environment/Alley/Alley/Textures/weed_plant_02_nor_gl_1k.weed_plant_02_nor_gl_1k",
+      "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+      "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+      "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+    }
+  }
+]

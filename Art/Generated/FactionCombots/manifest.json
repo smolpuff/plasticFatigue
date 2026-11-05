@@ -1,0 +1,847 @@
+{
+  "variants": [
+    {
+      "style": 1,
+      "name": "RimTech",
+      "author": "Project-authored geometry; existing project kit derivative",
+      "status": "Faction-inspired functional placeholder, not original model parity",
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 104728,
+          "expected_bounds_cm": [
+            [
+              -119.5,
+              -176.0,
+              -67.109
+            ],
+            [
+              114.5,
+              176.0,
+              208.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Rubber",
+            "Optics",
+            "Paint_White",
+            "Paint_Blue"
+          ]
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 52216,
+          "expected_bounds_cm": [
+            [
+              -63.1582,
+              -57.984,
+              -130.28
+            ],
+            [
+              78.7,
+              54.6503,
+              57.0
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Gunmetal",
+            "Paint_White",
+            "Paint_Blue"
+          ]
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 28252,
+          "expected_bounds_cm": [
+            [
+              -51.6221,
+              -49.5,
+              -145.2973
+            ],
+            [
+              75.5,
+              51.7,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Paint_Blue",
+            "Paint_White",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 52216,
+          "expected_bounds_cm": [
+            [
+              -63.1582,
+              -54.6503,
+              -130.28
+            ],
+            [
+              78.7,
+              59.7,
+              57.0
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Gunmetal",
+            "Paint_White",
+            "Paint_Blue"
+          ]
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 68724,
+          "expected_bounds_cm": [
+            [
+              -51.6221,
+              -49.5,
+              -87.342
+            ],
+            [
+              195.2,
+              51.7,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Optics",
+            "Paint_Blue",
+            "Paint_White",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 15460,
+          "expected_bounds_cm": [
+            [
+              -68.5,
+              -104.9516,
+              -45.0
+            ],
+            [
+              78.7,
+              104.9516,
+              71.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Paint_White",
+            "Paint_Blue"
+          ]
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -48.9732,
+              -123.64
+            ],
+            [
+              65.4,
+              42.9824,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Paint_White",
+            "Paint_Blue",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 61052,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Gunmetal",
+            "Paint_Blue",
+            "Paint_White"
+          ]
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -55.0,
+              -41.5
+            ],
+            [
+              107.2,
+              52.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Paint_Blue",
+            "Rubber",
+            "Gunmetal",
+            "Paint_White"
+          ]
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -42.9824,
+              -123.64
+            ],
+            [
+              65.4,
+              48.9732,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Paint_White",
+            "Paint_Blue",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 61052,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Gunmetal",
+            "Paint_Blue",
+            "Paint_White"
+          ]
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -52.0,
+              -41.5
+            ],
+            [
+              107.2,
+              55.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel",
+            "Paint_Blue",
+            "Rubber",
+            "Gunmetal",
+            "Paint_White"
+          ]
+        }
+      ]
+    },
+    {
+      "style": 2,
+      "name": "MilAgro",
+      "author": "Project-authored geometry; existing project kit derivative",
+      "status": "Faction-inspired functional placeholder, not original model parity",
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 121072,
+          "expected_bounds_cm": [
+            [
+              -119.5,
+              -176.0,
+              -67.109
+            ],
+            [
+              120.5,
+              176.0,
+              226.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Rubber.001",
+            "Optics.001",
+            "Paint_White.001",
+            "Paint_Blue.001"
+          ]
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 50968,
+          "expected_bounds_cm": [
+            [
+              -75.2341,
+              -72.322,
+              -130.28
+            ],
+            [
+              78.7,
+              72.322,
+              70.0
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Gunmetal.001",
+            "Paint_White.001",
+            "Paint_Blue.001"
+          ]
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 23596,
+          "expected_bounds_cm": [
+            [
+              -51.6221,
+              -94.954,
+              -222.0
+            ],
+            [
+              75.5,
+              94.954,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Paint_Blue.001",
+            "Paint_White.001",
+            "Rubber.001"
+          ]
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 50968,
+          "expected_bounds_cm": [
+            [
+              -75.2341,
+              -72.322,
+              -130.28
+            ],
+            [
+              78.7,
+              72.322,
+              70.0
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Gunmetal.001",
+            "Paint_White.001",
+            "Paint_Blue.001"
+          ]
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 72336,
+          "expected_bounds_cm": [
+            [
+              -51.6221,
+              -49.5,
+              -90.0
+            ],
+            [
+              195.2,
+              78.8405,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Rubber.001",
+            "Paint_Blue.001",
+            "Paint_White.001"
+          ]
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 15460,
+          "expected_bounds_cm": [
+            [
+              -68.5,
+              -104.9516,
+              -45.0
+            ],
+            [
+              78.7,
+              104.9516,
+              71.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Paint_White.001",
+            "Paint_Blue.001"
+          ]
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -48.9732,
+              -123.64
+            ],
+            [
+              65.4,
+              42.9824,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Paint_White.001",
+            "Paint_Blue.001",
+            "Rubber.001"
+          ]
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 60760,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Gunmetal.001",
+            "Paint_Blue.001",
+            "Paint_White.001"
+          ]
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -55.0,
+              -41.5
+            ],
+            [
+              107.2,
+              52.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Paint_Blue.001",
+            "Rubber.001",
+            "Gunmetal.001",
+            "Paint_White.001"
+          ]
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -42.9824,
+              -123.64
+            ],
+            [
+              65.4,
+              48.9732,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal.001",
+            "Steel.001",
+            "Paint_White.001",
+            "Paint_Blue.001",
+            "Rubber.001"
+          ]
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 60760,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Gunmetal.001",
+            "Paint_Blue.001",
+            "Paint_White.001"
+          ]
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -52.0,
+              -41.5
+            ],
+            [
+              107.2,
+              55.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel.001",
+            "Paint_Blue.001",
+            "Rubber.001",
+            "Gunmetal.001",
+            "Paint_White.001"
+          ]
+        }
+      ]
+    },
+    {
+      "style": 3,
+      "name": "Neuropa",
+      "author": "Project-authored geometry; existing project kit derivative",
+      "status": "Faction-inspired functional placeholder, not original model parity",
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 112904,
+          "expected_bounds_cm": [
+            [
+              -119.5,
+              -176.0,
+              -67.109
+            ],
+            [
+              122.0,
+              176.0,
+              240.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal.002",
+            "Steel.002",
+            "Rubber.002",
+            "Optics.002",
+            "Paint_White.002",
+            "Paint_Blue.002"
+          ]
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 53076,
+          "expected_bounds_cm": [
+            [
+              -63.1582,
+              -57.984,
+              -130.28
+            ],
+            [
+              78.7,
+              54.6503,
+              84.4052
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Gunmetal.002",
+            "Paint_White.002",
+            "Paint_Blue.002"
+          ]
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 38964,
+          "expected_bounds_cm": [
+            [
+              -73.7831,
+              -49.5,
+              -185.0
+            ],
+            [
+              102.5,
+              51.7,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal",
+            "Steel",
+            "Paint_Blue",
+            "Paint_White",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 53076,
+          "expected_bounds_cm": [
+            [
+              -63.1582,
+              -54.6503,
+              -130.28
+            ],
+            [
+              78.7,
+              59.7,
+              84.4052
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Gunmetal.002",
+            "Paint_White.002",
+            "Paint_Blue.002"
+          ]
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 68724,
+          "expected_bounds_cm": [
+            [
+              -51.6221,
+              -49.5,
+              -87.342
+            ],
+            [
+              195.2,
+              51.7,
+              53.1411
+            ]
+          ],
+          "materials": [
+            "Gunmetal.002",
+            "Steel.002",
+            "Optics.002",
+            "Paint_Blue.002",
+            "Paint_White.002",
+            "Rubber.002"
+          ]
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 15460,
+          "expected_bounds_cm": [
+            [
+              -68.5,
+              -104.9516,
+              -45.0
+            ],
+            [
+              78.7,
+              104.9516,
+              71.0
+            ]
+          ],
+          "materials": [
+            "Gunmetal.002",
+            "Steel.002",
+            "Paint_White.002",
+            "Paint_Blue.002"
+          ]
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -48.9732,
+              -123.64
+            ],
+            [
+              65.4,
+              42.9824,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal.002",
+            "Steel.002",
+            "Paint_White.002",
+            "Paint_Blue.002",
+            "Rubber.002"
+          ]
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 61052,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Gunmetal.002",
+            "Paint_Blue.002",
+            "Paint_White.002"
+          ]
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -55.0,
+              -41.5
+            ],
+            [
+              107.2,
+              52.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Paint_Blue.002",
+            "Rubber.002",
+            "Gunmetal.002",
+            "Paint_White.002"
+          ]
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 20112,
+          "expected_bounds_cm": [
+            [
+              -52.4566,
+              -42.9824,
+              -123.64
+            ],
+            [
+              65.4,
+              48.9732,
+              1.6063
+            ]
+          ],
+          "materials": [
+            "Gunmetal.002",
+            "Steel.002",
+            "Paint_White.002",
+            "Paint_Blue.002",
+            "Rubber.002"
+          ]
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 61052,
+          "expected_bounds_cm": [
+            [
+              -53.8,
+              -51.5,
+              -143.8
+            ],
+            [
+              56.25,
+              53.7,
+              31.2089
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Gunmetal.002",
+            "Paint_Blue.002",
+            "Paint_White.002"
+          ]
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 12160,
+          "expected_bounds_cm": [
+            [
+              -55.5,
+              -52.0,
+              -41.5
+            ],
+            [
+              107.2,
+              55.0,
+              20.0
+            ]
+          ],
+          "materials": [
+            "Steel.002",
+            "Paint_Blue.002",
+            "Rubber.002",
+            "Gunmetal.002",
+            "Paint_White.002"
+          ]
+        }
+      ]
+    }
+  ],
+  "license": "New project-authored geometry; no third-party model downloads"
+}

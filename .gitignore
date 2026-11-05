@@ -1,0 +1,69 @@
+# ============================================================
+# PlasticFatigue - Unreal Engine 5.8
+# SOURCE REPOSITORY
+# ============================================================
+
+# Unreal generated files
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# Packaged builds
+Builds/
+StagedBuilds/
+WindowsNoEditor/
+WindowsServer/
+LinuxServer/
+Packaged/
+
+Evidence/Runs
+Evidence/Logs
+Saved/*
+
+# IDE generated files
+.vs/
+.idea/
+.vscode/
+*.sln
+*.suo
+*.user
+*.userosscache
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+
+# Compiler output
+*.obj
+*.pch
+*.ipch
+*.ilk
+*.pdb
+*.idb
+*.tlog
+*.lastbuildstate
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+*.dmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local caches
+__pycache__/
+*.pyc
+.venv/
+.local/
+
+# Previous Git repository backup
+.git-old/
+
+# Large external art source files
+Art/External/PolyHaven/hidden_alley_scene/
+Art/Generated/Alley/

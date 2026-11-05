@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "scope": "New development geometry, not native catalog/art parity",
+  "entities": [
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break0",
+      "bounds_cm": [
+        [
+          -352.5,
+          -262.5,
+          -35.5
+        ],
+        [
+          352.5,
+          262.5,
+          35.5
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break1",
+      "bounds_cm": [
+        [
+          -105.50000762939453,
+          -223.50001525878906,
+          -202.49996948242188
+        ],
+        [
+          105.49998474121094,
+          223.50001525878906,
+          202.49996948242188
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break2",
+      "bounds_cm": [
+        [
+          -56.99999237060547,
+          -56.99999237060547,
+          -147.25001525878906
+        ],
+        [
+          56.99999237060547,
+          57.0,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break3",
+      "bounds_cm": [
+        [
+          -56.99999237060547,
+          -57.0,
+          -147.25001525878906
+        ],
+        [
+          56.99999237060547,
+          56.99999237060547,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break4",
+      "bounds_cm": [
+        [
+          -57.0,
+          -56.99999237060547,
+          -147.25001525878906
+        ],
+        [
+          56.99999237060547,
+          57.0,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break5",
+      "bounds_cm": [
+        [
+          -57.0,
+          -57.0,
+          -147.25001525878906
+        ],
+        [
+          57.000003814697266,
+          56.99999237060547,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break6",
+      "bounds_cm": [
+        [
+          -56.99999237060547,
+          -56.99999237060547,
+          -147.25001525878906
+        ],
+        [
+          57.0,
+          57.0,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break7",
+      "bounds_cm": [
+        [
+          -56.99999237060547,
+          -57.0,
+          -147.25001525878906
+        ],
+        [
+          56.99999237060547,
+          56.99999237060547,
+          147.24998474121094
+        ]
+      ],
+      "lods": 4
+    },
+    {
+      "mesh": "/Game/VisualProof/WorldFixtures/CryoFarm_Break8",
+      "bounds_cm": [
+        [
+          -269.9999694824219,
+          -142.0,
+          -11.00001335144043
+        ],
+        [
+          269.9999694824219,
+          142.0,
+          11.00001335144043
+        ]
+      ],
+      "lods": 4
+    }
+  ]
+}

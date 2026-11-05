@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-03T02:06:14.841065+00:00",
+  "scope": "Partial real building functions, NOT complete native building catalog implementation",
+  "inner_exe_sha256": "ed0b657b08a7faff2ea2cea8e0dc6ad2800b0138ae6097a6f5e91b003411e0d1",
+  "identical_runtime_files": 28,
+  "structure_classes_inventoried": 25,
+  "linked_component_entries": 12,
+  "catalog": "Data/Development/building-catalog.json",
+  "features": [
+    "Constructible Defense Relay / Outpost / Aircraft Hangar added to existing five choices",
+    "Connected owner/layer shield rings; disconnected relays cannot power themselves",
+    "Vehicle Factory produces real movable Hover Truck and Drill Truck; mixed queues capped10 per type; right-click cancels matching type",
+    "Hangar produces Hover Jet and supports explicit paid aircraft return-to-hangar repair; aircraft combat/bomber/docking unfinished",
+    "Explicit paid Hover Truck field repair of living units/structures; attached sample Combot components only; no regrowth",
+    "V10 persists repair jobs/timers and generalized queues; v9 read path retained"
+  ],
+  "executed": {
+    "focused_msvc": "PASS /W4 /WX /fp:strict; all eight build choices, shield source/disconnection, mixed queues, actual Drill/Jet spawn, field/hangar repair, Stop, shortages, invalid output/layer rejection and save/replay",
+    "packaging": "PASS final BuildCookRun41.56s, exit0",
+    "editor": "Initial implementation PASS13.52s; subsequent editor relink blocked LNK1104 because project DLL loaded; current standalone package built successfully without closing editor",
+    "runtime": {
+      "passed": true,
+      "build_menu_placement_cancel": true,
+      "explicit_harvest": true,
+      "factory_queue_spawn_rally": true,
+      "drill_queue_ui": true,
+      "hangar_repair_ui": true,
+      "save_replay": true
+    },
+    "review": "Limited independent read-only review flagged underground aircraft queue deadlock; fixed eligibility check and regression. Reviewer subsequently errored; no full independent audit completion claimed",
+    "failures_corrected": [
+      "Test-only fixture underfunded staff prevented initialization; granted test-only staff and added clean failure exit",
+      "Stop assertion ran before authoritative tick after screenshot stall; now waits for tick and validates dispatched Stop",
+      "Test-only hangar was obscured by city roof; moved fixture and inspected genuine final capture"
+    ]
+  },
+  "capture_inspected": "Evidence/Runs/base-economy/base_05_hangar_repair.png",
+  "remaining": [
+    "Parts Factory, assembly, salvage/research and all native component dependencies",
+    "AIL and captured enhancer effects; imaging/recon/fog functions",
+    "Mobile wall connections/movement/turrets; rail payloads and PDS",
+    "Player-built elevators and full native outpost/core functions",
+    "Full vehicle/aircraft combat roster and prerequisites",
+    "Three registered structure roles remain UNKNOWN; no invented functions",
+    "Native algorithms/rates/faction availability/original comparisons incomplete; reused proxy art"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine runtime capture, no fresh aggregate benchmark/final art approval",
+  "vm": "Deferred by director; no VM or original payload access this chunk",
+  "next": "Continue real Parts Factory -> inventory/delivery -> assembly -> salvage/research vertical using existing sanitized native metadata; keep unresolved native mappings explicit"
+}

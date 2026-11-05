@@ -1,0 +1,60 @@
+{
+  "result": "PASS",
+  "models": 1,
+  "scope": "Packaged artifacts, scripted control-state assertions, captures and performance sample validity. Physical keyboard/mouse delivery and artistic approval are separate checks.",
+  "runtime": {
+    "test": "runtime_smoke",
+    "passed": true,
+    "models": 1,
+    "frame_count": 2967,
+    "mean_frame_ms": 8.4286,
+    "average_fps": 118.644,
+    "one_percent_low_fps": 12.926,
+    "mean_game_thread_ms": 2.428,
+    "mean_render_thread_ms": 7.756,
+    "mean_gpu_ms": 7.1667,
+    "scope": "scripted visual control smoke or fixed-camera model stress; artistic approval, physical keyboard delivery and gameplay parity not tested"
+  },
+  "captures": [
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\VisualProof\\Windows\\PlasticFatigue\\Saved\\ProofCaptures\\01_strategic.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "19054102eca903af55e03f6bb75372f73e549721d09205a25d949412bc3efd18"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\VisualProof\\Windows\\PlasticFatigue\\Saved\\ProofCaptures\\02_medium.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "493f478485d2c63be9d9fc7a18945d8c7d11c92c375d850aa44beacd9f9c26a7"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\VisualProof\\Windows\\PlasticFatigue\\Saved\\ProofCaptures\\03_exploded.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "86f5d56c7b8bece59d8a6d36980060960ad53f991590a1de563cd1cd0bf8330c"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\VisualProof\\Windows\\PlasticFatigue\\Saved\\ProofCaptures\\04_detached.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "cdf12fd0b5692f357743b573233f2df71cd0857db652f2d676c923716ec49503"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\VisualProof\\Windows\\PlasticFatigue\\Saved\\ProofCaptures\\05_macro.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "1889b77b0811e6e130d7e8133fb874be0b38638781b67376ccdba9418efcc6e8"
+    }
+  ]
+}

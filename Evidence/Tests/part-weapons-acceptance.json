@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-03T03:52:50.302557+00:00",
+  "inner_exe_sha256": "b16989184d6acc392476d6574ed25f27da597400666a54357158a544bfd84703",
+  "matching_runtime_files": 28,
+  "scope": "Three ranged arm implementations on produced Combots, not original weapon/part parity",
+  "features": [
+    "CEnergyBlasterArm -> energy bolt, CHomingMissilesArm -> guided missile, CGattlingGunArm -> ballistic tracer; links name-inferred",
+    "Per-installed-arm configuration and explicit right/left selection; F6/F7/F10 select an attached matching weapon only; active-arm indicator and lost-arm options removed",
+    "Damage/speed/visual kind captured at launch, survives subsequent switch/arm loss/Stop; blocked/moving target trajectories remain real projectiles",
+    "Same launch-time mechanical/energy channels hit actual units and buildings; selected-arm melee channels independent",
+    "Typed energy/rocket/ballistic effects replace damage-number heuristics for new shots; recoil/muzzle use fired arm",
+    "Own-slot three ranged recipes included as explicit development starting unlocks; manufacture/crew/assembly/attack still require player orders; foreign-slot variants still research",
+    "V13 weaponized records hold per-arm melee/ranged settings, launch snapshots and effect type; v12 basic actor arm metadata reconstructed safely",
+    "Produced-weapon reload counts down under Stop while firing stays suppressed; older proof hold behavior unchanged"
+  ],
+  "executed": {
+    "new_focused_MSVCSuite": "PASS /W4 /WX /fp:strict ~3s: fit/select/fire, decoded projectile channels, left muzzle, switch/sever in flight, wrong/lost weapon rejection, ballistic Stop behavior, new payload codec, all three building attacks, selected-arm melee7 vs23 synthetic check",
+    "packaging": "Final BuildCookRun PASS48.82s exit0",
+    "packaged_new_weapon_flow": {
+      "passed": true,
+      "installed_arm_controls": true,
+      "energy_projectile_damage": true,
+      "left_arm_homing_missile": true,
+      "gatling_tracer_damage": true
+    },
+    "review": "One actual read-only review limited to new weapon paths found shared melee channels; corrected to selected-arm channels and covered by focused new test. No old feature/save/control/MP suites rerun.",
+    "failures_corrected": [
+      "Local target variable shadow failed strict compile; renamed",
+      "New per-arm codec reader order differed from writer; fixed and new payload test passed",
+      "Review selected-arm melee used other arm shared value; fixed",
+      "Runtime assertions now require matching typed hit cues so lingering earlier shots cannot falsely prove another weapon impact"
+    ],
+    "reload_check": "Focused new weapon test asserts stopped Gatling reload reaches0 without firing another shot; final new-weapon runtime PASS after reload correction"
+  },
+  "captures_inspected": [
+    "Evidence/Runs/part-weapons/weapons_02_homing.png",
+    "Evidence/Runs/part-weapons/weapons_03_gatling.png"
+  ],
+  "capture_limit": "Gatling emitter partly behind existing bottom HUD in this fixture; live tracer/hit and controls passed; no full new art/model identity approval",
+  "provenance": "Projectile parameter damage channels VERIFIED_RESOURCE from existing sanitized native data; arm/projectile binding INFERRED_NAME_MATCH; cadence/range/velocity/switch policy INFERRED. No VM/original payload access.",
+  "remaining": [
+    "Verify original projectile links, cadence/ranges/velocity/aim/AOE/sever/attack state machines",
+    "Remaining native arm/torso/leg special abilities and exact models/audio",
+    "Original tech tree, crew behavior, building/conventional-unit rosters, AI/maps/missions/MP",
+    "Development visual quality gate still partial"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine captures, no new aggregate benchmark/final art approval",
+  "vm": "Deferred and untouched",
+  "next": "Drill Truck construction of paired surface/underground elevators, then remaining component/building/unit roles; only new/directly affected checks"
+}

@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-02T23:33:47.360845+00:00",
+  "inner_exe_sha256": "f33426bbf865f4bcc15b769010e54fd377b0e706d58e69664acdfbcefb359338",
+  "identical_runtime_files": 28,
+  "phase3a_status": "WORKING IMPLEMENTATION COMPLETE / FOCUSED CHECKS PASS / NATIVE PARITY UNVERIFIED",
+  "phase3b_status": "STARTED: Vehicle Factory -> Hover Truck; remaining production facilities/roster/prerequisites incomplete",
+  "features": [
+    "Player choices/site placement for Cryo Farm, Energy Bank, Solar Panel, Matter Converter and Vehicle Factory",
+    "Multi-builder construction, Stop/resume, death/orphan reassignment, shortage resume and zero-progress abandonment boundary",
+    "Ordered Hover Truck razing, owned-site cancellation, half/full prebuild refund fractions and workforce release",
+    "Evacuate/reman; provisional stable-ID staffing priority; unstaffed deaths do not steal other personnel",
+    "Explicit layer-aware lava harvesting/direct deposit/depletion/stopped regeneration",
+    "Passive solar, storage/capacity lifecycle, finite Cryo Farm and core worker reserves/thaw",
+    "Explicit queue cap10, cancel, native-cost/duration funding, resource/staff stalls, blocked-exit retention, spawn and chosen rally point",
+    "V9 save/replay includes deposits/facility reserves/staff state/jobs/queues/funding/rally/prebuild; v6-v8 read paths retained"
+  ],
+  "executed": {
+    "focused_MSVCSuite": "PASS /W4 /WX /fp:strict: lifecycle/refunds/multi-builder/death/staff/casualty/harvest/regen/solar/storage/thaw/shortages/all new building construction/queues/cancel/blockage/spawn/rally arrival/save replay/malformed states",
+    "editor": "PASS24.05s; initial TObjectPtr deduction error corrected; compile parallelism capped2 after memory-pressure retries",
+    "packaging": "Final build/cook/stage completed; agent canceled automatic archive retry because running demo locked BaseCandidate. Already-built staged output archived to unused Candidate and tested; canonical destinations match. Previous gameplay-equivalent UAT package PASS71.49s before test-only fixture/camera edit.",
+    "packaged_BaseTest": {
+      "passed": true,
+      "build_menu_placement_cancel": true,
+      "explicit_harvest": true,
+      "factory_queue_spawn_rally": true,
+      "save_replay": true
+    },
+    "review": "One independent read-only code reviewer plus ten-category self-audit; core supply, orphan assignment, builder staffing and actual casualty-loss issues corrected",
+    "scope": "Only affected base-system suite and packaged vertical; no broad regression/multiplayer sweep"
+  },
+  "captures_inspected": [
+    "Evidence/Runs/base-economy/base_01_construction.png",
+    "Evidence/Runs/base-economy/base_03_factory_queue.png",
+    "Evidence/Runs/base-economy/base_04_produced.png"
+  ],
+  "provenance": "Native IDs/costs/vitals/build time from existing recovered metadata; documented manual refund fractions/capacities/mechanics. Unknown rates/lifecycle/queue algorithms explicitly INFERRED in Data/Development/base-economy.json. No new reverse engineering.",
+  "remaining": [
+    "Native parity of collector/thaw/bank/raze/cancel/redistribution/queue algorithms and full prerequisites",
+    "3B additional factories and unit queues; full conventional behaviors/catalogs later",
+    "New structures reuse development meshes; production art incomplete",
+    "Native terrain/maps, city occlusion/footprints and elevator report unresolved",
+    "AI/campaigns/factions/audio/UI/full multiplayer unfinished",
+    "Full prebuild setup/multiplayer rules incomplete; authoritative prebuild/refund state implemented",
+    "BaseCandidate reopened during publishing and has locked older files; excluded from final qualification; canonical latest tech demo is CombatHUDCandidate"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine captures; no new aggregate benchmark or art approval",
+  "vm": "One read-only access query before director deferred VM; no guest/original-payload work. Further VM work deferred by director.",
+  "next": "Continue 3B local production facilities/queues/menus in small implementation chunks"
+}

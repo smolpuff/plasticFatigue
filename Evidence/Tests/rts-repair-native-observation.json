@@ -1,0 +1,10 @@
+{
+  "scope": "Observed native desktop session after user input was detected; agent stopped injecting input. Not an autonomous OS-input acceptance suite.",
+  "observed_native_move_orders": 4,
+  "blue2_position_samples": 31,
+  "blue2_max_shots": 33,
+  "normal_engine_exit_logged": true,
+  "numeric_process_exit_code": null,
+  "os_middle_drag_qualified": false,
+  "clean_fps_benchmark": false
+}

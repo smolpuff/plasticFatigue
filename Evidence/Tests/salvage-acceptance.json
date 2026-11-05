@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-11-03T07:21:21.171231+00:00",
+  "status": "IMPLEMENTED_LOCAL_NATIVE_PARITY_PARTIAL",
+  "inner_exe_sha256": "a047ac5fdf86b403c78f79d242a6afcf8bb3467fb4bd32ef7e3694e7f1999d81",
+  "features": [
+    "Actual combat loss creates native-recipe recoverable arms/legs for a surviving Combot",
+    "Hover Truck explicit pickup/capture and assembly bay delivery",
+    "Captured supported foreign component fits without research and retains native faction slot, condition and weapon binding",
+    "Foreign research/reproduction uses existing delivered-sample system",
+    "Two-simulation-second physical fragment to selectable cargo handover",
+    "No duplicate source/component salvage while matching part exists; v15 provenance encoding with earlier readers"
+  ],
+  "evidence": {
+    "manual": "DOCUMENTED_MANUAL PDF32-33 (printed30-31), salvage/use and research/reproduction",
+    "native_component_values": "VERIFIED_RESOURCE decoded native component/projectile records",
+    "survival": "INFERRED: quarter-native-maximum-health salvage for sever events with live torso, none from fatal torso collapse",
+    "initial_four_samples": "INFERRED loadout mapping; genuine native assembled units retain actual installed recipe",
+    "placement": "INFERRED deterministic separated passable grid pickup position; physics visual positions are not authoritative"
+  },
+  "checks": {
+    "focused_cpp": "PASS Tools/test-salvage.ps1 / Evidence/Tests/salvage.log; actual combat sever, capture/delivery, unresearchered reuse/fire, recapture/research/manufacture, new provenance codec and debug Restart duplicate guard",
+    "package": "PASS 40.22 seconds final UAT build/cook/stage/archive; material compilation gate passed",
+    "packaged_runtime": {
+      "passed": true,
+      "actual_combat_foreign_salvage": true,
+      "explicit_hover_pickup_delivery": true,
+      "captured_arm_assembly_without_research": true,
+      "captured_native_weapon_fires": true
+    },
+    "runtime_scope": "Actual UI target/pickup/delivery/component+crew selection/assembly and captured missile launch; existing standalone workshop/save/control/MP suites NOT rerun",
+    "captures_inspected": [
+      "salvage_01_severed.png",
+      "salvage_04_firing.png"
+    ],
+    "archive_parity_files": 28,
+    "independent_review": "One scoped read-only source reviewer found duplicate provenance after debug Restart; guard fixed and focused assertion passed; reviewer confirmed no further critical new blocker"
+  },
+  "failed_attempts": [
+    "New duplicate-test local variable shadow compiler error fixed without relaxing warnings",
+    "First packaged run reached assembly but final enemy target was obscured by bottom HUD; test process stopped after failure identified; log retained as salvage-runtime-first.log",
+    "Second run diagnostic confirmed correct enemy pick but y=1020 was inside HUD; log retained as salvage-runtime-second.log",
+    "Final camera framing keeps both mechs visible; correct target at y=716.6; full new runtime flow passed"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine runtime captures; no new aggregate benchmark/final approval",
+  "vm": "Deferred, untouched; no original payload access",
+  "remaining": [
+    "Exact original sever/survival/condition algorithms and native parity",
+    "Most component abilities and distinct faction/component geometry",
+    "Torso wreck salvage, physical crew evacuation/recovery",
+    "AIL/enhancers, recon/fog, walls/turrets, rail payloads/PDS, native tech tree, all other native unit/building roles",
+    "Original AI/maps/missions and complete multiplayer/art/audio"
+  ],
+  "next": "Continue 3B native building functions with AIL/workforce and enhancer rules, qualifying unresolved native behavior explicitly"
+}

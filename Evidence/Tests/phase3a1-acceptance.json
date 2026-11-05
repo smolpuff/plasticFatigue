@@ -1,0 +1,54 @@
+{
+  "chunk": "3A.1: Hover Truck -> place -> construct Cryo Farm",
+  "implementation": "COMPLETE FOR BOUNDED CHUNK",
+  "packaged_acceptance": "PASS",
+  "phase3_complete": false,
+  "full_game_complete": false,
+  "native_placement_parity": "UNVERIFIED",
+  "inner_exe_sha256": "8f3aca5a8804ba00eb2a8db36df8a5a732a914ac88f7469bec3e747c79549e0e",
+  "same_runtime_files": 28,
+  "tests": {
+    "strict_building": "PASS",
+    "strict_layer_world": "PASS",
+    "strict_match_integration": "PASS 1153 truncated saves",
+    "editor": "PASS 6.52s",
+    "package": "PASS 38.06s",
+    "BuildingTest_final_candidate": "PASS exit0",
+    "ControlsTest_published_Main": "PASS exit0",
+    "CombinedTest_gameplay_candidate": "PASS exit0",
+    "WorldTest_gameplay_candidate": "PASS exit0"
+  },
+  "regression_candidate_sha256": "c7802769db0e67ad4dff14052e9b145146f307beb9f02aaf0bbfc0cafe9a49d8",
+  "final_changes_after_regression": "Construction HUD label and test-only capture focus/delay; no simulation changes",
+  "native_rule_sources": [
+    "Game/ConstructionProgress.h: recovered scalar construction payment/progress",
+    "Data/Original/manual-reference.json: construction.hover_truck_cryo_farm"
+  ],
+  "provisional": [
+    "430cm placement radius / 900cm builder reach / placement algorithm",
+    "Surface-only build entry, faction availability/prerequisites not fully recovered",
+    "Starting Surface builder and resource balances are development setup"
+  ],
+  "remaining": [
+    "Cancellation/refunds/workforce lifecycle",
+    "Remaining building menus and all unit/part production",
+    "Cryo Farm crew production and other building abilities",
+    "All remaining native features/catalogs/AI/campaigns/MP"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; no new art or FPS benchmark",
+  "vm": "No new original access; guest execution remains unestablished",
+  "previous_inner_exe_sha256": "f7669892c04bc26c024d136b205d932a037cd55e7d63cd870a4ba104ef608061",
+  "player_agency_correction": {
+    "normal_idle_test": "PASS 180 ticks, no movement/new commands/targets/spending/new entities",
+    "preplaced_farm": "Complete at normal start; no invisible automatic builder",
+    "strict_building_and_world": "PASS",
+    "editor": "PASS 5.81s",
+    "package": "PASS 68.59s",
+    "BuildingTest": "PASS exit0",
+    "prior_controls_tests": "Previously passed on preceding build; legacy controls fixture unchanged by idle-start-only correction"
+  },
+  "latest_delivery": {
+    "report": "Evidence/Tests/original-combot-rebuild-acceptance.json",
+    "inner_exe_sha256": "8c5171f852d552c8836893c6cf1c2493a7d0c1eba37606b2cc7c7d24afff3fd7"
+  }
+}

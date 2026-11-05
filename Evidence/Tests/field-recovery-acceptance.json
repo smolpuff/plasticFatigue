@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-11-04T22:57:42.123184+00:00",
+  "status": "LOCAL_PACKAGED_PASS_NATIVE_PARITY_UNVERIFIED",
+  "inner_exe_sha256": "5056498bc2bfa28d38e3786e050a71308e5fb43f6165c6b9ba0af5b0d0ac722a",
+  "runtime": {
+    "passed": true,
+    "actual_combat_foreign_sever": true,
+    "explicit_eject_and_rmb_field_pickup": true,
+    "no_truck_bay_or_research_needed": true,
+    "captured_arm_fires_and_hits": true,
+    "condition_and_origin_preserved": true
+  },
+  "focused_tests": {
+    "test-field-recovery.ps1": "PASS",
+    "test-recovery.ps1": "PASS"
+  },
+  "builds": {
+    "uat_package": "PASS 77.29 seconds",
+    "editor": "PASS 23.04 seconds"
+  },
+  "demo_sync": {
+    "archives": [
+      "Candidate",
+      "Development",
+      "Combined",
+      "CombatHUDCandidate"
+    ],
+    "runtime_files": 28,
+    "saved_files_preserved": {
+      "Development": 67,
+      "Combined": 62,
+      "CombatHUDCandidate": 28
+    }
+  },
+  "limitations": [
+    "Original VM/binary differential comparison deferred",
+    "450cm reach and exact timing inferred",
+    "Native component special abilities incomplete",
+    "Art provisional; final visual approval deferred"
+  ],
+  "player_control": "Explicit eject, chosen part/socket, Stop and explicit subsequent attack required"
+}

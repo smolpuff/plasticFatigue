@@ -1,0 +1,1 @@
+{"test":"combat_profile","frames":1989,"mean_frame_ms":10.0616,"average_fps":99.388,"one_percent_low_fps":91.554,"game_ms":1.4476,"render_ms":10.0610,"gpu_ms":9.4357,"shots":24,"hits":24,"melee":28,"severs":2,"scope":"2-mech autonomous fight with bounded fluid effects; 5s warmup then20s samples, no screenshot capture. No full-game performance or art acceptance"}

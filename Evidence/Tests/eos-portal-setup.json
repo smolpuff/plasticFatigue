@@ -1,0 +1,16 @@
+{
+  "status": "PORTAL_CLIENT_AND_POLICY_CREATED_VERIFIED_UI",
+  "organization": "dephlect",
+  "product": "plasticFatigue",
+  "client_name": "plasticFatigue Development Client",
+  "policy_name": "plasticFatigue Peer-to-Peer",
+  "policy_type": "Peer2Peer",
+  "user_required": true,
+  "verified_client_count": 1,
+  "verified_policy_count": 1,
+  "game_integration": "SOURCE_IMPLEMENTED_UNCOMPILED_UNTESTED",
+  "compilation_or_demo_update_performed": false,
+  "client_secret_revealed": false,
+  "client_secret_copied_to_ignored_local_configuration": true,
+  "local_configuration": "IGNORED_PRIVATE_FILE_CONFIGURED"
+}

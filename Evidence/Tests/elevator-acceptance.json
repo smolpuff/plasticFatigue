@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-11-03T07:03:56.464206+00:00",
+  "status": "IMPLEMENTED_LOCAL_NATIVE_PARITY_PARTIAL",
+  "inner_exe_sha256": "8b46e8550b82eed13291a595bd3ec36c198562e72eca96f8e38ab6c1815b91a1",
+  "features": [
+    "Explicit Drill Truck elevator placement from surface or underground; both endpoint reservations",
+    "Single construction payment/progress; paired cancellation, damage, repair, demolition and destruction",
+    "Receiving chamber opens only on completion",
+    "Explicit vehicle travel both ways; visible transit status and arrivals; safe source return if shaft destroyed"
+  ],
+  "native_values": {
+    "cost_MJ": 400,
+    "build_seconds": 48,
+    "hit_points": 1000,
+    "evidence": "VERIFIED_RESOURCE endpoint records"
+  },
+  "inferred": [
+    "One shared cost/progress/health and paired lifecycle",
+    "Single shared transit capacity, 60-tick travel and 1400cm receiving chamber",
+    "Development placement radius, prerequisites and proxy art"
+  ],
+  "checks": {
+    "focused_cpp": "PASS; Tools/test-elevator.ps1; Evidence/Tests/elevator.log",
+    "package": "PASS; 40.71 seconds; Evidence/Logs/game-package.log",
+    "packaged_runtime": {
+      "passed": true,
+      "drill_placement_construction": true,
+      "paired_progress_receiving_chamber": true,
+      "actual_underground_arrival_visible": true,
+      "actual_surface_return_visible": true
+    },
+    "captures_inspected": [
+      "elevator_03_underground.png",
+      "elevator_04_returned.png"
+    ],
+    "archive_parity_files": 28,
+    "review": "One scoped independent read-only source review; no critical new lifecycle/payment/pointer blocker",
+    "scope": "Only new elevator and directly affected paths; no old save UI, control, production or MP suites repeated"
+  },
+  "corrections": [
+    "Fixed TObjectPtr validity compile error in new runtime fixture",
+    "Restored older building fixture after accidental preferred-site edit; applied preference only to elevator fixture"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; no fresh aggregate FPS benchmark or final art approval",
+  "vm": "Deferred and untouched; no original payload accessed",
+  "remaining": [
+    "Exact original shaft lifecycle and comparison",
+    "Remaining native unit/building/component abilities, crew physical behavior, original tech tree, AI, maps, missions and multiplayer",
+    "Final native art/audio"
+  ],
+  "next": "Continue remaining native building/unit abilities; physical crew recovery/escape and component functions remain unfinished"
+}

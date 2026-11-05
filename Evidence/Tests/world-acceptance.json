@@ -1,0 +1,31 @@
+{
+  "milestone": "11: three-layer world implementation slice",
+  "implementation": "IMPLEMENTED DEVELOPMENT SLICE",
+  "packaged_acceptance": "PASS",
+  "full_milestone_native_parity": "IN PROGRESS / UNVERIFIED",
+  "full_game": "INCOMPLETE",
+  "inner_exe_sha256": "971dd90534aa6542e0da386cc16937d92ced8a16cde87b736fe7f8603d5daf0b",
+  "runtime_identical_files": 28,
+  "world_entities": 12,
+  "tests": {
+    "strict_world": "PASS",
+    "strict_match": "PASS",
+    "legacy_combat": "PASS",
+    "python_tests": 16,
+    "editor": "PASS 7.52s",
+    "package": "PASS 38.14s",
+    "WorldTest": "PASS exit0",
+    "ControlsTest": "PASS exit0",
+    "CombinedTest": "PASS exit0"
+  },
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED",
+  "performance": "No fresh FPS benchmark",
+  "limitations": [
+    "Native terrain formats/maps and exact dig/transfer timing remain unverified",
+    "New models and cutaway terrain are development representations",
+    "Fog/shroud, full native combat and catalogs, production, AI and campaigns unfinished",
+    "Further multiplayer deferred by director",
+    "Physical OS held-MMB input not qualified by available desktop API"
+  ],
+  "vm_access": "Powered off; guestproperty E_FAIL, authenticated guest execution unestablished; hypervisor metadata queries only"
+}

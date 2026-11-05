@@ -1,0 +1,13 @@
+{
+  "test": "runtime_smoke",
+  "passed": true,
+  "models": 1,
+  "frame_count": 2967,
+  "mean_frame_ms": 8.4286,
+  "average_fps": 118.644,
+  "one_percent_low_fps": 12.926,
+  "mean_game_thread_ms": 2.428,
+  "mean_render_thread_ms": 7.756,
+  "mean_gpu_ms": 7.1667,
+  "scope": "scripted visual control smoke or fixed-camera model stress; artistic approval, physical keyboard delivery and gameplay parity not tested"
+}

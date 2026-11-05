@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-02T22:36:19.556395+00:00",
+  "inner_exe_sha256": "4c39c880614f08a764b3a0abc741686dfbdb1d51753db37e8173be09a42caaf2",
+  "identical_runtime_files": 28,
+  "features": [
+    "Compact selected Combot and explicit enemy-target cards: hull, both arms, legs, weapon, shots, melee count and last hit",
+    "Bounded rising/fading floating numbers reflect observed component/native health lost, not nominal weapon damage",
+    "Feedback freezes with pause and resets on load/restart/tick rewind; inactive-layer damage does not appear on current layer"
+  ],
+  "executed": {
+    "editor": "PASS 12.99s",
+    "package": "PASS 207.36s including 152.73s archive lock/retry delay; existing game not force-closed",
+    "focused_combat_HUD_capture": {
+      "passed": true,
+      "actual_health_loss_numbers": true,
+      "friendly_and_target_stats": true
+    },
+    "runtime_log_material_startup_gate": "PASS"
+  },
+  "capture_inspected": "Evidence/Runs/combat-hud/combat_hud_feedback.png",
+  "scope": "HUD-only; no broad controls/world/building/combat regression suite rerun, no simulation balance/save schema changes",
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine runtime capture, no new benchmark or art approval",
+  "vm": "No operations; authenticated guest access remains unestablished",
+  "next": "3A.2 construction lifecycle; 3A is still incomplete"
+}

@@ -1,0 +1,2942 @@
+{
+  "schema": "mf.native-catalog-candidates.v1",
+  "evidence": "VERIFIED_RESOURCE",
+  "native_build_sha256": "26d428f1ee8da3c2c499d85f2c3f002fa19e4cd63f4ae9cdc82c08d9b8547cde",
+  "scope": "Installed file-backed candidates; scenario type/faction/title and gameplay records remain unresolved",
+  "scenarios": [
+    {
+      "native_directory": "TBD/M2_01",
+      "candidate_id": "M2_01",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_01/background.tbd",
+          "sha256": "6f8801615cf369f837cb946d0fbfa9fd89d3a6e9a1c86e0ccfce01f9dbb68a71"
+        },
+        {
+          "relative_path": "TBD/M2_01/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M2_01/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M2_01/gobjects.tbd",
+          "sha256": "9b54aedf5752b3d9327aff03b10b838e315dd60138a067a7a65abb8ab4751880"
+        },
+        {
+          "relative_path": "TBD/M2_01/MissionInfo.tbd",
+          "sha256": "e3446f318c42f86102960000c42fa378aac972d748789c61cc92c3458955a83e"
+        },
+        {
+          "relative_path": "TBD/M2_01/MultiInfo.tbd",
+          "sha256": "d4ae65be207afa19d0de27b2b53a1111aa2d464770f7e9b4e00a15c58dcfd9ba"
+        },
+        {
+          "relative_path": "TBD/M2_01/PrebuildTechTree.tbd",
+          "sha256": "29aee65901e7c8b8ac239cbfe3f1616f1815147f3cc3178b84be2de3e0a03343"
+        },
+        {
+          "relative_path": "TBD/M2_01/techtree.tbd",
+          "sha256": "f8e56c3aea3b82395f69a16308158f65e17ece5b8f8da9e3a45106d94b348cc9"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_02",
+      "candidate_id": "M2_02",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_02/background.tbd",
+          "sha256": "083377afb91323c6b26553ba6b64e04c1f469fdccf60eabb4ed5705b380ce016"
+        },
+        {
+          "relative_path": "TBD/M2_02/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M2_02/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M2_02/gobjects.tbd",
+          "sha256": "bd482b08c1a6d68445622dd2fa09b943f87f6f604923a4adffd870584a5ecf38"
+        },
+        {
+          "relative_path": "TBD/M2_02/MissionInfo.tbd",
+          "sha256": "5ba08e3a5df965483e419fb201ffab66edbff8708b0abca47899e2a3bf300fcb"
+        },
+        {
+          "relative_path": "TBD/M2_02/MultiInfo.tbd",
+          "sha256": "8ad87240816b64862e16779d1d4e010bba2c23609e3624807132acf410a78a0a"
+        },
+        {
+          "relative_path": "TBD/M2_02/PrebuildTechTree.tbd",
+          "sha256": "064877bcde009edaab8cabb7e471aa12aa78c3195e08728ff5aab8239d382f62"
+        },
+        {
+          "relative_path": "TBD/M2_02/techtree.tbd",
+          "sha256": "96701c77181fea53b9c316356467018caef6fd402ff3d9da332ccaa894013bd9"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_03",
+      "candidate_id": "M2_03",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_03/background.tbd",
+          "sha256": "1f13c33505e68741cadbf4335674117bba1ae17d5068bf547b38eab3207f313d"
+        },
+        {
+          "relative_path": "TBD/M2_03/BGpalette.tbd",
+          "sha256": "65132b16d08ff2c5692c24a41af900b439407b5adb48d9f37e7e3f491e94480b"
+        },
+        {
+          "relative_path": "TBD/M2_03/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M2_03/gobjects.tbd",
+          "sha256": "de4165ee7a191d88afe774077dbcbc94fc99c1554d30343878fc75e65143de0b"
+        },
+        {
+          "relative_path": "TBD/M2_03/MissionInfo.tbd",
+          "sha256": "28c1882aba14c999d57f1bdbeabb8dd8a1e585f70305ef573b6c9b329fe388ef"
+        },
+        {
+          "relative_path": "TBD/M2_03/MultiInfo.tbd",
+          "sha256": "867b57fea74673c1c8aae76e05ce2ad37b90e4952f4b4a92768c177183338e5e"
+        },
+        {
+          "relative_path": "TBD/M2_03/PrebuildTechTree.tbd",
+          "sha256": "1e48546d343704048fc6a34493ab31a1571296080966f350b9834b6c7cc3dff1"
+        },
+        {
+          "relative_path": "TBD/M2_03/techtree.tbd",
+          "sha256": "649873f9af0a98db1d6c28d70fddc3031b8db5fec1a5109c11060ac41f7bcae3"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_04",
+      "candidate_id": "M2_04",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_04/background.tbd",
+          "sha256": "4c7efddc0197d4f7efda61fa91c947841c700bff95053af31a8f80378404c707"
+        },
+        {
+          "relative_path": "TBD/M2_04/BGpalette.tbd",
+          "sha256": "65132b16d08ff2c5692c24a41af900b439407b5adb48d9f37e7e3f491e94480b"
+        },
+        {
+          "relative_path": "TBD/M2_04/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M2_04/gobjects.tbd",
+          "sha256": "fba1b29b36bda94bc3fe9fcb5621eadda57cb56ce1002e8a1eccfb3d84b3766b"
+        },
+        {
+          "relative_path": "TBD/M2_04/MissionInfo.tbd",
+          "sha256": "8db34256dcff1c6e9fb29da3a296a1760f6e65279cff42c0f84a758f0420e035"
+        },
+        {
+          "relative_path": "TBD/M2_04/MultiInfo.tbd",
+          "sha256": "8cabebd9a2c10c2f8c578db315c3792d0951206431506c86c6a27ced4948b058"
+        },
+        {
+          "relative_path": "TBD/M2_04/PrebuildTechTree.tbd",
+          "sha256": "c2c21d69659fc1b496645b9630f47c4febb566b3d7eee7542a8e4647eae3fa61"
+        },
+        {
+          "relative_path": "TBD/M2_04/techtree.tbd",
+          "sha256": "8dbd7129a3b36ce8ee9561c4d80a09a57e27025706ccc0638bd5768a576b44d4"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_05",
+      "candidate_id": "M2_05",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_05/background.tbd",
+          "sha256": "891ac306d3fe4ef3600e45209a29ccc796822f80f4ea5baf98ff4aaf2d4e4fbf"
+        },
+        {
+          "relative_path": "TBD/M2_05/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M2_05/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M2_05/gobjects.tbd",
+          "sha256": "c6ae0c12ac317f70c4703e4945ad30ef7a9569238ca3f6acb30978d7da07eb05"
+        },
+        {
+          "relative_path": "TBD/M2_05/MissionInfo.tbd",
+          "sha256": "4f8d16f87be0e3603a5556901ea0fc7b13ad5f2f959595bd270eb09405cf1340"
+        },
+        {
+          "relative_path": "TBD/M2_05/MultiInfo.tbd",
+          "sha256": "b4e1aae2aa2c0166024ac7ddd776e02a767ae2dfb322ea5cd95dc98b4e3c6e36"
+        },
+        {
+          "relative_path": "TBD/M2_05/PrebuildTechTree.tbd",
+          "sha256": "e35bda6707b7d7646b426d98255509e90c70d245486abb2bb172ccb6e109b3b0"
+        },
+        {
+          "relative_path": "TBD/M2_05/techtree.tbd",
+          "sha256": "19bb86c6095f312b2e854fbcd8023e9ed96dfea1a9aac5abf346b0af92ce7c29"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_06",
+      "candidate_id": "M2_06",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_06/background.tbd",
+          "sha256": "13e35837d4f4df2d8078dc2be0ed0d5889f506b45eb7ad2662ca7b01eb92745d"
+        },
+        {
+          "relative_path": "TBD/M2_06/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M2_06/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M2_06/gobjects.tbd",
+          "sha256": "c4a56e3f1f4d5ee1774f4a145eec961148f8e73339d75510dd2e8c52d580d51f"
+        },
+        {
+          "relative_path": "TBD/M2_06/MissionInfo.tbd",
+          "sha256": "7a9e7aafd7307d85f673c97565df86e911a8bbd12bcee03b54edc062290feb3c"
+        },
+        {
+          "relative_path": "TBD/M2_06/MultiInfo.tbd",
+          "sha256": "c9344c26bfbddad83e954c272cf2cc88c05bbd88ba4bc0d0256b36973ac7c501"
+        },
+        {
+          "relative_path": "TBD/M2_06/PrebuildTechTree.tbd",
+          "sha256": "cde99410f092cb6e71333fc69a0a27bc3fceb6720b7ba6339697da577bbda1fd"
+        },
+        {
+          "relative_path": "TBD/M2_06/techtree.tbd",
+          "sha256": "d2780e92a23e17f441aecf89ffa5e471edb66cf0cad2b5ecadf32c1b2c08f838"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M2_07",
+      "candidate_id": "M2_07",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M2_07/background.tbd",
+          "sha256": "39faf889798a5b407a4357601c930c2c30c71187ac21b019e2751b2066a366ce"
+        },
+        {
+          "relative_path": "TBD/M2_07/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M2_07/BGPaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M2_07/gobjects.tbd",
+          "sha256": "06c60691c1cea6d1b71fd280b6542a2be1fa4ef8048c8a167981ee9a908bf4f7"
+        },
+        {
+          "relative_path": "TBD/M2_07/MissionInfo.tbd",
+          "sha256": "c5d73b60d9e6910a3d2c4b1b66daafd30bec6a49d2ba45fbd1ee87de44493ed7"
+        },
+        {
+          "relative_path": "TBD/M2_07/MultiInfo.tbd",
+          "sha256": "7627848cdb284365d9c6ba0fe829c140949b044a352bbfdbb339e0a72be753f4"
+        },
+        {
+          "relative_path": "TBD/M2_07/PrebuildTechTree.tbd",
+          "sha256": "c85bd1e45b6d02edcd5a0d270089c44c06281d8ae46aa9cf91469605cf7675b1"
+        },
+        {
+          "relative_path": "TBD/M2_07/techtree.tbd",
+          "sha256": "e514caf4e9ccf8038331adc8e9e0c8985e74fb05a96cec0238ee4103e8b93f99"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M3_08",
+      "candidate_id": "M3_08",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M3_08/background.tbd",
+          "sha256": "2db58fec2be0cb151add2875bfe0330e2e5d2f72d2e27568bbe81ba60563602d"
+        },
+        {
+          "relative_path": "TBD/M3_08/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M3_08/BGpaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M3_08/gobjects.tbd",
+          "sha256": "78c195850017240c1b3bc3f00279c99c9bd54ffbc96da1deab87bc92d7bf74a2"
+        },
+        {
+          "relative_path": "TBD/M3_08/MissionInfo.tbd",
+          "sha256": "f743c05c2ef4163d67450bddf7fd8c5889c75dbd867377c49f4e26fc5fbc9b6f"
+        },
+        {
+          "relative_path": "TBD/M3_08/MultiInfo.tbd",
+          "sha256": "bd36b463504298e224a73c625cecf7bd40338960f00e0c4dcf1e1eaea0fa2285"
+        },
+        {
+          "relative_path": "TBD/M3_08/PrebuildTechTree.tbd",
+          "sha256": "1ae649c47f6719ab3d411162fcfe69d77ad9fc27891865aeae8570a2e3acbd20"
+        },
+        {
+          "relative_path": "TBD/M3_08/techtree.tbd",
+          "sha256": "d2243df4173fffb3122e4466dd1eff466787e8c7ee42e19f86e063a91e01088c"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M3_09",
+      "candidate_id": "M3_09",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M3_09/background.tbd",
+          "sha256": "e9c63d31ecc84a20e0d4cd8679c6302c9c971a22038334e2574aa31ebad349c9"
+        },
+        {
+          "relative_path": "TBD/M3_09/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M3_09/BGpaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M3_09/gobjects.tbd",
+          "sha256": "d8a8f2f998ef37c07e36e7a0f47624d6afe571568f2ecca343199e378d4ef3f9"
+        },
+        {
+          "relative_path": "TBD/M3_09/MissionInfo.tbd",
+          "sha256": "b48cea70dd17f280512cceb96cc0ca460aa3d261464c5d95c18d9511c4ae100a"
+        },
+        {
+          "relative_path": "TBD/M3_09/MultiInfo.tbd",
+          "sha256": "52d924492fd2b4d4656e9a438d086dce542e1f56acaf859f8dce34926a3a9e86"
+        },
+        {
+          "relative_path": "TBD/M3_09/PrebuildTechTree.tbd",
+          "sha256": "821ed50f024dab0b433510e5967ccae3d144258e18e150a927c633a708a87b02"
+        },
+        {
+          "relative_path": "TBD/M3_09/techtree.tbd",
+          "sha256": "f3360274c247b535e023224fbf03915f5a03a4fab2b4198bb47e3c2aceefaac6"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_10",
+      "candidate_id": "M4_10",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_10/background.tbd",
+          "sha256": "856e27b288b5684beaf77c36ba4caca0c64f89a872f721183ea99332e1d21cc3"
+        },
+        {
+          "relative_path": "TBD/M4_10/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M4_10/BGPaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M4_10/gobjects.tbd",
+          "sha256": "7c62d39071f7cae2830b5f70f3f76b47142a16765e47aef8f65a7fe1077222f5"
+        },
+        {
+          "relative_path": "TBD/M4_10/MissionInfo.tbd",
+          "sha256": "7970befc21d5c34769c0e2cb84e4e5c8f5bb9f3c95ddc060ba97b9e5cc4f127e"
+        },
+        {
+          "relative_path": "TBD/M4_10/MultiInfo.tbd",
+          "sha256": "506d8e673f06593f55f1765dd27a43d7a33dbd049ec1043f151cd12475da9970"
+        },
+        {
+          "relative_path": "TBD/M4_10/PrebuildTechTree.tbd",
+          "sha256": "8f8e3e0608d3eb8037f15f4f7d3ca4163ac814ac42e21b2e6ecd08ce80a0b8d0"
+        },
+        {
+          "relative_path": "TBD/M4_10/techtree.tbd",
+          "sha256": "5266378266714b4c1f24dea44f2842322331450f5e6f70a44e7259c8d995abc7"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_11",
+      "candidate_id": "M4_11",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_11/background.tbd",
+          "sha256": "fab64d4314ca9d527b1dcf487120e0a154799757cc9c583b5ff900b2cefbdf6b"
+        },
+        {
+          "relative_path": "TBD/M4_11/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M4_11/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M4_11/gobjects.tbd",
+          "sha256": "fc6c1e8aacea2cd7ccb3b8466d2039bfc893a6d609d7077c72047929b1eb7836"
+        },
+        {
+          "relative_path": "TBD/M4_11/MissionInfo.tbd",
+          "sha256": "b89eae85364ab83f768ef2c6cf96887bd055212a3fb85aa69d6ee154493c97de"
+        },
+        {
+          "relative_path": "TBD/M4_11/MultiInfo.tbd",
+          "sha256": "4ad5d006b4b7e198d6075e76f2d272a143f7497c4fd219936295b95a86e58f4e"
+        },
+        {
+          "relative_path": "TBD/M4_11/PrebuildTechTree.tbd",
+          "sha256": "d0117ca96e3591b61c9a598087daf11c8bb72a79dedf83f62e31921678137e33"
+        },
+        {
+          "relative_path": "TBD/M4_11/techtree.tbd",
+          "sha256": "d65f43b94252c54ca577295b8da05fe3c3ddd224b43c81c27c5b4e804629d755"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_12",
+      "candidate_id": "M4_12",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_12/background.tbd",
+          "sha256": "14c76fcf2636418724557465385d86f2de997f19cff92a76ecbc4c4eaf77cbbc"
+        },
+        {
+          "relative_path": "TBD/M4_12/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M4_12/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M4_12/gobjects.tbd",
+          "sha256": "99e1765dc091dc07d420d4545a546ccfaf948a0e289de0ff1cc4473916767b96"
+        },
+        {
+          "relative_path": "TBD/M4_12/MissionInfo.tbd",
+          "sha256": "9c5eb504818b03395f0795dd2992e954ede315883a92f064d5ee5d0dc98beef2"
+        },
+        {
+          "relative_path": "TBD/M4_12/MultiInfo.tbd",
+          "sha256": "59cd696ba39d54ed19ff503907ecf97ab367c4e83f457a66af93af7a3ec24071"
+        },
+        {
+          "relative_path": "TBD/M4_12/PrebuildTechTree.tbd",
+          "sha256": "04437b0100701ec8e73e58aab81181b05040ca87028d958be04341cee08cf98a"
+        },
+        {
+          "relative_path": "TBD/M4_12/techtree.tbd",
+          "sha256": "419a9dde8877b63da2c5693e42c47966647c8de3d5be171e317e0ea0ff885f45"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_13",
+      "candidate_id": "M4_13",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_13/background.tbd",
+          "sha256": "cacec01fa49eac6e37138dfd9468dfb4f66f981218fc914c77494da3a228a457"
+        },
+        {
+          "relative_path": "TBD/M4_13/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M4_13/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M4_13/gobjects.tbd",
+          "sha256": "60c98fa97ca2b53c3b317da39f5335f3f2c3512380fb65bb136e4ba6934f2a93"
+        },
+        {
+          "relative_path": "TBD/M4_13/MissionInfo.tbd",
+          "sha256": "b7cd4ac61b5fa0acf161735c2f64d2bed32e8c353d1bfa76c10863b8d00664eb"
+        },
+        {
+          "relative_path": "TBD/M4_13/MultiInfo.tbd",
+          "sha256": "6c533af81dc7e7b7b0540e676afde3cce83fb6b1d5b62f21227d56be37c092f3"
+        },
+        {
+          "relative_path": "TBD/M4_13/PrebuildTechTree.tbd",
+          "sha256": "e7f119f11b828718afa71dd177a25e040206e88d9db559afcba3873e6f296057"
+        },
+        {
+          "relative_path": "TBD/M4_13/techtree.tbd",
+          "sha256": "31fc1a77b45594524d91d3894f1ae100e3e7e53dff6ddb9cf4cef9abaf59ac8b"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_14",
+      "candidate_id": "M4_14",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_14/background.tbd",
+          "sha256": "68ac821b4d205fcf4cb1201d5987176b741f97086d47ea91fe87d9ccec1a907f"
+        },
+        {
+          "relative_path": "TBD/M4_14/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M4_14/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M4_14/gobjects.tbd",
+          "sha256": "05e8dce0aad7084a34d8a52bd7890e9e3783d5a2b9247132c93f3db36183d1a7"
+        },
+        {
+          "relative_path": "TBD/M4_14/MissionInfo.tbd",
+          "sha256": "dea7622d9bf51e62dbcbe1c09686003858f1ae8e3555d9179c0285d42c9d65f5"
+        },
+        {
+          "relative_path": "TBD/M4_14/MultiInfo.tbd",
+          "sha256": "8e338086fb6d9e28aa1eb4c124efa2558a610dcfa6d45d226619c3358e7e84ae"
+        },
+        {
+          "relative_path": "TBD/M4_14/PrebuildTechTree.tbd",
+          "sha256": "db83a84cc9f5e93172755a6468efbb1a6e540ab5161632eb3c8d091712398c9b"
+        },
+        {
+          "relative_path": "TBD/M4_14/techtree.tbd",
+          "sha256": "ea82235bdd3015dab4c14056ec35560c859491c49fdb7d29f3e65252349f6a73"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_15",
+      "candidate_id": "M4_15",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_15/background.tbd",
+          "sha256": "9b2bc95ee028b9e004875edada3d02c2c0a751a683289d5b3dd854ec8a5db201"
+        },
+        {
+          "relative_path": "TBD/M4_15/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M4_15/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M4_15/gobjects.tbd",
+          "sha256": "88bd0847839ce05717c6fed122d699e632b752be3f025faac0a4e9694a2c7ff0"
+        },
+        {
+          "relative_path": "TBD/M4_15/MissionInfo.tbd",
+          "sha256": "c4d8129daa65b425d2bc0ff3ba50bf130c588bca4fe548d07712aa25d0da1a81"
+        },
+        {
+          "relative_path": "TBD/M4_15/MultiInfo.tbd",
+          "sha256": "2193545588529834691035e7f21d3d8e132439b1e8a120c05c2b721d5f8787db"
+        },
+        {
+          "relative_path": "TBD/M4_15/PrebuildTechTree.tbd",
+          "sha256": "03aa4a9135bc8941082458409c49032d43a6b2d2f6a3b9605c5921deadda2530"
+        },
+        {
+          "relative_path": "TBD/M4_15/techtree.tbd",
+          "sha256": "b2cd2f41c5a531dce5d6ebb6be93c2987b5d49719d2c9acd9c1a12da3a9fe550"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M4_16",
+      "candidate_id": "M4_16",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M4_16/background.tbd",
+          "sha256": "61728921b63133ceeb471c9f500fc6bc0c4a235bfa657a01a3ff6aa862b91f51"
+        },
+        {
+          "relative_path": "TBD/M4_16/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M4_16/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M4_16/gobjects.tbd",
+          "sha256": "61b4f8b3bf706c51c1fd841693e72cd96f2131bf2d50ce9d65417861fc6e19d6"
+        },
+        {
+          "relative_path": "TBD/M4_16/MissionInfo.tbd",
+          "sha256": "5dcb03579a28c8f92ebb9a2c952f1c477f64b9f678ba73a14745632efc725769"
+        },
+        {
+          "relative_path": "TBD/M4_16/MultiInfo.tbd",
+          "sha256": "0c1a6c4d2da2150978c6c4e1b0b2e473631e6071e9802e4425c62c16f4a642c6"
+        },
+        {
+          "relative_path": "TBD/M4_16/PrebuildTechTree.tbd",
+          "sha256": "516701209d8fac83b156d5b1073b189f831cc07855f33b7e02ee12afc9b01d38"
+        },
+        {
+          "relative_path": "TBD/M4_16/techtree.tbd",
+          "sha256": "59261a4d73fad885d538e9b2adc3a17767d7c35c1a4b03d0e18c953e035431c8"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M5_17",
+      "candidate_id": "M5_17",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M5_17/background.tbd",
+          "sha256": "302ae83506fbf3c23910c3a2732743f31b7f6f7f8ce362bf22007766d71dd28a"
+        },
+        {
+          "relative_path": "TBD/M5_17/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M5_17/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M5_17/gobjects.tbd",
+          "sha256": "9588cb42b71f4dcff57cd4142a510c0ca6ce3d97913eb7a5adcabc195238962f"
+        },
+        {
+          "relative_path": "TBD/M5_17/MissionInfo.tbd",
+          "sha256": "81f347193183fd463f6e006fa2e3cd0520571595749a573f547b8bf39b2db456"
+        },
+        {
+          "relative_path": "TBD/M5_17/MultiInfo.tbd",
+          "sha256": "dc2505e777591dadc25a2de534b393b571759f74531a30de7a4828c2f58df2be"
+        },
+        {
+          "relative_path": "TBD/M5_17/PrebuildTechTree.tbd",
+          "sha256": "6bbce646f26b6d081eff32db2f54526ee593483b7c451c29579f2ddc8414c268"
+        },
+        {
+          "relative_path": "TBD/M5_17/techtree.tbd",
+          "sha256": "f4cb428ec72586e0a28bb387bc25a257b9798265f4b83eafaae6379c3ee13bb8"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M5_18",
+      "candidate_id": "M5_18",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M5_18/background.tbd",
+          "sha256": "99a0a1c69665bda2d661aabb0c002b2f89d461aa1a671274921bbf962ad4cf05"
+        },
+        {
+          "relative_path": "TBD/M5_18/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M5_18/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M5_18/gobjects.tbd",
+          "sha256": "3d9785b5f8bc77e52c2c89867adcf528be273ac1af369d4f80bb243d6a7cb734"
+        },
+        {
+          "relative_path": "TBD/M5_18/MissionInfo.tbd",
+          "sha256": "2736de01f30694413313145d05bd3ccb3e859933963eb82ef7e6bc5e171653cc"
+        },
+        {
+          "relative_path": "TBD/M5_18/MultiInfo.tbd",
+          "sha256": "52606d8459779e31099e0e967327e1cbf96386ae3bce0263fa7066e60fefff5b"
+        },
+        {
+          "relative_path": "TBD/M5_18/PrebuildTechTree.tbd",
+          "sha256": "f5ef8d04bf50c5f18b76dc521b52ed5608f323a497c56e1f4459b9610600b32e"
+        },
+        {
+          "relative_path": "TBD/M5_18/techtree.tbd",
+          "sha256": "7bdf96b3a33b24012ed90e2de48e861cdd4704904b8db1e9d2c6900f75a1f7fb"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M6_19",
+      "candidate_id": "M6_19",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M6_19/background.tbd",
+          "sha256": "f6aa7d6cdf460b586eb798ab7423bcfe5aa18a752be91c21ab5867e5713aa205"
+        },
+        {
+          "relative_path": "TBD/M6_19/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M6_19/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M6_19/gobjects.tbd",
+          "sha256": "d45fd18c61cefe90e753559a11034f40ae3e6e8f06bde48533fb5baf2dc29c72"
+        },
+        {
+          "relative_path": "TBD/M6_19/MissionInfo.tbd",
+          "sha256": "233e73f766fef25ed77641db7caa21a69a7c00c8a47801bb19b5b319f5b4a462"
+        },
+        {
+          "relative_path": "TBD/M6_19/MultiInfo.tbd",
+          "sha256": "cca81d5b1f1acd8d58ab8b6748c34418f3057d89242a1cc59579dae8b8740acd"
+        },
+        {
+          "relative_path": "TBD/M6_19/PrebuildTechTree.tbd",
+          "sha256": "db09e51c43bbf07b0d89b0070c9b2f4b030a9af58b438a433787cc5f140677a1"
+        },
+        {
+          "relative_path": "TBD/M6_19/techtree.tbd",
+          "sha256": "52e89a6b1209ac34f3932ad17253842966b080954d5ae7cab3da492e68745500"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M6_20",
+      "candidate_id": "M6_20",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M6_20/background.tbd",
+          "sha256": "d2bc0af36e8ee8855667826beb19fc97dc6792de85936db579c0a846a18c655e"
+        },
+        {
+          "relative_path": "TBD/M6_20/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M6_20/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M6_20/gobjects.tbd",
+          "sha256": "09734fb694d5511820eccbfe7a90f20350e1d4960e53e46d8c4d83a820d487b8"
+        },
+        {
+          "relative_path": "TBD/M6_20/MissionInfo.tbd",
+          "sha256": "24a817450611a3d331fe5660b9b6af16d538bcadad0f9bc1b4d74b2684dd2e1f"
+        },
+        {
+          "relative_path": "TBD/M6_20/MultiInfo.tbd",
+          "sha256": "129d25b3ebb77a624262db5c34e53f225b105502023b42ab7b2cfb70a686ea22"
+        },
+        {
+          "relative_path": "TBD/M6_20/PrebuildTechTree.tbd",
+          "sha256": "6055585e0f9e4e27a78ff9abeee1392beeaf27d7c09aeb3930f3e5bc7b557768"
+        },
+        {
+          "relative_path": "TBD/M6_20/techtree.tbd",
+          "sha256": "7a50883f848aec4300cbd8221ecc4ebce055b071767a2ea8a06eeadf6e1128ed"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M6_21",
+      "candidate_id": "M6_21",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M6_21/background.tbd",
+          "sha256": "d0dc5122cf9420694929546db8b555e6bc69e14292851d3868b22f7f61223306"
+        },
+        {
+          "relative_path": "TBD/M6_21/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M6_21/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M6_21/gobjects.tbd",
+          "sha256": "a8278de9d929cf3023ac44a3ecad500538376af1853154a8b90699304233f731"
+        },
+        {
+          "relative_path": "TBD/M6_21/MissionInfo.tbd",
+          "sha256": "e0e8c9305ba4a07ce41854c64fa5950697e877f9535ac768c7213668c5833d38"
+        },
+        {
+          "relative_path": "TBD/M6_21/MultiInfo.tbd",
+          "sha256": "7fe1111e4e37c25bcc65d046c911d9b435a7039a6edc20f074a2028b937c1426"
+        },
+        {
+          "relative_path": "TBD/M6_21/PrebuildTechTree.tbd",
+          "sha256": "5f1d9523682d1ea6f0b3d837b7bb97df7666415680e011f0d2835666cc43f91c"
+        },
+        {
+          "relative_path": "TBD/M6_21/techtree.tbd",
+          "sha256": "08825876f266d03956a40f548d906a810f557fdc49fb39d80d967740c59515ce"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_22",
+      "candidate_id": "M8_22",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_22/background.tbd",
+          "sha256": "928f3f2f55eb4432f4bb24d90b626f2b23322c4e5c238c770b8350c20271e8b0"
+        },
+        {
+          "relative_path": "TBD/M8_22/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M8_22/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M8_22/gobjects.tbd",
+          "sha256": "237fe5f4373b8ce1c888c06d28218d2a62482f5bd3a4f699eedc4c15ddf688c5"
+        },
+        {
+          "relative_path": "TBD/M8_22/MissionInfo.tbd",
+          "sha256": "3d8dda4ae1697071c2a9f2d1ee48e268b6f41e3d3bf28416b601d805e507d403"
+        },
+        {
+          "relative_path": "TBD/M8_22/MultiInfo.tbd",
+          "sha256": "31e9e6e0a63905c13a35ee8a066eafad6bd3b1726184e6864083fab02de9aaa3"
+        },
+        {
+          "relative_path": "TBD/M8_22/PrebuildTechTree.tbd",
+          "sha256": "a7864ef5918657066fa951bf1f7a3f81e8a9b0094179316613227348b8b3cd88"
+        },
+        {
+          "relative_path": "TBD/M8_22/techtree.tbd",
+          "sha256": "2e7c31b6cf2f36b8ec10faba0dd0e0c9a58ecdfa4a55799ebf21aff74a3597f2"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_23",
+      "candidate_id": "M8_23",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_23/background.tbd",
+          "sha256": "274fe0e27a70887a1f2a6949bc6c47539852d7ee645defeb985250d1e710f4d1"
+        },
+        {
+          "relative_path": "TBD/M8_23/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M8_23/BGpaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M8_23/gobjects.tbd",
+          "sha256": "cb71a53d7ebd58677bed0383290ae962685af51f86d8f876704f3c4c5afdf212"
+        },
+        {
+          "relative_path": "TBD/M8_23/MissionInfo.tbd",
+          "sha256": "1b475440082f94f68c0ffeb3640d37aa9e9aad798bdc8c5c9df1d988e584a385"
+        },
+        {
+          "relative_path": "TBD/M8_23/MultiInfo.tbd",
+          "sha256": "4eb95bb5ce54e297fb33698db067d71cb31e5fdd489da597d229756b659b5205"
+        },
+        {
+          "relative_path": "TBD/M8_23/PrebuildTechTree.tbd",
+          "sha256": "2708ab6ef09a2cb17402b4e4db5d5986fc74cdd2fde39f9b278daa9ad2e295bf"
+        },
+        {
+          "relative_path": "TBD/M8_23/techtree.tbd",
+          "sha256": "fb6b5783e9fe9a8703a7c003972ac2cb1e23f6e6b8f8aeebf4319b1aa7f6c36d"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_24",
+      "candidate_id": "M8_24",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_24/background.tbd",
+          "sha256": "7e925eb840cd804053f3b8c0da7f9d15bcbc9942eeb9e44e99abc690e58aa363"
+        },
+        {
+          "relative_path": "TBD/M8_24/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/M8_24/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/M8_24/gobjects.tbd",
+          "sha256": "351529ccb6fa07b23f2e0eb343fccb62fc044dca1ba411448052bf8424dd5e80"
+        },
+        {
+          "relative_path": "TBD/M8_24/MissionInfo.tbd",
+          "sha256": "aeca5f2e0fc8a24fa00498f2315bfe6fa178092c579b226be614f34368ede3da"
+        },
+        {
+          "relative_path": "TBD/M8_24/MultiInfo.tbd",
+          "sha256": "e6ef4839acae25886e4e5995e0ae95f453b72e9ceb83a9b25f62189346ed9cf1"
+        },
+        {
+          "relative_path": "TBD/M8_24/PrebuildTechTree.tbd",
+          "sha256": "f03b5a547867107a9fcd16e83564d1fb8bc63de0cb5720e01201d5e7ac47427b"
+        },
+        {
+          "relative_path": "TBD/M8_24/techtree.tbd",
+          "sha256": "2128893837f4eb088c2c67c66bc2316cb8f41b1c504a79b95423eb9b46f46f21"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_25",
+      "candidate_id": "M8_25",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_25/background.tbd",
+          "sha256": "0f67a5671f6b67c4bdfdc5e16c7e4ec968ba7bebff4a48bbd61b509cb6858aa1"
+        },
+        {
+          "relative_path": "TBD/M8_25/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M8_25/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M8_25/gobjects.tbd",
+          "sha256": "f27feb65a87cdd86912a7f6a7ba3708a93d38a960d7215e5bfa4f06d2b9a33e3"
+        },
+        {
+          "relative_path": "TBD/M8_25/MissionInfo.tbd",
+          "sha256": "72950abdadaca247f53d2359b3d55368621c307934d9a38421de1a085db9f123"
+        },
+        {
+          "relative_path": "TBD/M8_25/MultiInfo.tbd",
+          "sha256": "b0b47061ed0fb24c74af96f68c67e028461726114957768b2e9427df500883fa"
+        },
+        {
+          "relative_path": "TBD/M8_25/PrebuildTechTree.tbd",
+          "sha256": "d9744c7d945b98b84e9949661e88b63a316371323708250bd54f2305de13750b"
+        },
+        {
+          "relative_path": "TBD/M8_25/techtree.tbd",
+          "sha256": "6ef45626a03fd126691ba8383fdd59d63c00334e8eda7151e32a0644c81eb83b"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_26",
+      "candidate_id": "M8_26",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_26/background.tbd",
+          "sha256": "435fff3babf35116158d7a2012bf2ea57fc992ec215ad4f580c2771e9a095a2d"
+        },
+        {
+          "relative_path": "TBD/M8_26/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M8_26/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M8_26/gobjects.tbd",
+          "sha256": "cea861adbd81a6bb4a2bb920d627b5fe6fcb39d315c0d02b3d66f43f89213336"
+        },
+        {
+          "relative_path": "TBD/M8_26/MissionInfo.tbd",
+          "sha256": "fc0bd2d0c2d442b58951a3930ac95f62aded5eb035910243139a5122c993f056"
+        },
+        {
+          "relative_path": "TBD/M8_26/MultiInfo.tbd",
+          "sha256": "907d6a154fc709a72dc11c8c32ca10f71ffc9822d8e7aed1cf06a62c832aa364"
+        },
+        {
+          "relative_path": "TBD/M8_26/PrebuildTechTree.tbd",
+          "sha256": "b83d1cc17c2a5769081832655bdf351d6fbc834213ed610abdae00696b4231ad"
+        },
+        {
+          "relative_path": "TBD/M8_26/techtree.tbd",
+          "sha256": "2cad450588927ba65a548e960a08f13b6d64598906ecdcda86c705550360cceb"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_27",
+      "candidate_id": "M8_27",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_27/background.tbd",
+          "sha256": "65f32e2e6727fe9afc1e0e8b252f6f5a57d67944d01aa0c3c22e14f57532d55c"
+        },
+        {
+          "relative_path": "TBD/M8_27/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/M8_27/BGPaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/M8_27/gobjects.tbd",
+          "sha256": "0ef2635b566a985f1a42f8056e5f24b5dca36b9eedf0394f0046dc726b182590"
+        },
+        {
+          "relative_path": "TBD/M8_27/MissionInfo.tbd",
+          "sha256": "68161f36c71e840e14881f3ac7b62b887a22174b3de5d268e08ebf9e9f719eb8"
+        },
+        {
+          "relative_path": "TBD/M8_27/MultiInfo.tbd",
+          "sha256": "1639d19ed32300652b5d70820d5a30c9c7cfef48de801b9eda627a8554f50a03"
+        },
+        {
+          "relative_path": "TBD/M8_27/PrebuildTechTree.tbd",
+          "sha256": "0863eccf645889da258e368ab9518308d2ef42cd3b4fc19d31257b8ceafef39f"
+        },
+        {
+          "relative_path": "TBD/M8_27/techtree.tbd",
+          "sha256": "5b4f08fedc40a54429babcba7bc32ccfe6acc803ffb03fa9160d26d7bd7013e8"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_28",
+      "candidate_id": "M8_28",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_28/background.tbd",
+          "sha256": "133651ad34382c54e039a4ab23c14f4cdbf221b476e40b0b20862cb1ce606eaf"
+        },
+        {
+          "relative_path": "TBD/M8_28/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M8_28/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M8_28/gobjects.tbd",
+          "sha256": "d0bbee6aa94293f32c0da22a6ef5bed1adafa539765516f9bcd8bb5e1b8c9b5b"
+        },
+        {
+          "relative_path": "TBD/M8_28/MissionInfo.tbd",
+          "sha256": "fbec24815aab8758fc7a078e11361201ef6807d6b58874cc0072b6d8f3940c71"
+        },
+        {
+          "relative_path": "TBD/M8_28/MultiInfo.tbd",
+          "sha256": "0af5c57353b93c70b44223f3b6f0266dd537b251681032b0c9f798eb9d2ee29e"
+        },
+        {
+          "relative_path": "TBD/M8_28/PrebuildTechTree.tbd",
+          "sha256": "9dac528489e8d249c78b8a77038307a1f0cce79732eb0d9caf0bf817b61be8a4"
+        },
+        {
+          "relative_path": "TBD/M8_28/techtree.tbd",
+          "sha256": "7260a85d9e055c691c98c838052cd672091065e4731a3d102d4932430f2dfe50"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_29",
+      "candidate_id": "M8_29",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_29/background.tbd",
+          "sha256": "f3658d2699b35d1c0f415d412e38d2077e1171d377c9a55cabd282c09183c832"
+        },
+        {
+          "relative_path": "TBD/M8_29/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/M8_29/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/M8_29/gobjects.tbd",
+          "sha256": "d3fd943ee86718c36d15dec90658585f79f8dfa07a38a1779dad454a56f68737"
+        },
+        {
+          "relative_path": "TBD/M8_29/MissionInfo.tbd",
+          "sha256": "b39c28d7109836918c9a02e4fd789e8c2145396ad5e8814a3434ad169afb01b8"
+        },
+        {
+          "relative_path": "TBD/M8_29/MultiInfo.tbd",
+          "sha256": "50033e13c41f11b9820fc7863805eb88ec08a67a732a1c8254e98ba9ee7d3af5"
+        },
+        {
+          "relative_path": "TBD/M8_29/PrebuildTechTree.tbd",
+          "sha256": "561454ba73ad80831a69fd2bc661a3ae81a815e9284c61540a2ae86fa527044e"
+        },
+        {
+          "relative_path": "TBD/M8_29/techtree.tbd",
+          "sha256": "4833ba853fad7e7ff577f2472185cf78e0c1671994b668ad29e2962d7e46dd05"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/M8_30",
+      "candidate_id": "M8_30",
+      "classification": "multiplayer_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/M8_30/background.tbd",
+          "sha256": "676c9cf2ac393279f3bc4ab0dee1263f2f5f145eaab0de52201f2957ae9758ff"
+        },
+        {
+          "relative_path": "TBD/M8_30/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/M8_30/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/M8_30/gobjects.tbd",
+          "sha256": "3895a6fd44ff8a275bbbc29ff96ef7a94de4f62dbc9a96370323133dcb508a8e"
+        },
+        {
+          "relative_path": "TBD/M8_30/MissionInfo.tbd",
+          "sha256": "4850ff264bd2fdae90ab1c0047ed5214cf5d98a60ec4423cb54e8c03851ac8b7"
+        },
+        {
+          "relative_path": "TBD/M8_30/MultiInfo.tbd",
+          "sha256": "89b8325787ed125f2d9744e1dbb974e0fa97361e626f9941b8054875367d9f40"
+        },
+        {
+          "relative_path": "TBD/M8_30/PrebuildTechTree.tbd",
+          "sha256": "70a9d790afb4e027afb5d2298df544b1bee52a6987207e8d91ed002652c2c13f"
+        },
+        {
+          "relative_path": "TBD/M8_30/techtree.tbd",
+          "sha256": "3299c2b122a099230fd4edee35c380ec91758f39dc477b8186e40e2465b48c9d"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_01",
+      "candidate_id": "X_01",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_01/background.tbd",
+          "sha256": "787b8240d1a56dbd512d3af1413791001f5db58e0f657e7adc55e33cad20cfff"
+        },
+        {
+          "relative_path": "TBD/X_01/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/X_01/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/X_01/gobjects.tbd",
+          "sha256": "4fdfebf4cd8a4d4dbb69c218baf1133b5da0a6b652194a97d89765b4b6997190"
+        },
+        {
+          "relative_path": "TBD/X_01/MissionInfo.tbd",
+          "sha256": "07b20ebb3638a434b4d986f34a41751388531fac7a6e5b0884086584fa8d29b6"
+        },
+        {
+          "relative_path": "TBD/X_01/PrebuildTechTree.tbd",
+          "sha256": "7d8835b74ce31ae397df99eb6e008fdf6d4780b73949a220473ec1a7cac59368"
+        },
+        {
+          "relative_path": "TBD/X_01/techtree.tbd",
+          "sha256": "f07713b7404a61d16f29d6328240e985936e431810a538796d921d648c46a84b"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_02",
+      "candidate_id": "X_02",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_02/background.tbd",
+          "sha256": "444e1d5204c9f24ed5f52fd17f27e47d2e6381ed5c0db4b4c07b3367fac9c57d"
+        },
+        {
+          "relative_path": "TBD/X_02/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/X_02/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/X_02/gobjects.tbd",
+          "sha256": "2d39337e430276ff40791cba346d39fa72d865de76a96d9e8b189a515cbd105c"
+        },
+        {
+          "relative_path": "TBD/X_02/MissionInfo.tbd",
+          "sha256": "d29f15ffb52c57cb3d582755f8015848fb0ec1697b5318bb58dc95d751a38194"
+        },
+        {
+          "relative_path": "TBD/X_02/PrebuildTechTree.tbd",
+          "sha256": "811d9992af78ca9d0ecb898c16518299d875e7e663988a719ba302f409f4610f"
+        },
+        {
+          "relative_path": "TBD/X_02/techtree.tbd",
+          "sha256": "19665eb5cb9e8971a487fac7fca66fba7d0375e9b02065f10129297a080a88d4"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_03",
+      "candidate_id": "X_03",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_03/background.tbd",
+          "sha256": "a148ea90ad84819fde7d41d82dd5eb36c92a1c7832a83db1a795ce8510f0dedc"
+        },
+        {
+          "relative_path": "TBD/X_03/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/X_03/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/X_03/gobjects.tbd",
+          "sha256": "c0b9ac2ff820c4c00080ad65ab57580f995ecdeea13cc9c80e8f77879c2d6b2f"
+        },
+        {
+          "relative_path": "TBD/X_03/MissionInfo.tbd",
+          "sha256": "1a0528e8af02600b3b9e65d35728776dc36e79cd07ef8378a970ba8a86aaa779"
+        },
+        {
+          "relative_path": "TBD/X_03/PrebuildTechTree.tbd",
+          "sha256": "db65485afff10c4665fcf80e7609c9dc8b4193ae7e0b5ddc7e12e9191d65bd2c"
+        },
+        {
+          "relative_path": "TBD/X_03/techtree.tbd",
+          "sha256": "a25966d2d0f33d62511dbc03ea99900bdc3fc3630441cd411397c78d951078c3"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_04",
+      "candidate_id": "X_04",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_04/background.tbd",
+          "sha256": "b32b291044731695f2c9cae199b82ccd214d8f1e253b156023e151e71c93d5cd"
+        },
+        {
+          "relative_path": "TBD/X_04/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/X_04/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/X_04/gobjects.tbd",
+          "sha256": "0676307d5d0c4f9dd5aaa3601f6c406467ece9114c41713f69ee2aba4ab242ba"
+        },
+        {
+          "relative_path": "TBD/X_04/MissionInfo.tbd",
+          "sha256": "6b7a80fc38751dc03ea86722b1624b93824b6088f6379e123fc1ab52cecfbbbe"
+        },
+        {
+          "relative_path": "TBD/X_04/PrebuildTechTree.tbd",
+          "sha256": "3cab013947c04189f3d39d58cf961cca8f2b521a90609bafacefee8ae0a81259"
+        },
+        {
+          "relative_path": "TBD/X_04/techtree.tbd",
+          "sha256": "7e254024803cc1540fa1fb9b20a8a149e480bb598ca400983dcf9e8852a38146"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_05",
+      "candidate_id": "X_05",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_05/background.tbd",
+          "sha256": "6b806c9e3d9a6e0b618b8e3d39bc52ed6385b31edb738b3f5bd8e7b80aea348c"
+        },
+        {
+          "relative_path": "TBD/X_05/BGpalette.tbd",
+          "sha256": "e4d300e06bc93d8471c99dcbc3c4b13f768c13be0a782fd69eb9a549cd6148b0"
+        },
+        {
+          "relative_path": "TBD/X_05/BGPaletteBW.tbd",
+          "sha256": "b035df76c0ef5ca52061ad79d751263e06d393f5f8dc99f56a79ca5bc0baae67"
+        },
+        {
+          "relative_path": "TBD/X_05/gobjects.tbd",
+          "sha256": "d3d3630a0c8a7f4bf2e36a81591078cef8e7e9425510920f0e5d7a126564ea10"
+        },
+        {
+          "relative_path": "TBD/X_05/MissionInfo.tbd",
+          "sha256": "09fec05f7182facf6ffeea2d6c6fd59c587e2cdc36e48124d3b53d8fd706adc0"
+        },
+        {
+          "relative_path": "TBD/X_05/PrebuildTechTree.tbd",
+          "sha256": "469451b7da331a9f6cd73f6c451aa4aea7577ad37f0379fd9c1f558871e6c9a9"
+        },
+        {
+          "relative_path": "TBD/X_05/techtree.tbd",
+          "sha256": "2f3ac0027b426532365ed06dcd94a27470a795d84c6093c4487dc3043c4a6f2b"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_06",
+      "candidate_id": "X_06",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_06/background.tbd",
+          "sha256": "93dfc187e352dc81f6aaf428b66a1edbace5c49cd95efdc447bacd48c9175679"
+        },
+        {
+          "relative_path": "TBD/X_06/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/X_06/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/X_06/gobjects.tbd",
+          "sha256": "22a85d2e8e2db8a21832499e7cc872975e6f06ce225c0b3095087bd39de23656"
+        },
+        {
+          "relative_path": "TBD/X_06/MissionInfo.tbd",
+          "sha256": "7cda9a7ef351ae188e957641db5743027b654dd86178985a2584f3db76fd5c60"
+        },
+        {
+          "relative_path": "TBD/X_06/PrebuildTechTree.tbd",
+          "sha256": "93404215f39a8868451967507e58c44f313284bbcea62b2f1c375f8e61690b0a"
+        },
+        {
+          "relative_path": "TBD/X_06/techtree.tbd",
+          "sha256": "e4a2cb48f796fc589429d1bf1a3d7d6b0330bb87d3ae4f24d0af538e50d7beea"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_07",
+      "candidate_id": "X_07",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_07/background.tbd",
+          "sha256": "261f135222bf04e05e6dab9740c550046a3e3efbc432125643a6609e170de307"
+        },
+        {
+          "relative_path": "TBD/X_07/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/X_07/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/X_07/gobjects.tbd",
+          "sha256": "b1d3fce3086c9dfccbf648775457d8d2e912a73f02e0970ad649ec32ade45f89"
+        },
+        {
+          "relative_path": "TBD/X_07/MissionInfo.tbd",
+          "sha256": "0f5bccd48542461f3422c2ba5d9af0018a7eea862e2f49e1b834a36bf4bd07b0"
+        },
+        {
+          "relative_path": "TBD/X_07/PrebuildTechTree.tbd",
+          "sha256": "2324614459634ab4c567a204e5bac4938fb550028b3531be209b6de0d6ed10e0"
+        },
+        {
+          "relative_path": "TBD/X_07/techtree.tbd",
+          "sha256": "4af6d909ac7f71811be7a56789b7989e008d6d8703e0c1b5616f5820befac329"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_08",
+      "candidate_id": "X_08",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_08/background.tbd",
+          "sha256": "87f8c0fadb9ccb8126f91595f2ae92e540110b217235aae2f2845d5931b7454e"
+        },
+        {
+          "relative_path": "TBD/X_08/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/X_08/BGpaletteBW.tbd",
+          "sha256": "48a7c021b82a617bec825666544354d162fb7cda917301784b487e873c452b8a"
+        },
+        {
+          "relative_path": "TBD/X_08/gobjects.tbd",
+          "sha256": "f39b061403b96bef4c3ed0d4afb8f929cd554934b126093fc61bbbacc6c21a01"
+        },
+        {
+          "relative_path": "TBD/X_08/MissionInfo.tbd",
+          "sha256": "b3a3c06cc1dbf41260cd01ab67177a5bee901970541e44aa1be966b28b1b548c"
+        },
+        {
+          "relative_path": "TBD/X_08/PrebuildTechTree.tbd",
+          "sha256": "8d6fd0acae93657f9f0267024beb42389a3988a397592e8be60b1379df497cb0"
+        },
+        {
+          "relative_path": "TBD/X_08/techtree.tbd",
+          "sha256": "9711f3e7ccc56dc0beefb3927ac1fac1b2c262e55406e3761f5ba791c9b26c77"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_09",
+      "candidate_id": "X_09",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_09/background.tbd",
+          "sha256": "31843ca281dbca87eebf4c924bca3e689f809c046c492cf2b6335945f6f65438"
+        },
+        {
+          "relative_path": "TBD/X_09/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/X_09/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/X_09/gobjects.tbd",
+          "sha256": "0f3be23f56cf29e614b797bdeddaebbfdd4ce1bd7e50e3259807732c4989aa45"
+        },
+        {
+          "relative_path": "TBD/X_09/MissionInfo.tbd",
+          "sha256": "6558baf103a543924c3eb454e41379fc0b9dbb3aee492bbaa51e9b1b900e86a3"
+        },
+        {
+          "relative_path": "TBD/X_09/PrebuildTechTree.tbd",
+          "sha256": "f03bac28e49a693621932d9018ae30c0a7071e0037ba6d5ba4253238c9a9d8bd"
+        },
+        {
+          "relative_path": "TBD/X_09/techtree.tbd",
+          "sha256": "960689a94495e574cab233fc69c525ff5631ab01dcec31cf57608de713480483"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/X_10",
+      "candidate_id": "X_10",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/X_10/background.tbd",
+          "sha256": "32499e2f353192b52fbd5f2ad1bb791861fd871ec6bf2aee2725c77058bae5ef"
+        },
+        {
+          "relative_path": "TBD/X_10/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/X_10/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/X_10/gobjects.tbd",
+          "sha256": "77085f8424db6c49a254917226414dd4237460bc5c25acfcfa204bc3981b2b22"
+        },
+        {
+          "relative_path": "TBD/X_10/MissionInfo.tbd",
+          "sha256": "4f498c1bdbafa58833a9d7c131d729f21bc614e77c95aaa8aaf0995d67dd2f42"
+        },
+        {
+          "relative_path": "TBD/X_10/PrebuildTechTree.tbd",
+          "sha256": "3cc042bdf08bf8370bb56665cedf657c6e761c7608dc39e466c0aa81a3cea56c"
+        },
+        {
+          "relative_path": "TBD/X_10/techtree.tbd",
+          "sha256": "b32b81ef5de97d06c9957605c995da04f2540d5613817313f67d02a765a3bea3"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_01",
+      "candidate_id": "Y_01",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_01/background.tbd",
+          "sha256": "4d6cdd7b23db771e6e1ecf36bf96727fe194659d59569407d49ca022220a93bf"
+        },
+        {
+          "relative_path": "TBD/Y_01/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/Y_01/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/Y_01/gobjects.tbd",
+          "sha256": "eddc3f7d9d0e36514289479fce3d6f1fe4fa760a1f50427168e80fda2a7c1771"
+        },
+        {
+          "relative_path": "TBD/Y_01/MissionInfo.tbd",
+          "sha256": "a01864b24d0e23469ea6ed3477269ff6ccfe50313d66c464abaa619d220eb7a0"
+        },
+        {
+          "relative_path": "TBD/Y_01/PreBuildTechTree.tbd",
+          "sha256": "5d39b0b8211581130f840f9b43bd4699d6a4b031d03b33fae0a58bffa4cf732a"
+        },
+        {
+          "relative_path": "TBD/Y_01/techtree.tbd",
+          "sha256": "f657e7a9a7bfa5050fd0467b442ef879bc93bf4000b935c90bc097480d1fd685"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_02",
+      "candidate_id": "Y_02",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_02/background.tbd",
+          "sha256": "3587cf094f9c539624b98de75e6dc2e8df73bc183aed44f9ffd761c7e15cd115"
+        },
+        {
+          "relative_path": "TBD/Y_02/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Y_02/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Y_02/gobjects.tbd",
+          "sha256": "37963f4bb3cc3b0c2c13cd67c065f052877a98b69242e7726ad5f7af47acbf5b"
+        },
+        {
+          "relative_path": "TBD/Y_02/MissionInfo.tbd",
+          "sha256": "3e9edb01465a9bbbcdd443477e868f8d404f98d88288b1470b98b92b3d90aa11"
+        },
+        {
+          "relative_path": "TBD/Y_02/PrebuildTechTree.tbd",
+          "sha256": "09327555d63fe2b8a2ca78857c010fd1f42ce5960de54314834304d0f24d80a4"
+        },
+        {
+          "relative_path": "TBD/Y_02/techtree.tbd",
+          "sha256": "19f8b9e3f14340d6bb1f6ff36cf6293bf131e93fd0792f0407feffe713b243df"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_03",
+      "candidate_id": "Y_03",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_03/background.tbd",
+          "sha256": "c73742cb3c6e8aea15800e1a3f58111adf5fa6ec0acead3fcee4cac49d8413cb"
+        },
+        {
+          "relative_path": "TBD/Y_03/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/Y_03/BGPaletteBW.tbd",
+          "sha256": "b035df76c0ef5ca52061ad79d751263e06d393f5f8dc99f56a79ca5bc0baae67"
+        },
+        {
+          "relative_path": "TBD/Y_03/gobjects.tbd",
+          "sha256": "0ecaaca612b2f545cce9693bf018585ec394c287a260b052d11901f109d647d6"
+        },
+        {
+          "relative_path": "TBD/Y_03/MissionInfo.tbd",
+          "sha256": "df45269f550051cf010e848ccdc0b8e0838f184b07aed16ed6f6c370811f9554"
+        },
+        {
+          "relative_path": "TBD/Y_03/PrebuildTechTree.tbd",
+          "sha256": "73abf6dfdcb5ab34c468767c8ceb151a27d291862dd269d489d7a1a0ac653eb5"
+        },
+        {
+          "relative_path": "TBD/Y_03/techtree.tbd",
+          "sha256": "da9a5916c6a7a07af89fb1a5b582dd4460396c680b33d2ed1fa98b1d0d8f7161"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_04",
+      "candidate_id": "Y_04",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_04/background.tbd",
+          "sha256": "f167a6a02603c127b6a3fce5e484ef18c7e47b7907630b54930e53d9acf88bb5"
+        },
+        {
+          "relative_path": "TBD/Y_04/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/Y_04/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/Y_04/gobjects.tbd",
+          "sha256": "c10bfd55de19ccedab7178639273c205dbdf2ee17bdc0bb349fe0e4f34710e2b"
+        },
+        {
+          "relative_path": "TBD/Y_04/MissionInfo.tbd",
+          "sha256": "8f320f23a4d6b0ab79224b87cd0855d5115268033444b9c61d5661880fc54866"
+        },
+        {
+          "relative_path": "TBD/Y_04/PrebuildTechTree.tbd",
+          "sha256": "e710ba9fcd6a5a5ee0a5a3296bbb050cff2b54ba49b45a2309ea9936f69bdd85"
+        },
+        {
+          "relative_path": "TBD/Y_04/techtree.tbd",
+          "sha256": "fec928df7a7348cb598b6bde56de48e53c8d36ac4708e5d6c91faface9d56a33"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_05",
+      "candidate_id": "Y_05",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_05/background.tbd",
+          "sha256": "d9423106c18e30419f84a46a90f2594dc8b300857c92e3218ca738687fb29cfb"
+        },
+        {
+          "relative_path": "TBD/Y_05/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Y_05/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Y_05/gobjects.tbd",
+          "sha256": "54fd764bcedc53d573fb41b995ac47ab2aa86b2b1f983155d000c70fef3c6a14"
+        },
+        {
+          "relative_path": "TBD/Y_05/MissionInfo.tbd",
+          "sha256": "ce71dc0e4bc0c5e459d8ef677b94fe64b92539b9b362b3ca13637e1fd92aa2ee"
+        },
+        {
+          "relative_path": "TBD/Y_05/PrebuildTechTree.tbd",
+          "sha256": "19e9dc227f1811824bdf8d73d476284f32af042866cdd4be43de9dd30e7aea58"
+        },
+        {
+          "relative_path": "TBD/Y_05/techtree.tbd",
+          "sha256": "a852ab339a2c4af60d1fa11f4d5c1a73cb7160cc7f74f167a6ce15cc2e6fa2d7"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_06",
+      "candidate_id": "Y_06",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_06/background.tbd",
+          "sha256": "cceff3c2b3c3cf1c4acc14530d45a2bab9cd35a8c0879945751866fd321f61fc"
+        },
+        {
+          "relative_path": "TBD/Y_06/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/Y_06/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/Y_06/gobjects.tbd",
+          "sha256": "1e55217850456f6fc144ff06667d967eb0e75125b8b10e9da64c66c8dea24dda"
+        },
+        {
+          "relative_path": "TBD/Y_06/MissionInfo.tbd",
+          "sha256": "3029da7d13a1581f45c143ebd566285ba629e2faf2ddf4b35bcd54e6dcf01108"
+        },
+        {
+          "relative_path": "TBD/Y_06/PrebuildTechTree.tbd",
+          "sha256": "2e5d19910367d985e456094f891aee67a1dd691f3fdf359f38acc3cf959b729e"
+        },
+        {
+          "relative_path": "TBD/Y_06/techtree.tbd",
+          "sha256": "7a435921f2597bc183d3ec561f256aafb1e20b1b863867825615f48b108c7cc6"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_07",
+      "candidate_id": "Y_07",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_07/background.tbd",
+          "sha256": "f8ccf166493bc58539a2412990fa1aaa5abaf2addc2e79d74f85c9d58cb6de67"
+        },
+        {
+          "relative_path": "TBD/Y_07/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Y_07/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Y_07/gobjects.tbd",
+          "sha256": "202247c32fcbb36471d68d085f12d143a4c7ca7119ccde8e6d54e2326a15ffa4"
+        },
+        {
+          "relative_path": "TBD/Y_07/MissionInfo.tbd",
+          "sha256": "fa170c27eceae9faba12462299e020b0a3efaa81bb68f2aa1da14edecc463581"
+        },
+        {
+          "relative_path": "TBD/Y_07/PrebuildTechTree.tbd",
+          "sha256": "3606dd02e2311b13cbaeb0fb6f6d2380b1f0517d30f7d9e4ffbbace703b2a204"
+        },
+        {
+          "relative_path": "TBD/Y_07/techtree.tbd",
+          "sha256": "dd95cd9de2977ee922b559adf2ea6fd128000e0c2741cebbc69d5c2c4704dab8"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_08",
+      "candidate_id": "Y_08",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_08/background.tbd",
+          "sha256": "d27701c7190882999d4827bb30ce00be45e672966665297f849e7b74fa38c796"
+        },
+        {
+          "relative_path": "TBD/Y_08/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/Y_08/BGPaletteBW.tbd",
+          "sha256": "b035df76c0ef5ca52061ad79d751263e06d393f5f8dc99f56a79ca5bc0baae67"
+        },
+        {
+          "relative_path": "TBD/Y_08/gobjects.tbd",
+          "sha256": "7ff58c1308b5843b24811d0928248b72e473857746a6a97fa6d4781dbf7cb162"
+        },
+        {
+          "relative_path": "TBD/Y_08/MissionInfo.tbd",
+          "sha256": "0f989a2e5fd84ce37e7d4c2b96f0b18c437af852fd8e0eeddbda6f7de0be2130"
+        },
+        {
+          "relative_path": "TBD/Y_08/PrebuildTechTree.tbd",
+          "sha256": "5bac35d7d4e674d315a20059e94e93c284464a29d4ced1e82b0f87fb1fc3e552"
+        },
+        {
+          "relative_path": "TBD/Y_08/techtree.tbd",
+          "sha256": "92d8123c29445239cb368151954aa9e75d5802d9551c138e267e1ae5fdbfe48d"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_09",
+      "candidate_id": "Y_09",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_09/background.tbd",
+          "sha256": "3aad2c544dd16cfdb18ae40783d9e6b21015d5a3e99cc907e950881a5bae7406"
+        },
+        {
+          "relative_path": "TBD/Y_09/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Y_09/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Y_09/gobjects.tbd",
+          "sha256": "42c8143bbf55ec9b508fe7de908dac366f89ba291f52ea6233ce1b0c6b477754"
+        },
+        {
+          "relative_path": "TBD/Y_09/MissionInfo.tbd",
+          "sha256": "1dff7b2d44ccfc6ada97e831ce76492c70305aafc329899e68f7dfe03dbde1e9"
+        },
+        {
+          "relative_path": "TBD/Y_09/PrebuildTechTree.tbd",
+          "sha256": "b5bcc23c407c46629e00e66d9f6ffe35174e2407e3e56fbd65b839010ae7f69f"
+        },
+        {
+          "relative_path": "TBD/Y_09/techtree.tbd",
+          "sha256": "9fbf0063f65b69d0c2fc64b274037dd4364a7afc51fa787384cec6b8d1b55da5"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Y_10",
+      "candidate_id": "Y_10",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Y_10/background.tbd",
+          "sha256": "0863d2ca396a66051ec6e95f237b83801d5293e27bcd4d10a529d5bac25581d6"
+        },
+        {
+          "relative_path": "TBD/Y_10/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/Y_10/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/Y_10/gobjects.tbd",
+          "sha256": "0405479c2d2048431962f10f1da0a97434e19801f59d4e288d314b761581dc15"
+        },
+        {
+          "relative_path": "TBD/Y_10/MissionInfo.tbd",
+          "sha256": "fec97bd91fb11ddc247aa030440019c9a88f6eb319a5dbd343a554f2bf68427a"
+        },
+        {
+          "relative_path": "TBD/Y_10/PrebuildTechTree.tbd",
+          "sha256": "acdc9111c5e414d6e8274b0c0e356d2a974b710895eda244086d5981cfa3a77c"
+        },
+        {
+          "relative_path": "TBD/Y_10/techtree.tbd",
+          "sha256": "09da1502a4e1f68c10ec4060161b27648e8b34c09f4b4d64b369ca93488d6cbd"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_01",
+      "candidate_id": "Z_01",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_01/background.tbd",
+          "sha256": "51dbe71522abc686d47db3d20b319103ac7dec780a09c462d5dde07f704d5deb"
+        },
+        {
+          "relative_path": "TBD/Z_01/BGpalette.tbd",
+          "sha256": "e4d300e06bc93d8471c99dcbc3c4b13f768c13be0a782fd69eb9a549cd6148b0"
+        },
+        {
+          "relative_path": "TBD/Z_01/BGpaletteBW.tbd",
+          "sha256": "d3eeea39e98483d354a300ff388b8c1a0f4521629f5f0b847b37c6bc2afcd1e1"
+        },
+        {
+          "relative_path": "TBD/Z_01/gobjects.tbd",
+          "sha256": "54d4a8a0354c28824531e179aae641f0500eaa0f12c429656c385f3758d228e6"
+        },
+        {
+          "relative_path": "TBD/Z_01/MissionInfo.tbd",
+          "sha256": "dfc2bb71389435349628eb6fc36f395cc51ed22b47cb692fa5209b129dc799ad"
+        },
+        {
+          "relative_path": "TBD/Z_01/PrebuildTechTree.tbd",
+          "sha256": "76736c825e9a8b3e939d7f7675df704ff672d51d088edf71a2c4d2cdac9cef6b"
+        },
+        {
+          "relative_path": "TBD/Z_01/techtree.tbd",
+          "sha256": "c29c60edc1def2bcb97fde0e465388cc259909e84242a13cd0b193478d6da903"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_02",
+      "candidate_id": "Z_02",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_02/background.tbd",
+          "sha256": "607c07823bcd0f2e728b27ad0009b21658e20a72064bdab3fcf08110161e5ebf"
+        },
+        {
+          "relative_path": "TBD/Z_02/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/Z_02/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/Z_02/gobjects.tbd",
+          "sha256": "eaef9e99ba93243566e03754a0bd7b273e077661305954ab508fe6a9806f1569"
+        },
+        {
+          "relative_path": "TBD/Z_02/MissionInfo.tbd",
+          "sha256": "d5b51b2a6fadd8d1e08ee64a01012591245b925340f8756e3987e99f3652d6fa"
+        },
+        {
+          "relative_path": "TBD/Z_02/PrebuildTechTree.tbd",
+          "sha256": "47d9eda24f74f68cee842267ed8faf4c9dacfca0f87906eb115eb9768fd1cc03"
+        },
+        {
+          "relative_path": "TBD/Z_02/techtree.tbd",
+          "sha256": "399e7842e49cd12319772b97f00d4e868949d8ce211eea6b524bfa04ccfcf2a0"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_03",
+      "candidate_id": "Z_03",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_03/background.tbd",
+          "sha256": "992d11066dd037c07e27552c8f72f9972001b687bacbf85d1e1b7624c780c36a"
+        },
+        {
+          "relative_path": "TBD/Z_03/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Z_03/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Z_03/gobjects.tbd",
+          "sha256": "35cfadcbd5c1fbb487532be4b4681619301185c3ebb0e38a49472a2e4e3dc8d2"
+        },
+        {
+          "relative_path": "TBD/Z_03/MissionInfo.tbd",
+          "sha256": "7dfbd6b156d9da2a87c73bc558fbf65e615b30bc67ee097a6e950f1b1fab945a"
+        },
+        {
+          "relative_path": "TBD/Z_03/PrebuildTechTree.tbd",
+          "sha256": "0787dd8b3a6059155da48c1a4b06617b6cbab0cb2f573a9f7a4d20538cc13599"
+        },
+        {
+          "relative_path": "TBD/Z_03/techtree.tbd",
+          "sha256": "d3b3e22fffcbcaafcfe93640b106c602ec4233c261ef0cb079c2ba2c6bca12b2"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_04",
+      "candidate_id": "Z_04",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_04/background.tbd",
+          "sha256": "95b878f3416675cae55bcce271ebb355bebe4c5729dec5df9c11f5d25800b0aa"
+        },
+        {
+          "relative_path": "TBD/Z_04/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/Z_04/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/Z_04/gobjects.tbd",
+          "sha256": "4c873541fcf2cee6e10452a63e71427af756363c49d9d428d2e0c2b076a5d845"
+        },
+        {
+          "relative_path": "TBD/Z_04/MissionInfo.tbd",
+          "sha256": "486f5bbc20054db526cfcd3ee15d807d6ce8b423fb25b02fd7a5868cb722ebe4"
+        },
+        {
+          "relative_path": "TBD/Z_04/PrebuildTechTree.tbd",
+          "sha256": "dba882d4ea07caeb5abb25e869480e14ab17626b07f88d1aeb63877a6c777c45"
+        },
+        {
+          "relative_path": "TBD/Z_04/techtree.tbd",
+          "sha256": "03040b2377841b94261924b3085307c029e4977a076d7168d3538b99b3bed0be"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_05",
+      "candidate_id": "Z_05",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_05/background.tbd",
+          "sha256": "00e4499da2232893d17d1558feaff1d58fae37a368362f43b9b85e2d58ea3004"
+        },
+        {
+          "relative_path": "TBD/Z_05/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/Z_05/BGPaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/Z_05/gobjects.tbd",
+          "sha256": "1a11d3dd2d8b873cd024ed2620c29487c4d0e7a5cf9d426dbcddd7edc00f9762"
+        },
+        {
+          "relative_path": "TBD/Z_05/MissionInfo.tbd",
+          "sha256": "517f9256b1f6a0aea0924866dfb5fa804656524b995debc84ba6d4209d14abe5"
+        },
+        {
+          "relative_path": "TBD/Z_05/PrebuildTechTree.tbd",
+          "sha256": "cc0faf383fb684910e19a8c740523363e5d0ada3dae7b589b6ddcc88292aac33"
+        },
+        {
+          "relative_path": "TBD/Z_05/techtree.tbd",
+          "sha256": "fba11e6b40fcec3693401ffcf170ff5e934b7f5d215ceaefad0de5374a90432d"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_06",
+      "candidate_id": "Z_06",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_06/background.tbd",
+          "sha256": "dfe57196379b62649e3e63a3fcb2dc86720665dfd40baafb690ac9a5b4e4f618"
+        },
+        {
+          "relative_path": "TBD/Z_06/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/Z_06/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/Z_06/gobjects.tbd",
+          "sha256": "6d18ee0a019584f1140ada898305fa9e6658d229c6f434be9850da31fddf045f"
+        },
+        {
+          "relative_path": "TBD/Z_06/MissionInfo.tbd",
+          "sha256": "92c8313a12838ae511f0ed4111587c5e40aed1ce450ff7939561aa9143fdc105"
+        },
+        {
+          "relative_path": "TBD/Z_06/PrebuildTechTree.tbd",
+          "sha256": "51baead1dd7a0ea41f974a65058c1afffa332bd383a33dbf784ef3ae6c5f7d51"
+        },
+        {
+          "relative_path": "TBD/Z_06/techtree.tbd",
+          "sha256": "5785618ff2723167fc669654cbc62eef6f9d076842860835f60214ca6267b1a9"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_07",
+      "candidate_id": "Z_07",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_07/background.tbd",
+          "sha256": "e4087a382ae1ea0619bc6eeda72ef2e70c970104bd56a594d0c61d0f751d4afd"
+        },
+        {
+          "relative_path": "TBD/Z_07/BGpalette.tbd",
+          "sha256": "0ab35a27c540281f74690354dcb7b0d71366da47c9c788d0f9bbd7357325d3ce"
+        },
+        {
+          "relative_path": "TBD/Z_07/BGpaletteBW.tbd",
+          "sha256": "54554b0f05608fac6a3e9162c9bf97f43f142bb6ba152f8e8512ed51b16df729"
+        },
+        {
+          "relative_path": "TBD/Z_07/gobjects.tbd",
+          "sha256": "40f8248884931559e56c2cf8e9a0ba6e592df5279496119537f17bcf8364a6ed"
+        },
+        {
+          "relative_path": "TBD/Z_07/MissionInfo.tbd",
+          "sha256": "e0f6eb97fe320eb9a8ae522b2901fe19ed7e110ae5f0d95cda71be0083478154"
+        },
+        {
+          "relative_path": "TBD/Z_07/PrebuildTechTree.tbd",
+          "sha256": "ffe9047fd08e2a08ba1d08fe8249648e2168dd6409614f8ef2f10776f7278067"
+        },
+        {
+          "relative_path": "TBD/Z_07/techtree.tbd",
+          "sha256": "924ef7f65e0fe8697b7785273c47c1ea10442303deb2ba556bddba4db5fa019b"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_08",
+      "candidate_id": "Z_08",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_08/background.tbd",
+          "sha256": "011a423d6f16940c5676ede17fc5c0c49b4c86b522927c2b8332ead2e34d5d7e"
+        },
+        {
+          "relative_path": "TBD/Z_08/BGpalette.tbd",
+          "sha256": "1d53f58411c7b89eba1516523855872504304c0f1bbe3838ddc9d81200ad7c99"
+        },
+        {
+          "relative_path": "TBD/Z_08/BGPaletteBW.tbd",
+          "sha256": "049ecb737709e032d1c1602da393a400188e3a7e330054666dd391ebac58764d"
+        },
+        {
+          "relative_path": "TBD/Z_08/gobjects.tbd",
+          "sha256": "cecaff4b86f02a2fd5fd7a06c9a12189845186a830dbd41b39b3d4be0d929dc2"
+        },
+        {
+          "relative_path": "TBD/Z_08/MissionInfo.tbd",
+          "sha256": "44188cc0177bd57a0db4f42552e6f24328f9286b3b013dba1901c880fb8aa703"
+        },
+        {
+          "relative_path": "TBD/Z_08/PrebuildTechTree.tbd",
+          "sha256": "df00cf9cac19c2a22c679b4d012ea6985fd49ba2571d51af24510a14967b5b98"
+        },
+        {
+          "relative_path": "TBD/Z_08/techtree.tbd",
+          "sha256": "8a729f74cdf089df9ddf2734e549addc63969a174eaafaa34bba20761d50976c"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_09",
+      "candidate_id": "Z_09",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_09/background.tbd",
+          "sha256": "1979bf3ca7c0afa45dbf14908a2363b2e0f36784c85e320060dde0862fe92099"
+        },
+        {
+          "relative_path": "TBD/Z_09/BGpalette.tbd",
+          "sha256": "4dbee8ceebfc7560f70a55c79efac71c1a44acdf88b0504aed12d47523f4103c"
+        },
+        {
+          "relative_path": "TBD/Z_09/BGpaletteBW.tbd",
+          "sha256": "99cad7325da54c1a689350a2e106ecb731af643e406891c42145df146dd8cdab"
+        },
+        {
+          "relative_path": "TBD/Z_09/gobjects.tbd",
+          "sha256": "f802ed9e479b636bbc97929b1d03510d6ae38ce5d23dddb7a98efc9bcdccd465"
+        },
+        {
+          "relative_path": "TBD/Z_09/MissionInfo.tbd",
+          "sha256": "5a042ebfe92dbef38c37f340869cd6ebc7d82509ebc7687b76f2c1a374e16172"
+        },
+        {
+          "relative_path": "TBD/Z_09/PrebuildTechTree.tbd",
+          "sha256": "4c36b2882b0ab9406f32b4f9cb0eae1390e92cd18b7bd2f718300904c6b34dbb"
+        },
+        {
+          "relative_path": "TBD/Z_09/techtree.tbd",
+          "sha256": "95bff45cf5f8b38ce8621107881bcde6144b3da2883c65dc186b9b060948b26c"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    },
+    {
+      "native_directory": "TBD/Z_10",
+      "candidate_id": "Z_10",
+      "classification": "campaign_candidate",
+      "classification_evidence": "INFERRED",
+      "files": [
+        {
+          "relative_path": "TBD/Z_10/background.tbd",
+          "sha256": "e1c4184d70c55cd3d14b84a45c6ad4fda236512dd2e0b757abb78331ae2a532c"
+        },
+        {
+          "relative_path": "TBD/Z_10/BGpalette.tbd",
+          "sha256": "be5317548ca8792c535e0499e871e4e9ca27e0cba499940018c63e094a8f60ab"
+        },
+        {
+          "relative_path": "TBD/Z_10/BGpaletteBW.tbd",
+          "sha256": "409057748049c230b40b6181b35ed20236cd9c406ee825ac92f1cde2c1948861"
+        },
+        {
+          "relative_path": "TBD/Z_10/gobjects.tbd",
+          "sha256": "ec71ee1c91d55ffd9b458ea0ddd2f9b92ec0fb57f16b13df1fc20505fde058a3"
+        },
+        {
+          "relative_path": "TBD/Z_10/MissionInfo.tbd",
+          "sha256": "f717a598c12baaf6fcd168ae48c71e914150bcd40e53d65448fc43f8bb8d3b61"
+        },
+        {
+          "relative_path": "TBD/Z_10/PrebuildTechTree.tbd",
+          "sha256": "d86e6a93444a47bab356d1d962fca8b14c30bed839797315470fb88c00028484"
+        },
+        {
+          "relative_path": "TBD/Z_10/techtree.tbd",
+          "sha256": "235b0a3c625e64924bf3153110dfec035013985f642640cf1531e72cd25c12c0"
+        }
+      ],
+      "title": null,
+      "faction": null,
+      "objectives": null,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison": "NOT_RUN"
+    }
+  ],
+  "combot_resource_bundles": [
+    {
+      "native_file": "TBD/RobotPartsAlien.tbd",
+      "sha256": "9060e38216f188fcdeb9cdcd424975273ef0e4a8c3bbf895f0c7e895b44dc38f",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsArmor.tbd",
+      "sha256": "f5066a9073538c17cd4afc167d0288c2ab923d0dc4d654d6de56e6ea32ced7ba",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsAxe.tbd",
+      "sha256": "95101677db0d9607463d95d7d1de15a07c935026fd23b50314be4da903077905",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsBasic.tbd",
+      "sha256": "01c3ae2eeb62b6cef5c86d55716b35b42f15cfae7cf85fd4c3212356393f9e86",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsBladeArm.tbd",
+      "sha256": "8a448fc95f109b771d0d57bc8475627a9a73b48da994317b3cf2435aef2ef500",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsBlastPulse.tbd",
+      "sha256": "f6f81162ba0d5e277746e073ce24a3355a311cf4a6a9c49834dfce58a4d729ea",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsCamo.tbd",
+      "sha256": "88430074bcdf77efa7cc8ef7379a06d83a620b8b734ed66e3651356e19a90f69",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsCarpetBomb.tbd",
+      "sha256": "9ae3357e66ff3737e8d04a9813146760f70b361f402bf044f5c936adc5c27ab5",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsDrunkMissile.tbd",
+      "sha256": "d5abfac86119366b391026ee9c05361beee9e440e62f886e730162fac54c88c2",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsElectroGrip.tbd",
+      "sha256": "9e57a34a2414ca3e1a805ac11cb1d2865ddfc6f79c7a6f70c07ad48e45b2459b",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsEMP.tbd",
+      "sha256": "a9d8ed7b622917d274d68fc5753adb92dc2841a172ef806628d869283f890224",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsEnergyBlaster.tbd",
+      "sha256": "398dc046c5b7613ff722d195c97b5d73d99a139e614303eae62a11b86a59d3fe",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsEnergyShield.tbd",
+      "sha256": "38472dee11b6fd17dab26b76d17ab753fddba8b96ecbefa36befae987e378482",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsFlak.tbd",
+      "sha256": "860f23c5df8d1f62597d069a1a0b3e48500fb5c7b06aafa1ac7d5e14f3cf6ddd",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsForceField.tbd",
+      "sha256": "c594aa8b1e0084dac82c3982320cb5fbf0a3a5b78d4124d425d6ec4de5c94f0a",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsFrame.tbd",
+      "sha256": "ee7b5eec7aa6266e1712f94455c6b860b1d36ccd9075326bd8950f20f7e656e1",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsGattlingGun.tbd",
+      "sha256": "fb2add13366703e5aa10baaad2d7db620be952d161a33861afdf3a8fa2867f81",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHammerHand.tbd",
+      "sha256": "6acea085d9b80c1979bbb520d9992441a99f8a1ed2d7d914de1021f97fb716ef",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHighSpeed.tbd",
+      "sha256": "a1caf4f2ee6df9238031087900833e590b9a1f96bca831fbb0c9d031add33228",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHighStrength.tbd",
+      "sha256": "2204460047a01c9c8b2b297b2d94bdb0a41a64fee74b8237b600ce20bcfa8c8c",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHomingMissile.tbd",
+      "sha256": "6de5ea982d55c1f8f516b136593c57fca6f42238bddad58159e640adbb48f4c4",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHowitzer.tbd",
+      "sha256": "c8cf2de2cb1f1d444d55d46da110e5ac90cff4c4660754e80653f00eccf2a72d",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsHTHupgrade.tbd",
+      "sha256": "de494481683c8e0231696284917078d52e6b333011901f703460733dbf13044d",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsJetPack.tbd",
+      "sha256": "71d530efbb7d6dabc4eae7fb36573159b3783f932a79bbb8b76c75da96138e75",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsJumpJet.tbd",
+      "sha256": "0f708345fe15c7d26146817b813010363858a97a5bdfe2fa1d6bf82984caf54c",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsKatanaSword.tbd",
+      "sha256": "fb1012378c1d7a227a4a1561c4226e8713983a6de10491b50248679bfc7a882c",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsLaser.tbd",
+      "sha256": "eb52fd727064c91300937a748f6f10bf29bec44fa89014e7ed2d0b0185cb2143",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsLaserSword.tbd",
+      "sha256": "c1a8dd8e2e0e9dbdad3c64a5350d8ebf0d7225cc2330d40d09042a70a9f2391f",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsLongMissile.tbd",
+      "sha256": "3a816447b53cdd78cd21cf2c4e854ea5cb6d26a2b3301ce6c8caee0b522b1cd5",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsMultiClaw.tbd",
+      "sha256": "a281bb2e47f7cb879e96916e4c79c8c5ac61bb1dfc71062fe627c8ffd385358a",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsPlasmaCannon.tbd",
+      "sha256": "9342720c94487e4b976ce1083699382c1c77bea2d8d61c25e3b023a3da304f26",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsPowerFist.tbd",
+      "sha256": "9a90e3375bec57f49665a0e2f67537389e4f93c48223d1208213d9e49b5a304b",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsPowerGun.tbd",
+      "sha256": "dbd4c94c05f63e204d6799c9967c30112b50632381b45e30e49d5e7ae6bc93bd",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsPowerPulse.tbd",
+      "sha256": "45e57f8f6e443f3b134f7f4aa34a8dab06d893b859fa1bb9cf04f2defbbb8a43",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsPowerShield.tbd",
+      "sha256": "196fe28cc8ff269b6011d679ed27bff5ab0bbf9846f19ee53cdd625755ca5a7d",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsProtoBlast.tbd",
+      "sha256": "bc897d712d45b792a4fdaf2dd2e883f1fcef8f8133195ec396258e9cbb397560",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsRecon.tbd",
+      "sha256": "b5da7d174a38a04693f185691ca6f0ffe30cf683042288f082513e4ddb8a0c00",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsRotaryBlade.tbd",
+      "sha256": "dce274b153b94e17a04f955dc1bc91305b7a65e094495cdea209330849e47b35",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsSelfRepair.tbd",
+      "sha256": "6fca1ef2693df47feb45ff5dd679e025e59872a7bd49dff9d3702dd13906a5ed",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsShield.tbd",
+      "sha256": "6139264635df79678de11c28e7f7c491af0974463e73686fcf3c260a332f56ae",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsSniperLaser.tbd",
+      "sha256": "27adf2a7352db7bb59d24e25faecc701c21dc3e284da1366f5ca9757bfa57a19",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsSonar.tbd",
+      "sha256": "eb6d405e18db3f2ae550da1f959efb7d032c69f5f808924a9c471e5a43c437d8",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsSteady.tbd",
+      "sha256": "031b5bf55781f0b508b1cae6ba2f26f37eab4b77dd0330c415f8e09c9d57727c",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    },
+    {
+      "native_file": "TBD/RobotPartsTracer.tbd",
+      "sha256": "1a0d7efc367b02debd77383cf75af17c95235f4c2e3ceebf6900e7422f66ed81",
+      "scope": "Resource bundle, not a unique gameplay component count",
+      "component_ids": null,
+      "stats": null,
+      "implementation": "NOT_IMPLEMENTED"
+    }
+  ]
+}

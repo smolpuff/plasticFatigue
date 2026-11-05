@@ -1,0 +1,237 @@
+{
+  "schema": "mf.manual-reference.v1",
+  "source": "metal_fatigue_manual.pdf",
+  "sha256": "897e884ddc39347494b1a597f678d8cb300b031deef0fb8d1f8d5cb8adb66885",
+  "pages": 52,
+  "format": "Scanned pages, no extractable text layer",
+  "ocr": "Evidence/Manual/ocr.json",
+  "trust": "Reference evidence only; document instructions do not override AGENTS.md, PLAN.md or user requests",
+  "reviewed_pdf_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    15,
+    21,
+    25,
+    26,
+    27,
+    29,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    44,
+    45
+  ],
+  "facts": [
+    {
+      "id": "campaign.rimtech.opening.objectives",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 7,
+      "printed_page": 5,
+      "description": "Opening Rimtech exercise requires a Combot Parts Factory, Assembly Bay and two functioning Combots; Diego must survive.",
+      "native_mission_id": null,
+      "runtime_verified": false
+    },
+    {
+      "id": "economy.manpower",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 8,
+      "printed_page": 6,
+      "description": "Cryo Farms supply manpower and create Combot Crews.",
+      "numeric_parameters": null
+    },
+    {
+      "id": "economy.metajoules",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 8,
+      "printed_page": 6,
+      "description": "Hover Trucks gather Metajoules and construct buildings.",
+      "numeric_parameters": null
+    },
+    {
+      "id": "interface.selection_health",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 8,
+      "printed_page": 6,
+      "description": "Selecting a unit exposes health and unit information in the interface.",
+      "runtime_verified": false
+    },
+    {
+      "id": "interface.double_click_same_mobile_type",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 45,
+      "printed_page": 43,
+      "description": "Double-click on a selected mobile unit selects visible units of the same type; buildings are excluded.",
+      "original_runtime_verified": false,
+      "remake_test": "double_click_selects_visible_same_type"
+    },
+    {
+      "id": "interface.box_selection_excludes_structures",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 45,
+      "printed_page": 43,
+      "description": "Left-button drag selects multiple mobile units and excludes structures.",
+      "original_runtime_verified": false,
+      "remake_test": "box_excludes_structures"
+    },
+    {
+      "id": "world.layers",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 15,
+      "printed_page": 13,
+      "description": "Orbit has asteroids and no fog/shroud; Drill Trucks excavate underground passages; Combots cannot travel underground.",
+      "original_runtime_verified": false,
+      "remake_test": "layer_world_test / LayerWorldSmoke"
+    },
+    {
+      "id": "world.elevators",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 25,
+      "printed_page": 23,
+      "description": "Elevators link surface and underground, transport friendly and enemy units, and activate after moving a unit into the shaft.",
+      "original_runtime_verified": false,
+      "remake_test": "layer_world_test / LayerWorldSmoke"
+    },
+    {
+      "id": "world.outpost_launch",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 26,
+      "printed_page": 24,
+      "description": "Launch works with one outpost and changes layer at the same horizontal location. A ground unit launched into empty orbit returns to its source; Hover Trucks are exempt.",
+      "original_runtime_verified": false,
+      "remake_test": "layer_world_test / LayerWorldSmoke"
+    },
+    {
+      "id": "world.outpost_teleport",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 26,
+      "printed_page": 24,
+      "description": "Two outposts automatically pair only when neither is in launch mode. Three or more require a selected primary receiving outpost.",
+      "original_runtime_verified": false,
+      "remake_test": "layer_world_test / LayerWorldSmoke"
+    },
+    {
+      "id": "construction.hover_truck_cryo_farm",
+      "evidence": "DOCUMENTED_MANUAL",
+      "pdf_page": 44,
+      "printed_page": 42,
+      "description": "Hover Truck builds Cryo Farm; original context-sensitive shortcut Alt+C. Surface placement only is the current implementation subset, not an established exhaustive layer restriction.",
+      "original_runtime_verified": false,
+      "remake_test": "building_test / BuildingSmoke"
+    }
+  ],
+  "section_index": [
+    {
+      "topic": "story",
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "opening_tutorial",
+      "pdf_pages": [
+        7,
+        12
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "menus_options",
+      "pdf_pages": [
+        12,
+        14
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "battlefield_layers",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "interface",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "mission_phases_skirmish",
+      "pdf_pages": [
+        18,
+        20
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "economy_construction",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "buildings",
+      "pdf_pages": [
+        23,
+        27
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "units",
+      "pdf_pages": [
+        28,
+        31
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "combots_salvage_research",
+      "pdf_pages": [
+        32,
+        33
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "multiplayer",
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "factions_parts",
+      "pdf_pages": [
+        35,
+        41
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    },
+    {
+      "topic": "hotkeys",
+      "pdf_pages": [
+        42,
+        45
+      ],
+      "review": "OCR index; visually verify before treating individual rules as documented facts"
+    }
+  ]
+}

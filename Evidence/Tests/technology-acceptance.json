@@ -1,0 +1,58 @@
+{
+  "recorded_utc": "2026-11-03T07:51:46.077409+00:00",
+  "status": "IMPLEMENTED_LOCAL_NATIVE_PARITY_PARTIAL",
+  "inner_exe_sha256": "941735e215c582a54b16f071c5bce332d9327b477b5a152d7a3b5bb18b0126b0",
+  "features": [
+    "Hover Truck AIL build menu and actual native-cost/time construction",
+    "Live diminishing base workforce reservations; correct release/reman and requirements restored on AIL loss",
+    "Explicit Drill capture/recapture of neutral or enemy attack/defense/construction enhancers; Move/Stop cancels",
+    "Separate neutral marker prevents storage owner7 obtaining benefits or issuing orders to unclaimed sites",
+    "Owner change in both spatial/native state; team paint refresh, capture progress and modifier HUD",
+    "Real boosted projectile/melee offense and native component/building shield bonus",
+    "Dynamic structure/vehicle/part/assembly construction duration modifiers with unchanged total cost",
+    "All new projectile channels and speed snapshot at launch, including unboosted legacy samples",
+    "v16 new capture/neutral/reservation payload; older readers retained",
+    "Three capturable sites seeded on ordinary development map without automatic player tasks"
+  ],
+  "evidence": {
+    "native_scalars": "VERIFIED_BINARY existing NativeGameData offense/shield/manpower/duration functions",
+    "native_AIL": "VERIFIED_RESOURCE2500MJ/300seconds/1250HP/zero native manpower",
+    "manual": "DOCUMENTED_MANUAL PDF24 and27: AIL workforce/technology and Drill capture of Hedoth structures",
+    "inferred": "25percent remaining-gap stacking capped75percent,900cm capture reach/90 consecutive staffed ticks, stable capture reset/ownership policies, base-only workforce scope and dynamic construction scope; exact native unlock tree remains unfinished"
+  },
+  "checks": {
+    "strict_cpp": "PASS Tools/test-technology.ps1 (~2.5s); new AIL construction/diminishing reservations/evacuate-reman/loss, explicit capture/Stop/enemy recapture, new payload, launch snapshot/decoder, shield damage and faster construction",
+    "UAT": "PASS40.34s final package/cook/stage/archive; material gate passed",
+    "packaged_runtime": {
+      "passed": true,
+      "ordered_AIL_build_and_workforce_reduction": true,
+      "explicit_drill_capture_three_enhancers": true,
+      "real_boosted_projectile_hit": true,
+      "test_clock_multiplier": 20
+    },
+    "runtime_clock": "20x test-only clock for native300-second AIL construction; normal runtime remains1x; not a fresh normal-performance qualification",
+    "captures_inspected": [
+      "technology_02_AIL_active.png",
+      "technology_03_enhancers_owned.png"
+    ],
+    "archive_parity_files": 28,
+    "scope": "Only new/directly affected paths; no old save UI, control, production or MP suites repeated",
+    "review": "One scoped independent source reviewer; two launch-payload defects fixed and targeted tests passed; reviewer confirmed corrections"
+  },
+  "corrections": [
+    "Split large new test functions to avoid default Windows test-main stack overflow",
+    "Corrected test passing a MatchSession envelope to MatchState.Load; new reservation snapshot check now uses State.Save",
+    "Fixed review findings: gaining bonus cannot rewrite a launched zero-bonus shot; explicit legacy payload includes actual speed for decoder",
+    "Fixed new UE TObjectPtr auto-pointer deduction error without relaxing warnings"
+  ],
+  "remaining": [
+    "AIL native tech-tree thresholds/unlocks",
+    "Exact native strengths, stacking, capture, workforce and dynamic bonus algorithms/comparisons",
+    "Distinct original facility/enhancer meshes/materials; proxies remain, one fixture site is occluded by scenery in captures",
+    "Legacy sample shield arrays lack native component defense values",
+    "Recon/fog, walls/turrets, rail/PDS, remaining unit/component/crew functions, full AI/maps/missions/MP/art/audio"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine engine captures, no new aggregate benchmark or final art approval",
+  "vm": "Deferred/untouched; no original payload access",
+  "next": "3B recon/imaging and visibility functions, then remaining native defenses and unit roles"
+}

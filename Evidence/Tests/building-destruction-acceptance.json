@@ -1,0 +1,46 @@
+{
+  "scope": "Player-commanded placement, building attacks and owner demolition; not full native combat/catalog completion",
+  "passed": true,
+  "inner_exe_sha256": "7572b296d36343e718055a05baf853f1e0bb979ec6a9c98c8ddb57ed03e6ff17",
+  "identical_runtime_files": 28,
+  "features": [
+    "Manual Hover Truck build/site selection",
+    "Explicit group enemy-building target",
+    "Energy/missile projectiles and melee impact against native building vitals/shields",
+    "Visible health bars and enemy team color",
+    "Owner-only Delete demolition with no refund in development action",
+    "Farm breaks into nine physical components",
+    "Paused debris freezes and resumes, settled debris releases collision",
+    "No automatic target acquisition or new work after destruction",
+    "V8 projectile/attack timer/death state saves and replay"
+  ],
+  "executed": {
+    "strict_structure_combat": "PASS incl ranged-only missing gun arm cannot melee",
+    "strict_building": "PASS",
+    "strict_match": "PASS 1157 truncated snapshots",
+    "strict_layer_world": "PASS",
+    "editor": "PASS 8.48s",
+    "package": "PASS 38.34s",
+    "final_BuildingTest": "PASS exit0 incl nine moving simulated pieces, pause, settlement, enemy damage/death and replay",
+    "final_published_Main_ControlsTest": "PASS exit0",
+    "prior_presentation_CombinedTest": "PASS exit0 19:28 UTC; simulation unchanged afterward",
+    "prior_presentation_WorldTest": "PASS exit0 19:29 UTC; simulation unchanged afterward"
+  },
+  "art": {
+    "source": "Existing project-authored farm partitioned without changing intact model or accepted mech/city",
+    "pieces": 9,
+    "triangles_total": 62040,
+    "import": "PASS bounds within1cm, all9 pieces have4LODs"
+  },
+  "remaining": [
+    "City scenery not destructible",
+    "Component breakup currently Cryo Farm only; other structures use basic whole-mesh death presentation",
+    "Native weapon balance/ranges/abilities/refunds and workforce release unverified/incomplete",
+    "Physical debris poses reconstructed on load; not serialized exactly",
+    "Future same-world pawn replacement/entity removal needs visual fragment cleanup",
+    "Full game catalogs, production, AI, missions and multiplayer unfinished"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; genuine captures inspected, no new FPS benchmark or approval",
+  "vm": "No original payload access or VM operations this task; authenticated guest execution remains unestablished",
+  "next": "3A.2 construction cancellation/refunds/workforce, then real factory production"
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Working base economy plus partial native building roles; entire catalog NOT COMPLETE",
+  "documented_manual": {
+    "raze_refund": 0.5,
+    "prebuild_raze_refund": 1,
+    "farm_frozen_workers": 40,
+    "core_workers": 15,
+    "core_storage": 2050,
+    "queue_max_per_type": 10,
+    "pages": [
+      21,
+      22,
+      23,
+      24,
+      29,
+      44,
+      45
+    ]
+  },
+  "inferred_development_tuning": {
+    "surface_lava_capacity": 5000,
+    "underground_lava_capacity": 10000,
+    "surface_harvest_per_second": 20,
+    "underground_harvest_per_second": 40,
+    "surface_regeneration_per_second": 1,
+    "underground_regeneration_per_second": 2,
+    "surface_solar_per_second": 1,
+    "orbit_solar_per_second": 2,
+    "bank_storage": 1000,
+    "thaw_seconds_per_worker": 2,
+    "worker_work_reach_cm": 900,
+    "core_outpost_defense_radius_cm": 3000,
+    "relay_defense_radius_cm": 2500,
+    "repair_hp_per_quarter_second": 4,
+    "repair_mj_per_hp": 1
+  },
+  "unverified_policies": [
+    "Cancellation refund applies manual raze fraction to invested construction MJ; exact native cancellation eligibility/math unknown",
+    "Raze work uses reverse native construction duration, bypassing shields; scheduling unknown",
+    "Death releases allocation and loses operating personnel; redistribution prioritizes stable entity ID; native algorithm unknown",
+    "Farm capacity loss clamps thawed population; exact pooled-loss assignment unknown",
+    "Factory progress/payment incremental over native duration; completion reserves manpower; queue cancellation returns active invested MJ; exact native queue state machine unknown",
+    "Normal development scenario seeds extra staff for its preplaced demonstration units plus 15 free staff and 1000 MJ; not a recovered mission start",
+    "Abandoned construction progress floors at zero in outer lifecycle; native scalar decay itself remains unchanged",
+    "Building prerequisites limited to documented core requirement; full native tech tree remains later work",
+    "Shield network uses touching circles and center-point coverage; exact native geometry/radius/relay binding unverified",
+    "Repairs heal surviving components only, spend 1MJ/HP and require explicit truck/aircraft return order; native costs/timing/docking unknown",
+    "Hangar currently produces only Hover Jet; its combat weapons and Hover Bomber remain unfinished"
+  ],
+  "elevator_shafts": {
+    "native_definition_evidence": "VERIFIED_RESOURCE",
+    "native_endpoint_cost": 400,
+    "native_endpoint_build_time_seconds": 48,
+    "native_endpoint_health": 1000,
+    "manual_evidence": "PDF25/30: Drill-only elevator construction, friendly/enemy use, surface/underground travel",
+    "policy_evidence": "INFERRED: one shared cost/progress/health per paired shaft, both ends destroyed together, shared single transit slot, 60-tick travel, chamber radius1400cm carved only at completion",
+    "placement": "Check both layers, no bedrock penetration or overlapping occupied endpoints; source end needs excavated traversable floor. Native placement/shaft-cost/lifecycle algorithms remain unrecovered."
+  },
+  "ail_and_hedoth": {
+    "status": "IMPLEMENTED_LOCAL_PACKAGED_FLOW_PASS_NATIVE_PARITY_PARTIAL",
+    "native_scalars": "VERIFIED_BINARY NativeGameData: ManpowerRequirement base - trunc(base*bonus); offense base*(1+bonus); shield min(base*(1+bonus),0.9f); duration base*(1-bonus)",
+    "manual": "DOCUMENTED_MANUAL PDF24/printed22 AIL diminishing workforce/technology; PDF27/printed25 explicit Drill capture of offense/defense/construction Hedoth sites",
+    "ail_definition": "VERIFIED_RESOURCE CAIFacility cost2500MJ, duration300s, HP1250, native manpower0",
+    "local_strengths": "INFERRED: each active facility/site reduces remaining gap by25%, cap75%; AIL applies to base structures, not vehicle/crew requirements",
+    "capture": "INFERRED:900cm reach,90 consecutive staffed ticks; one explicit Drill order per target, Stop/Move/new task cancels, competing captures reset on transfer; no automatic capture",
+    "neutral": "Separate neutral set; storage/spatial owner7 has no benefits/control while neutral, independent of that players ordinary structures; exact original neutral representation unknown",
+    "staffing": "Record actual reserved amount per entity; reallocate live assigned structures when AIL changes, retain evacuation status and crew reservations; release actual reservation on cancellation/death/owner transfer",
+    "construction": "Dynamic bonus updates ongoing structure/vehicle/part/Combot assembly production durations; research and crew training unchanged; scope/dynamic update policy INFERRED",
+    "combat": "Derived owner bonuses applied to melee and snapshot projectile channels; native component/building shield values multiplied at hit time; legacy sample shield arrays have no native defense values",
+    "native_gaps": [
+      "AIL tech-tree unlock thresholds/prerequisites not yet recovered or implemented",
+      "Exact original bonus strength/stacking/capture rules and neutral ownership",
+      "Final distinct AIL/Hedoth art and original comparison"
+    ]
+  }
+}

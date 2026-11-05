@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "models": 51,
+  "scope": "Packaged artifacts, scripted control-state assertions, captures and performance sample validity. Physical keyboard/mouse delivery and artistic approval are separate checks.",
+  "runtime": {
+    "test": "runtime_smoke",
+    "passed": true,
+    "benchmark": true,
+    "models": 51,
+    "frame_count": 2730,
+    "mean_frame_ms": 9.1614,
+    "average_fps": 109.154,
+    "one_percent_low_fps": 95.868,
+    "mean_game_thread_ms": 1.5122,
+    "mean_render_thread_ms": 9.1557,
+    "mean_gpu_ms": 8.5507,
+    "scope": "benchmark: fixed camera, samples after 10s warmup, no capture during sample; smoke: moving camera and screenshot stalls included. Artistic approval, physical input delivery and gameplay parity not tested"
+  },
+  "captures": [
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\benchmark-2560-1440-50-20261101-hwrt-hdr\\ProofCaptures\\06_stress.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "b7961c81995e6b2979be582fac4e32897d5ee006cb2ca42616548019cc2e85da"
+    }
+  ]
+}

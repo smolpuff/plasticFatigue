@@ -1,0 +1,291 @@
+{
+  "placed_buildings_and_facade_sections": [
+    {
+      "actor": "DECOR_Building_BG_building_a",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_BG_building_a"
+    },
+    {
+      "actor": "DECOR_Building_BG_building_b",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_BG_building_b"
+    },
+    {
+      "actor": "DECOR_Building_BG_building_c",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_BG_building_c"
+    },
+    {
+      "actor": "DECOR_Building_BG_building_d",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_BG_building_d"
+    },
+    {
+      "actor": "DECOR_Building_BG_building_e",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_BG_building_e"
+    },
+    {
+      "actor": "DECOR_Building_blocking_ao_basic",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic"
+    },
+    {
+      "actor": "DECOR_Building_blocking_ao_basic_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic_001"
+    },
+    {
+      "actor": "DECOR_Building_blocking_ao_basic_002",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic_002"
+    },
+    {
+      "actor": "DECOR_Building_blocking_red_plaster_weathered",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_blocking_red_plaster_weathered"
+    },
+    {
+      "actor": "DECOR_Building_blocking_red_plaster_weathered_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_blocking_red_plaster_weathered_001"
+    },
+    {
+      "actor": "DECOR_Building_grey_plaster",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_grey_plaster"
+    },
+    {
+      "actor": "DECOR_Building_Matte_dark",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_Matte_dark"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_01",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_01_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_01_002",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01_002"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_02",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_02"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_03",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_03"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_03_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_03_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_05",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_05"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_brick_worldspace_building_06",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_06"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_garage",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_garage"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_garage_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_garage_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_trim_01",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_trim_01"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_windows",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_windows_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_windows_002",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_002"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_windows_003",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_003"
+    },
+    {
+      "actor": "DECOR_Building_modular_factory_facade_windows_004",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_004"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_002",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_002"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_building_01",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_01"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_building_02",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_02"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_building_02_001",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_02_001"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_trim_01",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_trim_01"
+    },
+    {
+      "actor": "DECOR_Building_modular_urban_apartments_facade_trim_02",
+      "mesh": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_trim_02"
+    }
+  ],
+  "recovered_asset_mapping": {
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/BG_building_a": "/Game/Environment/Buildings/Materials/BG_building_a",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/BG_building_b": "/Game/Environment/Buildings/Materials/BG_building_b",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/BG_building_c": "/Game/Environment/Buildings/Materials/BG_building_c",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/BG_building_d": "/Game/Environment/Buildings/Materials/BG_building_d",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/BG_building_e": "/Game/Environment/Buildings/Materials/BG_building_e",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/Matte_dark": "/Game/Environment/Buildings/Materials/Matte_dark",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/blocking_ao_basic": "/Game/Environment/Buildings/Materials/blocking_ao_basic",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/blocking_glass_fake": "/Game/Environment/Buildings/Materials/blocking_glass_fake",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/blocking_red_plaster_weathered": "/Game/Environment/Buildings/Materials/blocking_red_plaster_weathered",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/grey_plaster": "/Game/Environment/Buildings/Materials/grey_plaster",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_doors": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_doors",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_worldspace_building_01": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_worldspace_building_01",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_worldspace_building_02": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_worldspace_building_02",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_worldspace_building_03": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_worldspace_building_03",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_worldspace_building_05": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_worldspace_building_05",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_brick_worldspace_building_06": "/Game/Environment/Buildings/Materials/modular_factory_facade_brick_worldspace_building_06",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_garage": "/Game/Environment/Buildings/Materials/modular_factory_facade_garage",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_trim_01": "/Game/Environment/Buildings/Materials/modular_factory_facade_trim_01",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_windows": "/Game/Environment/Buildings/Materials/modular_factory_facade_windows",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_factory_facade_windows_glass": "/Game/Environment/Buildings/Materials/modular_factory_facade_windows_glass",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_building_01": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_building_01",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_building_02": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_building_02",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_glass": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_glass",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_objects": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_objects",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_trim_01": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_trim_01",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/modular_urban_apartments_facade_trim_02": "/Game/Environment/Buildings/Materials/modular_urban_apartments_facade_trim_02",
+    "/Game/VisualProof/Environment/Alley/Alley/Materials/ph_brick_worldspace": "/Game/Environment/Buildings/Materials/ph_brick_worldspace",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_BG_building_a": "/Game/Environment/Buildings/Meshes/Building_BG_building_a",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_BG_building_b": "/Game/Environment/Buildings/Meshes/Building_BG_building_b",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_BG_building_c": "/Game/Environment/Buildings/Meshes/Building_BG_building_c",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_BG_building_d": "/Game/Environment/Buildings/Meshes/Building_BG_building_d",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_BG_building_e": "/Game/Environment/Buildings/Meshes/Building_BG_building_e",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_Matte_dark": "/Game/Environment/Buildings/Meshes/Building_Matte_dark",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_blocking_ao_basic": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_blocking_ao_basic_001": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_blocking_ao_basic_002": "/Game/Environment/Buildings/Meshes/Building_blocking_ao_basic_002",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_blocking_red_plaster_weathered": "/Game/Environment/Buildings/Meshes/Building_blocking_red_plaster_weathered",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_blocking_red_plaster_weathered_001": "/Game/Environment/Buildings/Meshes/Building_blocking_red_plaster_weathered_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_grey_plaster": "/Game/Environment/Buildings/Meshes/Building_grey_plaster",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_01": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_01_001": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_01_002": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_01_002",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_02": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_02",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_03": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_03",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_03_001": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_03_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_05": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_05",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_brick_worldspace_building_06": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_brick_worldspace_building_06",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_garage": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_garage",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_garage_001": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_garage_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_trim_01": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_trim_01",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_windows": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_windows_001": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_windows_002": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_002",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_windows_003": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_003",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_factory_facade_windows_004": "/Game/Environment/Buildings/Meshes/Building_modular_factory_facade_windows_004",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_001": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_002": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_002",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_building_01": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_01",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_building_02": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_02",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_building_02_001": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_building_02_001",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_trim_01": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_trim_01",
+    "/Game/VisualProof/Environment/Alley/Alley/StaticMeshes/Alley_modular_urban_apartments_facade_trim_02": "/Game/Environment/Buildings/Meshes/Building_modular_urban_apartments_facade_trim_02",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade001_1K-PNG_Color": "/Game/Environment/Buildings/Textures/Facade001_1K-PNG_Color",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade001_1K-PNG_Metalness-Facade001_1K-PNG_Roughness": "/Game/Environment/Buildings/Textures/Facade001_1K-PNG_Metalness-Facade001_1K-PNG_Roughness",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade001_1K-PNG_NormalGL": "/Game/Environment/Buildings/Textures/Facade001_1K-PNG_NormalGL",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade006_1K-PNG_Color": "/Game/Environment/Buildings/Textures/Facade006_1K-PNG_Color",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade006_1K-PNG_Metalness-Facade006_1K-PNG_Roughness": "/Game/Environment/Buildings/Textures/Facade006_1K-PNG_Metalness-Facade006_1K-PNG_Roughness",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade006_1K-PNG_NormalGL": "/Game/Environment/Buildings/Textures/Facade006_1K-PNG_NormalGL",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade018A_1K-PNG_Color": "/Game/Environment/Buildings/Textures/Facade018A_1K-PNG_Color",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade018A_1K-PNG_Metalness-Facade018A_1K-PNG_Roughness": "/Game/Environment/Buildings/Textures/Facade018A_1K-PNG_Metalness-Facade018A_1K-PNG_Roughness",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade018A_1K-PNG_NormalGL": "/Game/Environment/Buildings/Textures/Facade018A_1K-PNG_NormalGL",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade019A_1K-PNG_Color": "/Game/Environment/Buildings/Textures/Facade019A_1K-PNG_Color",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade019A_1K-PNG_Metalness-Facade019A_1K-PNG_Roughness": "/Game/Environment/Buildings/Textures/Facade019A_1K-PNG_Metalness-Facade019A_1K-PNG_Roughness",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade019A_1K-PNG_NormalGL": "/Game/Environment/Buildings/Textures/Facade019A_1K-PNG_NormalGL",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade020A_1K-PNG_Color": "/Game/Environment/Buildings/Textures/Facade020A_1K-PNG_Color",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade020A_1K-PNG_Metalness-Facade020A_1K-PNG_Roughness": "/Game/Environment/Buildings/Textures/Facade020A_1K-PNG_Metalness-Facade020A_1K-PNG_Roughness",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Facade020A_1K-PNG_NormalGL": "/Game/Environment/Buildings/Textures/Facade020A_1K-PNG_NormalGL",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/Image": "/Game/Environment/Buildings/Textures/Image",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/brick_wall_006_diff_2k": "/Game/Environment/Buildings/Textures/brick_wall_006_diff_2k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/brick_wall_006_nor_gl_2k": "/Game/Environment/Buildings/Textures/brick_wall_006_nor_gl_2k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/brick_wall_006_rough_2k": "/Game/Environment/Buildings/Textures/brick_wall_006_rough_2k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/grey_plaster_diff_1k": "/Game/Environment/Buildings/Textures/grey_plaster_diff_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/grey_plaster_nor_gl_1k": "/Game/Environment/Buildings/Textures/grey_plaster_nor_gl_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/grey_plaster_rough_1k": "/Game/Environment/Buildings/Textures/grey_plaster_rough_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_diff": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_diff1": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_diff1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_diff2": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_diff2",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_diff3": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_diff3",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_diff4": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_diff4",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_nor_gl": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_nor_gl1": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_nor_gl1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_nor_gl2": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_nor_gl2",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_nor_gl3": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_nor_gl3",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_nor_gl4": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_nor_gl4",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_rough": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_rough1": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_rough1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_rough2": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_rough2",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_rough3": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_rough3",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_brick_rough4": "/Game/Environment/Buildings/Textures/modular_factory_facade_brick_rough4",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_doors_diff": "/Game/Environment/Buildings/Textures/modular_factory_facade_doors_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_doors_metal-modular_factory_facade_doors_rough": "/Game/Environment/Buildings/Textures/modular_factory_facade_doors_metal-modular_factory_facade_doors_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_doors_nor_gl": "/Game/Environment/Buildings/Textures/modular_factory_facade_doors_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_garage_diff": "/Game/Environment/Buildings/Textures/modular_factory_facade_garage_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_garage_metal-modular_factory_facade_garage_rough": "/Game/Environment/Buildings/Textures/modular_factory_facade_garage_metal-modular_factory_facade_garage_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_garage_nor_gl": "/Game/Environment/Buildings/Textures/modular_factory_facade_garage_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_trim_01_diff": "/Game/Environment/Buildings/Textures/modular_factory_facade_trim_01_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_trim_01_nor_gl": "/Game/Environment/Buildings/Textures/modular_factory_facade_trim_01_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_trim_01_rough": "/Game/Environment/Buildings/Textures/modular_factory_facade_trim_01_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_diff": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_diff-modular_factory_facade_windows_alpha": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_diff-modular_factory_facade_windows_alpha",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_nor_gl": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_nor_gl1": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_nor_gl1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_rough": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_factory_facade_windows_rough1": "/Game/Environment/Buildings/Textures/modular_factory_facade_windows_rough1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_diff": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_diff1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_diff1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_nor_gl": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_nor_gl1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_nor_gl1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_diff-modular_urban_apartments_facade_objects_alpha1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_metal-modular_urban_apartments_facade_objects_rough1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_nor_gl": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_objects_nor_gl1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_objects_nor_gl1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_rough": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_rough1": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_rough1",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_trim_01_diff": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_trim_01_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_trim_01_nor_gl": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_trim_01_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_trim_02_diff": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_trim_02_diff",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_trim_02_nor_gl": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_trim_02_nor_gl",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/modular_urban_apartments_facade_trim_02_rough": "/Game/Environment/Buildings/Textures/modular_urban_apartments_facade_trim_02_rough",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/red_plaster_weathered_diff_1k": "/Game/Environment/Buildings/Textures/red_plaster_weathered_diff_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/red_plaster_weathered_nor_gl_1k": "/Game/Environment/Buildings/Textures/red_plaster_weathered_nor_gl_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/red_plaster_weathered_rough_1k": "/Game/Environment/Buildings/Textures/red_plaster_weathered_rough_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/wall_bricks_plaster_diff_1k": "/Game/Environment/Buildings/Textures/wall_bricks_plaster_diff_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/wall_bricks_plaster_nor_gl_1k": "/Game/Environment/Buildings/Textures/wall_bricks_plaster_nor_gl_1k",
+    "/Game/VisualProof/Environment/Alley/Alley/Textures/wall_bricks_plaster_rough_1k": "/Game/Environment/Buildings/Textures/wall_bricks_plaster_rough_1k"
+  },
+  "scope": "Large decorative architecture only; gameplay entities and player orders unchanged",
+  "retained_gameplay_meshes": 15
+}

@@ -1,0 +1,89 @@
+{
+  "status": "LOCAL_SURFACE_UNDERGROUND_RECON_PACKAGED_PASS_ORIGINAL_PARITY_UNVERIFIED",
+  "scope": "Director-requested permanent clearing on both surface and underground. Newly discovered cells remain visible after sources leave or die, and persist in snapshot v19. Orbit remains fully visible.",
+  "documented_manual": [
+    {
+      "pdf_page": 16,
+      "claims": [
+        "Friendly units and structures remove surface fog.",
+        "Fog returns after movement away or source destruction.",
+        "Strategic map shares fog/shroud."
+      ]
+    },
+    {
+      "pdf_page": 24,
+      "claims": [
+        "Hover Trucks place Imaging Poles.",
+        "Poles maintain surveillance and have no offensive capability.",
+        "Rail Gun pole salvos exist; not implemented here."
+      ]
+    },
+    {
+      "pdf_page": 15,
+      "claims": [
+        "Orbit has no fog or shroud.",
+        "Underground shroud hides terrain; exploration replaces shroud with fog."
+      ]
+    },
+    {
+      "pdf_page": 37,
+      "claims": [
+        "Recon Legs improve surface visual range and remove underground shroud/fog.",
+        "Recon Legs plus Recon Torso see farther together."
+      ]
+    },
+    {
+      "pdf_page": 39,
+      "claims": [
+        "Recon Torso improves surface visual radius only."
+      ]
+    }
+  ],
+  "resource_evidence": {
+    "native_class": "CImagingPole",
+    "parameter_symbol": "ImagingPole_UnitParams",
+    "records": "Data/Original/unit-parameters.native.json",
+    "status": "VERIFIED_RESOURCE",
+    "fields_used": [
+      "cost",
+      "build duration",
+      "health",
+      "shields",
+      "manpower"
+    ]
+  },
+  "inferred_rules": {
+    "mobile_radius_cm": 2400,
+    "structure_radius_cm": 2000,
+    "pole_radius_cm": 4000,
+    "detection": "Entity center inside a friendly active source circle on surface. No terrain occlusion in this bounded surface implementation.",
+    "sources": "Completed, alive, fully staffed/non-evacuated friendly entities outside transit. Unclaimed neutral Hedoth sites do not contribute.",
+    "lost_target": "A target is cancelled only if it moves into an undiscovered area; losing a nearby recon source no longer hides an already discovered area.",
+    "allies": "Owner-only vision; sharing/alliance rules unresolved.",
+    "availability": "Pole exposed as development truck build choice; native prerequisites/layer legality unresolved. Existing conservative 430cm construction footprint reused.",
+    "presentation": "World/minimap fog masks merged into same-class row runs; unknown underground terrain instances omitted. Existing component/structure meshes are proxies.",
+    "recon_torso_radius_cm": 3600,
+    "recon_legs_radius_cm": 4200,
+    "combined_recon_radius_cm": 6000,
+    "recon_legs_cross_layer": "Surface unit projects current underground sensing at same XY; legs loss removes cross-layer contribution. Native radius/projection algorithm unverified.",
+    "underground_occlusion": "Circular current coverage through terrain in this local implementation; original rock/height/LOS interaction unresolved.",
+    "exploration": "400cm per-owner persistent surface/underground discovery cells. Remake snapshot v19 retains v18 underground exploration and initializes missing surface history from current sources. Earlier formats cannot reconstruct exploration they never recorded.",
+    "development_availability": "Own-slot Recon Torso/Legs recipes available alongside previous starter recipes. Native faction availability/tech tree remain unknown."
+  },
+  "unimplemented": [
+    "Recon Enhancer native role",
+    "Cloak/anti-cloak and detection interactions",
+    "Rail Gun pole salvos",
+    "Original line-of-sight/radii/height/alliance rules",
+    "Exact faction tech availability",
+    "Distinct native recon component art",
+    "Original runtime comparison"
+  ],
+  "vm": "Deferred and untouched; existing audited metadata and user-provided manual only.",
+  "policy_evidence": {
+    "tag": "DIRECTOR_OVERRIDE",
+    "date": "2026-11-04",
+    "behavior": "Discovered areas remain permanently revealed; do not return fog when a source moves away. Supersedes prior local current-visibility implementation.",
+    "original_manual_difference": "Manual PDF16 describes returning surface fog and PDF15 describes explored underground fog. This requested remake behavior is an intentional deviation, not claimed original parity."
+  }
+}

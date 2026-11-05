@@ -1,0 +1,120 @@
+{
+  "scope": "Three detailed modular faction assemblies reconstructed from the director-supplied sheets. Original sample retained; exact native mesh and animation parity unverified.",
+  "authoring": "Tools/Art/build_director_combots.py; independent new geometry and corrected anatomical rig, dedicated new PBR finishes",
+  "rights": "New project-authored geometry. Director reference images stay outside Content; no original-game payload imported. Matching CC0 Poly Haven rusty_metal_02 PBR maps with URL/hash provenance; no paid model service.",
+  "profiles": [
+    {
+      "id": 1,
+      "name": "RimTech",
+      "visual": "Blue/ivory armored biped: rounded helmet and inset jaw, layered cuirass and rib housings, cap shoulders, articulated hands, sword and separate energy shield, flared greaves and layered mechanical boots.",
+      "runtime_weapon": "Existing native CEnergyBlasterArm and CBasicHandArm behavior"
+    },
+    {
+      "id": 2,
+      "name": "MilAgro",
+      "visual": "Red diesel armored biped: reinforced sloping shoulders, bolted pale bands, twin through-perforated exhausts, deeper engine housings, steel limb mechanics, gripped twin axes and reinforced boots.",
+      "runtime_weapon": "Existing native CGattlingGunArm and CBasicHandArm behavior; dedicated native hammer ability not claimed"
+    },
+    {
+      "id": 3,
+      "name": "Neuropa",
+      "visual": "Purple/green biomechanical predator: layered brow/mandibles and chitin, curved organic rib fields and continuous corrugated tissue, thick jointed hooked talons, overlapping calf armor, claw toes and paired rear balance blades.",
+      "runtime_weapon": "Existing native CEnergyBlasterArm and CBasicHandArm behavior; native sniper beam/rotary-blade special ability not claimed"
+    }
+  ],
+  "native_faction_mapping": "Art profiles are explicit independent IDs, not a guessed identification of native numeric parameter slots. All three development samples use existing supported slot0 component definitions. Faction balance/unlock/final models remain unfinished.",
+  "modularity": "Per-unit right/left/legs/torso art IDs; limbs use original joints, physics and animation; salvaged components retain art ID and pass it to mixed assembly. New v17 art-state payload retains older readers.",
+  "research": [
+    {
+      "url": "https://store.steampowered.com/app/888040/Metal_Fatigue/",
+      "evidence": "Prior research only. Current creative targets are the director-supplied sheets; earlier low sensor-pod interpretation was rejected."
+    },
+    {
+      "url": "https://steamcommunity.com/app/888040",
+      "images": [
+        "https://images.steamusercontent.com/ugc/12832150804707935282/7197918D674D51AD362803A952BADF801C882907/",
+        "https://images.steamusercontent.com/ugc/16894067445096366247/0097A0785873A42678C997B9039D8939075A7EAE/"
+      ],
+      "evidence": "REJECTED as an authoritative original2000 reference; earlier shared-chassis result was rejected by director."
+    },
+    {
+      "url": "https://metalfatigue.fandom.com/wiki/Category:Combot_parts",
+      "evidence": "THIRD_PARTY part-type clues only; no completeness or native slot identity proof"
+    },
+    {
+      "url": "https://gamefaqs.gamespot.com/pc/197907-metal-fatigue/faqs/13578",
+      "evidence": "THIRD_PARTY guide supporting part/function research; native records/manual remain authoritative"
+    },
+    {
+      "file": "metal_fatigue_manual.pdf",
+      "pdf_pages": [
+        32,
+        35,
+        36
+      ],
+      "evidence": "DOCUMENTED_MANUAL modular assembly and faction concepts; no exact Neuropa silhouette inferred from text"
+    },
+    {
+      "url": "https://www.eurobricks.com/forum/forums/topic/167600-ldd-mocs-combots-metal-fatigue/",
+      "image": "https://i.imgur.com/UCXcO9i.jpg",
+      "local": "Evidence/References/original-faction-cg-comparison.jpg",
+      "evidence": "THIRD_PARTY hosted original promotional CG composition, visually inspected. Art provenance presented by host; not native geometry measurements."
+    },
+    {
+      "url": "https://cdn.mobygames.com/5635db3c-ac1b-11ed-803a-02420a000131.webp",
+      "local": "Evidence/References/original-combots-close.webp",
+      "evidence": "THIRD_PARTY hosted actual original gameplay screenshot, visually inspected."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=m4uyHYCzfq0&t=943s",
+      "evidence": "THIRD_PARTY public original Neuropa campaign playback inspected and frame-stepped around15:43-15:44. Low-resolution poses show swept attack/weight shift; no native keyframe/timing recovery or exact animation parity claim."
+    }
+  ],
+  "limitations": [
+    "Director rejected prior models. New rebuild is not final approved art or exact native shape/animation parity.",
+    "Native special abilities, faction balance, all component variants, production-art mapping and original animation timing unfinished.",
+    "Existing torso/leg cargo remains simplified. Runtime uses independent per-part art profiles and supported native component recipes."
+  ],
+  "status": "PROVISIONAL_MODELS_ACCEPTABLE_FOR_NOW_GAMEPLAY_PRIORITY",
+  "source_triangle_counts": {
+    "RimTech": 977672,
+    "MilAgro": 1020962,
+    "Neuropa": 745840
+  },
+  "runtime_evidence": "Evidence/Tests/director-models-runtime.json (technical pass only; visually rejected)",
+  "rejection": "Shared-chassis humanoid placeholders do not match actual in-game faction Combots; entire remodelling and reference-based motion required",
+  "previous_rejected_revision": {
+    "source": "Tools/Art/build_faction_combots.py",
+    "status": "REJECTED_BY_DIRECTOR_GEOMETRY_AND_MOTION",
+    "reason": "Shared-chassis humanoid placeholders do not match actual in-game faction Combots; entire remodelling and reference-based motion required"
+  },
+  "motion": {
+    "source": "Source/PlasticFatigue/Game/CombotMotion.h",
+    "status": "AUTHORED_INFERRED_NATIVE_TIMINGS_UNVERIFIED",
+    "features": [
+      "distance-driven stance/swing with foot clearance",
+      "pelvis and shoulder counter-motion",
+      "three arm-selected diagonal/horizontal/low strikes aligned to current simulation hit frames",
+      "per-faction ready stance",
+      "firing-arm recoil and impact response",
+      "interpolated presentation with frozen pause clock"
+    ],
+    "limitation": "Existing simulation hit times and all authored curve/cadence values remain inferred. Katana/axe/claw visuals currently use supported basic-hand melee behavior, not completed native special abilities."
+  },
+  "director_reference_targets": {
+    "RimTech": "Art/References/Director/RimTech.png",
+    "MilAgro": "Art/References/Director/MilAgro.png",
+    "Neuropa": "Art/References/Director/Neuropa.png",
+    "Combat": "Art/References/Director/Combat.png"
+  },
+  "active_assets": "/Game/Combots",
+  "rejected_runtime_archive": "Art/Rejected/20261103/Content",
+  "geometry_counts_scope": "All exported base pieces and interchangeable basic/ranged forearm variants; not simultaneous visible triangle counts.",
+  "authored_subassemblies": {
+    "RimTech": 1285,
+    "MilAgro": 1406,
+    "Neuropa": 1100
+  },
+  "latest_rejection": "Director: these do not look anything like the supplied images. Procedural rounded assemblies, proportions and armor forms remain wrong. Added detail is not reference fidelity. Do not publish this candidate.",
+  "director_steering_2026_11_04": "Models acceptable for now; defer further art and resume actual game3B. Final fidelity not approved. Latest art-only Candidate remains unpublished."
+}

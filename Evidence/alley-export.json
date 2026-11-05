@@ -1,0 +1,1425 @@
+{
+  "source": "Poly Haven Hidden Alley CC0",
+  "omitted": [
+    "Fog",
+    "hidden_alley_camera",
+    "Sun.001",
+    "Sun.005",
+    "Area.001",
+    "Area.002",
+    "Area.003",
+    "Area.004",
+    "Area.005",
+    "light_blocker_ 001",
+    "light_blocker_  002",
+    "light_blocker_ 003",
+    "light_blocker_ 004",
+    "light_blocker_ building",
+    "Sky",
+    "decal_plane_HavenAuto",
+    "decal_plane_mural",
+    "tree_small_02_branches.001",
+    "BezierCurve.001",
+    "BezierCurve.002",
+    "BezierCurve.003",
+    "BezierCurve.004",
+    "BezierCurve.005",
+    "BezierCurve.006",
+    "BezierCurve.011",
+    "BezierCurve.012",
+    "BezierCurve.014",
+    "BezierCurve.015",
+    "BezierCurve.016",
+    "BezierCurve.017",
+    "BezierCurve.018",
+    "BezierCurve.019",
+    "BezierCurve.020",
+    "BezierCurve.024",
+    "BezierCurve.025",
+    "BezierCurve.026",
+    "BezierCurve.027",
+    "BezierCurve.028",
+    "BezierCurve.029",
+    "BezierCurve.030",
+    "BezierCurve.031",
+    "BezierCurve.032",
+    "BezierCurve.033",
+    "BezierCurve.034",
+    "BezierCurve.035",
+    "BezierCurve.036",
+    "BezierCurve.037",
+    "BezierCurve.038",
+    "BezierCurve.039",
+    "BezierCurve.045",
+    "BezierCurve.046",
+    "BezierCurve.041",
+    "BezierCurve.047",
+    "BezierCurve.048",
+    "BezierCurve.049",
+    "BezierCurve.050",
+    "BezierCurve.051",
+    "BezierCurve.052"
+  ],
+  "materials": [
+    {
+      "name": "Barrel_02",
+      "images": {
+        "base": "Barrel_02_diff_1k.jpg",
+        "metal": "Barrel_02_metallic_1k.exr",
+        "rough": "Barrel_02_roughness_1k.jpg",
+        "normal": "Barrel_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "barrel_03",
+      "images": {
+        "base": "barrel_03_diff_1k.jpg",
+        "metal": "barrel_03_metal_1k.exr",
+        "rough": "barrel_03_rough_1k.jpg",
+        "normal": "barrel_03_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "barrel_stove",
+      "images": {
+        "base": "barrel_stove_diff_1k.jpg",
+        "metal": "barrel_stove_metal_1k.exr",
+        "rough": "barrel_stove_rough_1k.exr",
+        "normal": "barrel_stove_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "baseball_bat",
+      "images": {
+        "base": "baseball_bat_diff_1k.jpg",
+        "rough": "baseball_bat_rough_1k.exr",
+        "normal": "baseball_bat_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "BG_building_a",
+      "images": {
+        "base": "Facade018A_1K-PNG_Color.png",
+        "metal": "Facade018A_1K-PNG_Metalness.png",
+        "rough": "Facade018A_1K-PNG_Roughness.png",
+        "normal": "Facade018A_1K-PNG_NormalGL.png"
+      }
+    },
+    {
+      "name": "BG_building_b",
+      "images": {
+        "base": "Facade001_1K-PNG_Color.png",
+        "metal": "Facade001_1K-PNG_Metalness.png",
+        "rough": "Facade001_1K-PNG_Roughness.png",
+        "normal": "Facade001_1K-PNG_NormalGL.png"
+      }
+    },
+    {
+      "name": "BG_building_c",
+      "images": {
+        "base": "Facade006_1K-PNG_Color.png",
+        "metal": "Facade006_1K-PNG_Metalness.png",
+        "rough": "Facade006_1K-PNG_Roughness.png",
+        "normal": "Facade006_1K-PNG_NormalGL.png"
+      }
+    },
+    {
+      "name": "BG_building_d",
+      "images": {
+        "base": "Facade019A_1K-PNG_Color.png",
+        "metal": "Facade019A_1K-PNG_Metalness.png",
+        "rough": "Facade019A_1K-PNG_Roughness.png",
+        "normal": "Facade019A_1K-PNG_NormalGL.png"
+      }
+    },
+    {
+      "name": "BG_building_e",
+      "images": {
+        "base": "Facade020A_1K-PNG_Color.png",
+        "metal": "Facade020A_1K-PNG_Metalness.png",
+        "rough": "Facade020A_1K-PNG_Roughness.png",
+        "normal": "Facade020A_1K-PNG_NormalGL.png"
+      }
+    },
+    {
+      "name": "blocking_red_plaster_weathered",
+      "images": {
+        "base": "red_plaster_weathered_diff_1k.jpg",
+        "rough": "red_plaster_weathered_rough_1k.exr",
+        "normal": "red_plaster_weathered_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "boombox",
+      "images": {
+        "base": "boombox_diff_1k.jpg",
+        "metal": "boombox_metal_1k.exr",
+        "rough": "boombox_rough_1k.exr",
+        "normal": "boombox_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "boombox_speakers",
+      "images": {
+        "metal": "boombox_speakers_metal_1k.png",
+        "base": "boombox_speakers_diff_1k.png",
+        "rough": "boombox_speakers_rough_1k.png"
+      }
+    },
+    {
+      "name": "can_rusted",
+      "images": {
+        "base": "can_rusted_diff_1k.jpg",
+        "metal": "can_rusted_metal_1k.exr",
+        "rough": "can_rusted_rough_1k.exr",
+        "normal": "can_rusted_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "cardboard_box_01",
+      "images": {
+        "base": "cardboard_box_01_diff_1k.jpg",
+        "rough": "cardboard_box_01_rough_1k.exr",
+        "normal": "cardboard_box_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "cassette_player_body",
+      "images": {
+        "base": "cassette_player_body_diff_1k.png.001",
+        "metal": "cassette_player_body_metallic_1k.png.001",
+        "rough": "cassette_player_body_roughness_1k.png.001",
+        "normal": "cassette_player_body_nor_gl_1k.png.001"
+      }
+    },
+    {
+      "name": "cassette_player_flap",
+      "images": {
+        "base": "cassette_player_body_diff_1k.png",
+        "metal": "cassette_player_body_metallic_1k.png",
+        "rough": "cassette_player_body_roughness_1k.png",
+        "normal": "cassette_player_body_nor_gl_1k.png",
+        "alpha": "cassette_player_body_opacity_1k.png"
+      }
+    },
+    {
+      "name": "cassette_player_tape",
+      "images": {
+        "base": "cassette_player_tape_orangeblue_diff_1k.png",
+        "metal": "cassette_player_tape_metallic_1k.png",
+        "rough": "cassette_player_tape_roughness_1k.png",
+        "normal": "cassette_player_tape_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "concrete_road_barrier",
+      "images": {
+        "base": "concrete_road_barrier_diff_1k.jpg",
+        "rough": "concrete_road_barrier_rough_1k.exr",
+        "normal": "concrete_road_barrier_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "concrete_road_barrier_02",
+      "images": {
+        "base": "concrete_road_barrier_02_diff_1k.jpg",
+        "rough": "concrete_road_barrier_02_rough_1k.exr",
+        "normal": "concrete_road_barrier_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "covered_car",
+      "images": {
+        "base": "covered_car_diff_1k.jpg",
+        "metal": "covered_car_metal_1k.exr",
+        "rough": "covered_car_rough_1k.exr",
+        "normal": "covered_car_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "exterior_aircon_unit_rusted_01",
+      "images": {
+        "base": "exterior_aircon_unit_rusted_01_diff_1k.png",
+        "metal": "exterior_aircon_unit_rusted_01_metal_1k.png",
+        "rough": "exterior_aircon_unit_rusted_01_rough_1k.png",
+        "normal": "exterior_aircon_unit_rusted_01_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "exterior_aircon_unit_rusted_02",
+      "images": {
+        "metal": "exterior_aircon_unit_rusted_02_metal_1k.png",
+        "rough": "exterior_aircon_unit_rusted_02_rough_1k.png",
+        "normal": "exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+        "base": "exterior_aircon_unit_rusted_02_diff_1k.png"
+      }
+    },
+    {
+      "name": "exterior_aircon_unit_rusted_02_back",
+      "images": {
+        "metal": "exterior_aircon_unit_rusted_02_metal_1k.png",
+        "rough": "exterior_aircon_unit_rusted_02_rough_1k.png",
+        "normal": "exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+        "base": "exterior_aircon_unit_rusted_02_diff_1k.png"
+      }
+    },
+    {
+      "name": "fire_hydrant_aged",
+      "images": {
+        "base": "fire_hydrant_aged_diff_1k.png",
+        "metal": "fire_hydrant_aged_metal_1k.png",
+        "rough": "fire_hydrant_aged_rough_1k.png",
+        "normal": "fire_hydrant_aged_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "floor_01_Main_02",
+      "images": {
+        "normal": "gravel_stones_nor_gl_4k.exr",
+        "rough": "gravel_stones_rough_4k.exr",
+        "base": "gravel_stones_diff_4k.jpg"
+      }
+    },
+    {
+      "name": "grass_medium_01.001",
+      "images": {
+        "normal": "grass_medium_01_nor_gl_1k.exr",
+        "alpha": "grass_medium_01_alpha_1k.png",
+        "rough": "grass_medium_01_rough_1k.exr",
+        "base": "grass_medium_01_diff_1k.jpg"
+      }
+    },
+    {
+      "name": "grey_plaster",
+      "images": {
+        "normal": "grey_plaster_nor_gl_1k.exr",
+        "base": "grey_plaster_diff_1k.jpg",
+        "rough": "grey_plaster_rough_1k.jpg"
+      }
+    },
+    {
+      "name": "large_iron_gate",
+      "images": {
+        "base": "large_iron_gate_diff_1k.jpg",
+        "metal": "large_iron_gate_metal_1k.exr",
+        "rough": "large_iron_gate_rough_1k.exr",
+        "normal": "large_iron_gate_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "leaves_scatter",
+      "images": {
+        "base": "ph_shed_ground_leaves_diff.png",
+        "normal": "ph_shed_ground_leaves_nor_gl.png"
+      }
+    },
+    {
+      "name": "metal_trash_can",
+      "images": {
+        "base": "metal_trash_can_diff_1k.jpg",
+        "metal": "metal_trash_can_diff_1k.jpg",
+        "rough": "metal_trash_can_rough_1k.exr",
+        "normal": "metal_trash_can_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "metal_trash_can_rust",
+      "images": {
+        "base": "metal_trash_can_rust_diff_1k.png",
+        "metal": "metal_trash_can_rust_diff_1k.png",
+        "rough": "metal_trash_can_rust_rough_1k.png",
+        "normal": "metal_trash_can_rust_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_airduct_circular_01",
+      "images": {
+        "metal": "modular_airduct_circular_01_metal_2k.exr",
+        "rough": "modular_airduct_circular_01_rough_2k.exr",
+        "normal": "modular_airduct_circular_01_nor_gl_2k.exr",
+        "base": "modular_airduct_circular_01_diff_4k.jpg"
+      }
+    },
+    {
+      "name": "modular_airduct_rectangular_01_parts01",
+      "images": {
+        "base": "modular_airduct_rectangular_01_parts01_diff_2k.png",
+        "metal": "modular_airduct_rectangular_01_parts01_metal_2k.png",
+        "rough": "modular_airduct_rectangular_01_parts01_rough_2k.png",
+        "normal": "modular_airduct_rectangular_01_parts01_nor_gl_2k.png"
+      }
+    },
+    {
+      "name": "modular_airduct_rectangular_01_parts02",
+      "images": {
+        "base": "modular_airduct_rectangular_01_parts02_diff_1k.png",
+        "metal": "modular_airduct_rectangular_01_parts02_metal_1k.png",
+        "rough": "modular_airduct_rectangular_01_parts02_rough_1k.png",
+        "normal": "modular_airduct_rectangular_01_parts02_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_chainlink_fence_posts",
+      "images": {
+        "base": "modular_chainlink_fence_posts_diff_1k.png",
+        "metal": "modular_chainlink_fence_posts_metal_1k.png",
+        "rough": "modular_chainlink_fence_posts_rough_1k.png",
+        "normal": "modular_chainlink_fence_posts_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_chainlink_fence_wire",
+      "images": {
+        "metal": "modular_chainlink_fence_wire_metal_1k.png",
+        "normal": "modular_chainlink_fence_wire_nor_gl_1k.png",
+        "alpha": "modular_chainlink_fence_wire_alpha_1k.png",
+        "rough": "modular_chainlink_fence_wire_rough_1k.png",
+        "base": "modular_chainlink_fence_wire_diff_1k.png"
+      }
+    },
+    {
+      "name": "modular_electricity_pieces",
+      "images": {
+        "base": "modular_electricity_poles_pieces_diff.png",
+        "metal": "modular_electricity_poles_pieces_metal.png",
+        "rough": "modular_electricity_poles_pieces_rough.png",
+        "normal": "modular_electricity_poles_pieces_nor_gl.png"
+      }
+    },
+    {
+      "name": "modular_electricity_poles",
+      "images": {
+        "base": "modular_electricity_poles_diff.png",
+        "rough": "modular_electricity_poles_rough.png",
+        "normal": "modular_electricity_poles_nor_gl.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_doors",
+      "images": {
+        "base": "modular_factory_facade_doors_diff.png",
+        "metal": "modular_factory_facade_doors_metal.png",
+        "rough": "modular_factory_facade_doors_rough.png",
+        "normal": "modular_factory_facade_doors_nor_gl.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_worldspace_building_01",
+      "images": {
+        "base": "modular_factory_facade_brick_diff.png",
+        "normal": "modular_factory_facade_brick_nor_gl.png",
+        "rough": "modular_factory_facade_brick_rough.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_worldspace_building_02",
+      "images": {
+        "base": "modular_factory_facade_brick_diff.png",
+        "normal": "modular_factory_facade_brick_nor_gl.png",
+        "rough": "modular_factory_facade_brick_rough.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_worldspace_building_03",
+      "images": {
+        "base": "modular_factory_facade_brick_diff.png",
+        "normal": "modular_factory_facade_brick_nor_gl.png",
+        "rough": "modular_factory_facade_brick_rough.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_worldspace_building_05",
+      "images": {
+        "base": "modular_factory_facade_brick_diff.png",
+        "normal": "modular_factory_facade_brick_nor_gl.png",
+        "rough": "modular_factory_facade_brick_rough.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_brick_worldspace_building_06",
+      "images": {
+        "base": "modular_factory_facade_brick_diff.png",
+        "normal": "modular_factory_facade_brick_nor_gl.png",
+        "rough": "modular_factory_facade_brick_rough.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_garage",
+      "images": {
+        "base": "modular_factory_facade_garage_diff.png",
+        "rough": "modular_factory_facade_garage_rough.png",
+        "normal": "modular_factory_facade_garage_nor_gl.png",
+        "metal": "modular_factory_facade_garage_metal.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_trim_01",
+      "images": {
+        "normal": "modular_factory_facade_trim_01_nor_gl.png",
+        "rough": "modular_factory_facade_trim_01_rough.png",
+        "base": "modular_factory_facade_trim_01_diff.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_windows",
+      "images": {
+        "base": "modular_factory_facade_windows_diff.png",
+        "rough": "modular_factory_facade_windows_rough.png",
+        "normal": "modular_factory_facade_windows_nor_gl.png"
+      }
+    },
+    {
+      "name": "modular_factory_facade_windows_glass",
+      "images": {
+        "rough": "modular_factory_facade_windows_rough.png",
+        "normal": "modular_factory_facade_windows_nor_gl.png",
+        "alpha": "modular_factory_facade_windows_alpha.png",
+        "base": "modular_factory_facade_windows_diff.png"
+      }
+    },
+    {
+      "name": "modular_fire_escape_01",
+      "images": {
+        "base": "modular_fire_escape_01_diff_1k.png",
+        "metal": "modular_fire_escape_01_metal_1k.png",
+        "rough": "modular_fire_escape_01_rough_1k.png",
+        "normal": "modular_fire_escape_01_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_fire_escape_02",
+      "images": {
+        "base": "modular_fire_escape_02_diff_1k.png",
+        "metal": "modular_fire_escape_02_metal_1k.png",
+        "rough": "modular_fire_escape_02_rough_1k.png",
+        "normal": "modular_fire_escape_02_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_industrial_pipes_01_group01",
+      "images": {
+        "base": "modular_industrial_pipes_01_group01_diff_1k.png",
+        "metal": "modular_industrial_pipes_01_group01_metal_1k.png",
+        "rough": "modular_industrial_pipes_01_group01_rough_1k.png",
+        "normal": "modular_industrial_pipes_01_group01_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_industrial_pipes_01_group02",
+      "images": {
+        "base": "modular_industrial_pipes_01_group02_diff_1k.png",
+        "metal": "modular_industrial_pipes_01_group02_metal_1k.png",
+        "rough": "modular_industrial_pipes_01_group02_rough_1k.png",
+        "normal": "modular_industrial_pipes_01_group02_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_metal_gutter",
+      "images": {
+        "base": "modular_metal_gutter_diff_1k.jpg",
+        "metal": "modular_metal_gutter_diff_1k.jpg",
+        "rough": "modular_metal_gutter_rough_1k.exr",
+        "normal": "modular_metal_gutter_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "modular_pipes_plastic_01",
+      "images": {
+        "metal": "modular_pipes_plastic_01_metal_1k.exr",
+        "rough": "modular_pipes_plastic_01_rough_1k.exr",
+        "normal": "modular_pipes_plastic_01_nor_gl_1k.exr",
+        "base": "modular_pipes_plastic_01_diff_1k.jpg"
+      }
+    },
+    {
+      "name": "modular_street_seating_armrests",
+      "images": {
+        "base": "modular_street_seating_armrests_diff_1k.png",
+        "metal": "modular_street_seating_armrests_metal_1k.png",
+        "rough": "modular_street_seating_armrests_rough_1k.png",
+        "normal": "modular_street_seating_armrests_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_street_seating_supports",
+      "images": {
+        "base": "modular_street_seating_supports_diff_1k.png",
+        "metal": "modular_street_seating_supports_metal_1k.png",
+        "rough": "modular_street_seating_supports_rough_1k.png",
+        "normal": "modular_street_seating_supports_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_street_seating_timber",
+      "images": {
+        "base": "modular_street_seating_timber_diff_1k.png",
+        "rough": "modular_street_seating_timber_rough_1k.png",
+        "normal": "modular_street_seating_timber_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade",
+      "images": {
+        "normal": "modular_urban_apartments_facade_nor_gl.png",
+        "base": "modular_urban_apartments_facade_diff.png",
+        "rough": "modular_urban_apartments_facade_rough.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_building_01",
+      "images": {
+        "normal": "wall_bricks_plaster_nor_gl_1k.exr",
+        "base": "wall_bricks_plaster_diff_1k.jpg",
+        "rough": "wall_bricks_plaster_rough_1k.jpg"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_building_02",
+      "images": {
+        "normal": "modular_urban_apartments_facade_nor_gl.png",
+        "base": "modular_urban_apartments_facade_diff.png",
+        "rough": "modular_urban_apartments_facade_rough.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_glass",
+      "images": {
+        "base": "modular_urban_apartments_facade_objects_diff.png",
+        "normal": "modular_urban_apartments_facade_objects_nor_gl.png",
+        "alpha": "modular_urban_apartments_facade_objects_alpha.png",
+        "metal": "modular_urban_apartments_facade_objects_metal.png",
+        "rough": "modular_urban_apartments_facade_objects_rough.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_objects",
+      "images": {
+        "base": "modular_urban_apartments_facade_objects_diff.png",
+        "rough": "modular_urban_apartments_facade_objects_rough.png",
+        "normal": "modular_urban_apartments_facade_objects_nor_gl.png",
+        "alpha": "modular_urban_apartments_facade_objects_alpha.png",
+        "metal": "modular_urban_apartments_facade_objects_metal.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_trim_01",
+      "images": {
+        "normal": "modular_urban_apartments_facade_trim_01_nor_gl.png",
+        "base": "modular_urban_apartments_facade_trim_01_diff.png",
+        "rough": "modular_urban_apartments_facade_trim_01_rough.png"
+      }
+    },
+    {
+      "name": "modular_urban_apartments_facade_trim_02",
+      "images": {
+        "base": "modular_urban_apartments_facade_trim_02_diff.png",
+        "normal": "modular_urban_apartments_facade_trim_02_nor_gl.png",
+        "rough": "modular_urban_apartments_facade_trim_02_rough.png"
+      }
+    },
+    {
+      "name": "multi_cleaner_bottle",
+      "images": {
+        "base": "multi_cleaner_bottle_diff_1k.jpg",
+        "rough": "multi_cleaner_bottle_rough_1k.exr",
+        "normal": "multi_cleaner_bottle_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "outdoor_table_chair_set_01_chair",
+      "images": {
+        "base": "outdoor_table_chair_set_01_chair_diff_1k.png",
+        "metal": "outdoor_table_chair_set_01_chair_metal_1k.png",
+        "rough": "outdoor_table_chair_set_01_chair_rough_1k.png",
+        "normal": "outdoor_table_chair_set_01_chair_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "outdoor_table_chair_set_01_table",
+      "images": {
+        "base": "outdoor_table_chair_set_01_table_diff_1k.png",
+        "metal": "outdoor_table_chair_set_01_table_metal_1k.png",
+        "rough": "outdoor_table_chair_set_01_table_rough_1k.png",
+        "normal": "outdoor_table_chair_set_01_table_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "ph_brick_worldspace",
+      "images": {
+        "rough": "brick_wall_006_rough_2k.exr",
+        "base": "brick_wall_006_diff_2k.jpg",
+        "normal": "brick_wall_006_nor_gl_2k.exr"
+      }
+    },
+    {
+      "name": "ph_gate_boards",
+      "images": {
+        "base": "ph_gate_boards_diff.png",
+        "normal": "ph_gate_boards_nor_gl.png"
+      }
+    },
+    {
+      "name": "ph_shed_ivy",
+      "images": {
+        "normal": "ph_shed_ivy_nor_gl.png",
+        "base": "ph_shed_ivy_diff.png"
+      }
+    },
+    {
+      "name": "pipe_wrench",
+      "images": {
+        "base": "pipe_wrench_diff_1k.jpg",
+        "metal": "pipe_wrench_metal_1k.exr",
+        "rough": "pipe_wrench_rough_1k.exr",
+        "normal": "pipe_wrench_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "planter_pot_clay",
+      "images": {
+        "base": "planter_pot_clay_diff_1k.jpg",
+        "rough": "planter_pot_clay_rough_1k.exr",
+        "normal": "planter_pot_clay_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "plastic_bottle_gallon",
+      "images": {
+        "base": "plastic_bottle_gallon_diff_1k.jpg",
+        "rough": "plastic_bottle_gallon_rough_1k.exr",
+        "normal": "plastic_bottle_gallon_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "plastic_monobloc_chair_01",
+      "images": {
+        "base": "plastic_monobloc_chair_01_diff_1k.jpg",
+        "metal": "plastic_monobloc_chair_01_metal_1k.exr",
+        "rough": "plastic_monobloc_chair_01_rough_1k.exr",
+        "normal": "plastic_monobloc_chair_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "potted_plant_01_leaves",
+      "images": {
+        "normal": "potted_plant_01_leaves_nor_gl_1k.png",
+        "rough": "potted_plant_01_leaves_rough_1k.png",
+        "alpha": "potted_plant_01_leaves_alpha_1k.png",
+        "base": "potted_plant_01_leaves_diff_1k.png"
+      }
+    },
+    {
+      "name": "potted_plant_01_pot",
+      "images": {
+        "base": "potted_plant_01_pot_diff_1k.png",
+        "rough": "potted_plant_01_pot_rough_1k.png",
+        "normal": "potted_plant_01_pot_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "power_box_01",
+      "images": {
+        "base": "power_box_01_diff_1k.jpg",
+        "metal": "power_box_01_metal_1k.exr",
+        "rough": "power_box_01_rough_1k.exr",
+        "normal": "power_box_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "raw_plank_wall",
+      "images": {
+        "base": "raw_plank_wall_diff_1k.jpg",
+        "rough": "raw_plank_wall_rough_1k.exr",
+        "normal": "raw_plank_wall_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "rock_moss_set_02",
+      "images": {
+        "base": "rock_moss_set_02_diff_1k.jpg",
+        "rough": "rock_moss_set_02_rough_1k.jpg",
+        "normal": "rock_moss_set_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "rollershutter_door_graffiti",
+      "images": {
+        "base": "rollershutter_door_graffiti_diff_1k.png",
+        "metal": "rollershutter_door_metal_1k.exr",
+        "rough": "rollershutter_door_rough_1k.exr",
+        "normal": "rollershutter_door_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "rollershutter_window_01_graffiti",
+      "images": {
+        "base": "rollershutter_window_01_graffiti_diff_1k.png",
+        "metal": "rollershutter_window_01_metal_1k.exr",
+        "rough": "rollershutter_window_01_rough_1k.exr",
+        "normal": "rollershutter_window_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "rusted_wheel_rim_01",
+      "images": {
+        "base": "rusted_wheel_rim_01_diff_1k.jpg",
+        "rough": "rusted_wheel_rim_01_rough_1k.exr",
+        "normal": "rusted_wheel_rim_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "rusted_wheel_rim_02",
+      "images": {
+        "base": "rusted_wheel_rim_02_diff_1k.jpg",
+        "rough": "rusted_wheel_rim_02_rough_1k.exr",
+        "normal": "rusted_wheel_rim_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "security_camera_01",
+      "images": {
+        "metal": "security_camera_01_metal_1k.exr",
+        "rough": "security_camera_01_rough_1k.exr",
+        "normal": "security_camera_01_nor_gl_1k.exr",
+        "base": "security_camera_01_diff_1k.jpg"
+      }
+    },
+    {
+      "name": "security_camera_02",
+      "images": {
+        "base": "security_camera_02_diff_1k.jpg",
+        "metal": "security_camera_02_metal_1k.exr",
+        "rough": "security_camera_02_rough_1k.exr",
+        "normal": "security_camera_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "security_camera_02_glass",
+      "images": {
+        "base": "security_camera_02_diff_1k.jpg",
+        "metal": "security_camera_02_metal_1k.exr",
+        "rough": "security_camera_02_rough_1k.exr",
+        "normal": "security_camera_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "security_light",
+      "images": {
+        "base": "security_light_diff_1k.jpg",
+        "metal": "security_light_metal_1k.exr",
+        "rough": "security_light_rough_1k.exr",
+        "normal": "security_light_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "security_light_bulb",
+      "images": {
+        "base": "security_light_diff_1k.jpg",
+        "metal": "security_light_metal_1k.exr",
+        "rough": "security_light_rough_1k.exr",
+        "normal": "security_light_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "security_light_glass",
+      "images": {
+        "base": "security_light_diff_1k.jpg",
+        "metal": "security_light_metal_1k.exr",
+        "rough": "security_light_rough_1k.exr",
+        "normal": "security_light_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "spray_paint_bottles_02",
+      "images": {
+        "base": "spray_paint_bottles_02_diff_1k.jpg",
+        "metal": "spray_paint_bottles_02_metal_1k.exr",
+        "rough": "spray_paint_bottles_02_rough_1k.exr",
+        "normal": "spray_paint_bottles_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_01",
+      "images": {
+        "base": "street_lamp_01_diff_1k.jpg",
+        "metal": "street_lamp_01_metal_1k.exr",
+        "rough": "street_lamp_01_rough_1k.exr",
+        "normal": "street_lamp_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_01_bulb",
+      "images": {
+        "base": "street_lamp_01_diff_1k.jpg",
+        "metal": "street_lamp_01_metal_1k.exr",
+        "rough": "street_lamp_01_rough_1k.exr",
+        "normal": "street_lamp_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_01_glass",
+      "images": {
+        "base": "street_lamp_01_diff_1k.jpg",
+        "metal": "street_lamp_01_metal_1k.exr",
+        "rough": "street_lamp_01_rough_1k.exr",
+        "normal": "street_lamp_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_02",
+      "images": {
+        "base": "street_lamp_02_diff_1k.jpg",
+        "metal": "street_lamp_02_metal_1k.exr",
+        "rough": "street_lamp_02_rough_1k.exr",
+        "normal": "street_lamp_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_02_bulb",
+      "images": {
+        "base": "street_lamp_02_diff_1k.jpg",
+        "metal": "street_lamp_02_metal_1k.exr",
+        "rough": "street_lamp_02_rough_1k.exr",
+        "normal": "street_lamp_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_lamp_02_glass",
+      "images": {
+        "base": "street_lamp_02_diff_1k.jpg",
+        "metal": "street_lamp_02_metal_1k.exr",
+        "rough": "street_lamp_02_rough_1k.exr",
+        "normal": "street_lamp_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_rat",
+      "images": {
+        "rough": "street_rat_rough_1k.exr",
+        "base": "street_rat_diff_1k.jpg",
+        "normal": "street_rat_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "street_rat_hair",
+      "images": {
+        "base": "street_rat_diff_1k.jpg"
+      }
+    },
+    {
+      "name": "Television_01",
+      "images": {
+        "base": "Television_01_diff_1k.jpg",
+        "metal": "Television_01_metallic_1k.exr",
+        "rough": "Television_01_roughness_1k.jpg",
+        "normal": "Television_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "tire_r13_01",
+      "images": {
+        "base": "old_tyre_diff_1k.jpg",
+        "rough": "old_tyre_rough_1k.exr",
+        "normal": "old_tyre_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "tree_small_02",
+      "images": {
+        "base": "tree_small_02_diff_1k.jpg.001",
+        "rough": "tree_small_02_rough_1k.exr.001",
+        "normal": "tree_small_02_nor_gl_1k.exr.001"
+      }
+    },
+    {
+      "name": "tree_small_02.001",
+      "images": {
+        "base": "tree_small_02_diff_1k.jpg",
+        "rough": "tree_small_02_rough_1k.exr",
+        "normal": "tree_small_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "tree_small_02_branches",
+      "images": {
+        "base": "tree_small_02_branch_diff_1k.png.001",
+        "rough": "tree_small_02_branch_rough_1k.png.001",
+        "normal": "tree_small_02_branch_nor_gl_1k.png.001"
+      }
+    },
+    {
+      "name": "tree_small_02_branches.001",
+      "images": {
+        "base": "tree_small_02_branch_diff_1k.png",
+        "rough": "tree_small_02_branch_rough_1k.png",
+        "normal": "tree_small_02_branch_nor_gl_1k.png"
+      }
+    },
+    {
+      "name": "tree_small_02_leaves",
+      "images": {
+        "base": "tree_small_02_leaves_diff_1k.png.001",
+        "rough": "tree_small_02_leaves_rough_1k.png.001",
+        "normal": "tree_small_02_leaves_nor_gl_1k.png.001",
+        "alpha": "tree_small_02_leaves_alpha_1k.png.001"
+      }
+    },
+    {
+      "name": "tree_small_02_leaves.001",
+      "images": {
+        "base": "tree_small_02_leaves_diff_1k.png",
+        "rough": "tree_small_02_leaves_rough_1k.png",
+        "normal": "tree_small_02_leaves_nor_gl_1k.png",
+        "alpha": "tree_small_02_leaves_alpha_1k.png"
+      }
+    },
+    {
+      "name": "tree_stump_02",
+      "images": {
+        "base": "tree_stump_02_diff_1k.jpg",
+        "rough": "tree_stump_02_rough_1k.exr",
+        "normal": "tree_stump_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "utility_box_01",
+      "images": {
+        "base": "utility_box_01_diff_1k.jpg",
+        "metal": "utility_box_01_metal_1k.exr",
+        "rough": "utility_box_01_rough_1k.exr",
+        "normal": "utility_box_01_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "utility_box_02",
+      "images": {
+        "base": "utility_box_02_diff_1k.jpg",
+        "metal": "utility_box_02_metal_1k.exr",
+        "rough": "utility_box_02_rough_1k.exr",
+        "normal": "utility_box_02_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "water_manhole_cover",
+      "images": {
+        "base": "water_manhole_cover_diff_1k.jpg",
+        "metal": "water_manhole_cover_metal_1k.exr",
+        "rough": "water_manhole_cover_rough_1k.exr",
+        "normal": "water_manhole_cover_nor_gl_1k.exr"
+      }
+    },
+    {
+      "name": "weed_plant_02",
+      "images": {
+        "alpha": "weed_plant_02_alpha_1k.png",
+        "rough": "weed_plant_02_rough_1k.exr",
+        "normal": "weed_plant_02_nor_gl_1k.exr",
+        "base": "weed_plant_02_diff_1k.jpg"
+      }
+    },
+    {
+      "name": "wooden_handle_saber",
+      "images": {
+        "base": "wooden_handle_saber_diff_1k.jpg",
+        "metal": "wooden_handle_saber_metal_1k.exr",
+        "rough": "wooden_handle_saber_rough_1k.exr",
+        "normal": "wooden_handle_saber_nor_gl_1k.exr"
+      }
+    }
+  ],
+  "missing_images": [
+    "//textures\\Barrel_02_diff_1k.jpg",
+    "//textures\\Barrel_02_metallic_1k.exr",
+    "//textures\\Barrel_02_nor_gl_1k.exr",
+    "//textures\\Barrel_02_roughness_1k.jpg",
+    "//textures\\barrel_03_diff_1k.jpg",
+    "//textures\\barrel_03_metal_1k.exr",
+    "//textures\\barrel_03_nor_gl_1k.exr",
+    "//textures\\barrel_03_rough_1k.jpg",
+    "//textures\\barrel_stove_diff_1k.jpg",
+    "//textures\\barrel_stove_metal_1k.exr",
+    "//textures\\barrel_stove_nor_gl_1k.exr",
+    "//textures\\barrel_stove_rough_1k.exr",
+    "//textures\\baseball_bat_diff_1k.jpg",
+    "//textures\\baseball_bat_nor_gl_1k.exr",
+    "//textures\\baseball_bat_rough_1k.exr",
+    "//textures\\boombox_diff_1k.jpg",
+    "//textures\\boombox_metal_1k.exr",
+    "//textures\\boombox_nor_gl_1k.exr",
+    "//textures\\boombox_rough_1k.exr",
+    "//textures\\boombox_speakers_diff_1k.png",
+    "//textures\\boombox_speakers_metal_1k.png",
+    "//textures\\boombox_speakers_rough_1k.png",
+    "//textures\\brick_wall_006_diff_2k.jpg",
+    "//textures\\brick_wall_006_disp_2k.png",
+    "//textures\\brick_wall_006_nor_gl_2k.exr",
+    "//textures\\brick_wall_006_rough_2k.exr",
+    "//textures\\can_rusted_diff_1k.jpg",
+    "//textures\\can_rusted_metal_1k.exr",
+    "//textures\\can_rusted_nor_gl_1k.exr",
+    "//textures\\can_rusted_rough_1k.exr",
+    "//textures\\cardboard_box_01_diff_1k.jpg",
+    "//textures\\cardboard_box_01_nor_gl_1k.exr",
+    "//textures\\cardboard_box_01_rough_1k.exr",
+    "//textures\\cassette_player_body_diff_1k.png",
+    "//textures\\cassette_player_body_diff_1k.png",
+    "//textures\\cassette_player_body_metallic_1k.png",
+    "//textures\\cassette_player_body_metallic_1k.png",
+    "//textures\\cassette_player_body_nor_gl_1k.png",
+    "//textures\\cassette_player_body_nor_gl_1k.png",
+    "//textures\\cassette_player_body_opacity_1k.png",
+    "//textures\\cassette_player_body_roughness_1k.png",
+    "//textures\\cassette_player_body_roughness_1k.png",
+    "//textures\\cassette_player_tape_metallic_1k.png",
+    "//textures\\cassette_player_tape_nor_gl_1k.png",
+    "//textures\\cassette_player_tape_orangeblue_diff_1k.png",
+    "//textures\\cassette_player_tape_roughness_1k.png",
+    "//textures\\concrete_debris_diff_4k.jpg",
+    "//textures\\concrete_debris_disp_4k.png",
+    "//textures\\concrete_debris_nor_gl_4k.exr",
+    "//textures\\concrete_debris_rough_4k.exr",
+    "//textures\\concrete_road_barrier_02_diff_1k.jpg",
+    "//textures\\concrete_road_barrier_02_disp_1k.png",
+    "//textures\\concrete_road_barrier_02_nor_gl_1k.exr",
+    "//textures\\concrete_road_barrier_02_rough_1k.exr",
+    "//textures\\concrete_road_barrier_diff_1k.jpg",
+    "//textures\\concrete_road_barrier_disp_1k.png",
+    "//textures\\concrete_road_barrier_nor_gl_1k.exr",
+    "//textures\\concrete_road_barrier_rough_1k.exr",
+    "//textures\\covered_car_diff_1k.jpg",
+    "//textures\\covered_car_metal_1k.exr",
+    "//textures\\covered_car_nor_gl_1k.exr",
+    "//textures\\covered_car_rough_1k.exr",
+    "//textures\\exterior_aircon_unit_rusted_01_diff_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_01_metal_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_01_nor_gl_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_01_rough_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_02_diff_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_02_metal_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_02_nor_gl_1k.png",
+    "//textures\\exterior_aircon_unit_rusted_02_rough_1k.png",
+    "//textures\\Facade001_1K-PNG_Color.png",
+    "//textures\\Facade001_1K-PNG_Metalness.png",
+    "//textures\\Facade001_1K-PNG_NormalGL.png",
+    "//textures\\Facade001_1K-PNG_Roughness.png",
+    "//textures\\Facade006_1K-PNG_Color.png",
+    "//textures\\Facade006_1K-PNG_Metalness.png",
+    "//textures\\Facade006_1K-PNG_NormalGL.png",
+    "//textures\\Facade006_1K-PNG_Roughness.png",
+    "//textures\\Facade018A_1K-PNG_Color.png",
+    "//textures\\Facade018A_1K-PNG_Metalness.png",
+    "//textures\\Facade018A_1K-PNG_NormalGL.png",
+    "//textures\\Facade018A_1K-PNG_Roughness.png",
+    "//textures\\Facade019A_1K-PNG_Color.png",
+    "//textures\\Facade019A_1K-PNG_Metalness.png",
+    "//textures\\Facade019A_1K-PNG_NormalGL.png",
+    "//textures\\Facade019A_1K-PNG_Roughness.png",
+    "//textures\\Facade020A_1K-PNG_Color.png",
+    "//textures\\Facade020A_1K-PNG_Metalness.png",
+    "//textures\\Facade020A_1K-PNG_NormalGL.png",
+    "//textures\\Facade020A_1K-PNG_Roughness.png",
+    "//textures\\fire_hydrant_aged_diff_1k.png",
+    "//textures\\fire_hydrant_aged_metal_1k.png",
+    "//textures\\fire_hydrant_aged_nor_gl_1k.png",
+    "//textures\\fire_hydrant_aged_rough_1k.png",
+    "//textures\\flower_hillside_1k.hdr",
+    "//textures\\grass_medium_01_alpha_1k.png",
+    "//textures\\grass_medium_01_diff_1k.jpg",
+    "//textures\\grass_medium_01_dry_diff_1k.png",
+    "//textures\\grass_medium_01_nor_gl_1k.exr",
+    "//textures\\grass_medium_01_rough_1k.exr",
+    "//textures\\gravel_embedded_concrete_diff_4k.jpg",
+    "//textures\\gravel_embedded_concrete_disp_4k.png",
+    "//textures\\gravel_embedded_concrete_nor_gl_4k.exr",
+    "//textures\\gravel_embedded_concrete_rough_4k.exr",
+    "//textures\\gravel_stones_diff_4k.jpg",
+    "//textures\\gravel_stones_disp_4k.png",
+    "//textures\\gravel_stones_nor_gl_4k.exr",
+    "//textures\\gravel_stones_rough_4k.exr",
+    "//textures\\grey_plaster_diff_1k.jpg",
+    "//textures\\grey_plaster_disp_1k.png",
+    "//textures\\grey_plaster_nor_gl_1k.exr",
+    "//textures\\grey_plaster_rough_1k.jpg",
+    "//textures\\Haven Auto Works.png",
+    "//textures\\hidden_alley_facade_01_ao.png",
+    "//textures\\hidden_alley_facade_01_disp.png",
+    "//textures\\hidden_alley_facade_01_nor_gl.png",
+    "//textures\\large_iron_gate_diff_1k.jpg",
+    "//textures\\large_iron_gate_metal_1k.exr",
+    "//textures\\large_iron_gate_nor_gl_1k.exr",
+    "//textures\\large_iron_gate_rough_1k.exr",
+    "//textures\\metal_trash_can_diff_1k.jpg",
+    "//textures\\metal_trash_can_metal_1k.exr",
+    "//textures\\metal_trash_can_nor_gl_1k.exr",
+    "//textures\\metal_trash_can_rough_1k.exr",
+    "//textures\\metal_trash_can_rust_diff_1k.png",
+    "//textures\\metal_trash_can_rust_metal_1k.png",
+    "//textures\\metal_trash_can_rust_nor_gl_1k.png",
+    "//textures\\metal_trash_can_rust_rough_1k.png",
+    "//textures\\modular_airduct_circular_01_diff_4k.jpg",
+    "//textures\\modular_airduct_circular_01_metal_2k.exr",
+    "//textures\\modular_airduct_circular_01_nor_gl_2k.exr",
+    "//textures\\modular_airduct_circular_01_rough_2k.exr",
+    "//textures\\modular_airduct_rectangular_01_parts01_diff_2k.png",
+    "//textures\\modular_airduct_rectangular_01_parts01_metal_2k.png",
+    "//textures\\modular_airduct_rectangular_01_parts01_nor_gl_2k.png",
+    "//textures\\modular_airduct_rectangular_01_parts01_rough_2k.png",
+    "//textures\\modular_airduct_rectangular_01_parts02_diff_1k.png",
+    "//textures\\modular_airduct_rectangular_01_parts02_metal_1k.png",
+    "//textures\\modular_airduct_rectangular_01_parts02_nor_gl_1k.png",
+    "//textures\\modular_airduct_rectangular_01_parts02_rough_1k.png",
+    "//textures\\modular_chainlink_fence_posts_diff_1k.png",
+    "//textures\\modular_chainlink_fence_posts_metal_1k.png",
+    "//textures\\modular_chainlink_fence_posts_nor_gl_1k.png",
+    "//textures\\modular_chainlink_fence_posts_rough_1k.png",
+    "//textures\\modular_chainlink_fence_wire_alpha_1k.png",
+    "//textures\\modular_chainlink_fence_wire_diff_1k.png",
+    "//textures\\modular_chainlink_fence_wire_metal_1k.png",
+    "//textures\\modular_chainlink_fence_wire_nor_gl_1k.png",
+    "//textures\\modular_chainlink_fence_wire_rough_1k.png",
+    "//textures\\modular_electricity_poles_diff.png",
+    "//textures\\modular_electricity_poles_nor_gl.png",
+    "//textures\\modular_electricity_poles_pieces_diff.png",
+    "//textures\\modular_electricity_poles_pieces_metal.png",
+    "//textures\\modular_electricity_poles_pieces_nor_gl.png",
+    "//textures\\modular_electricity_poles_pieces_rough.png",
+    "//textures\\modular_electricity_poles_rough.png",
+    "//textures\\modular_factory_facade_brick_diff.png",
+    "//textures\\modular_factory_facade_brick_disp.png",
+    "//textures\\modular_factory_facade_brick_mask_01.png",
+    "//textures\\modular_factory_facade_brick_nor_gl.png",
+    "//textures\\modular_factory_facade_brick_rough.png",
+    "//textures\\modular_factory_facade_doors_diff.png",
+    "//textures\\modular_factory_facade_doors_metal.png",
+    "//textures\\modular_factory_facade_doors_nor_gl.png",
+    "//textures\\modular_factory_facade_doors_rough.png",
+    "//textures\\modular_factory_facade_garage_diff.png",
+    "//textures\\modular_factory_facade_garage_metal.png",
+    "//textures\\modular_factory_facade_garage_nor_gl.png",
+    "//textures\\modular_factory_facade_garage_rough.png",
+    "//textures\\modular_factory_facade_trim_01_diff.png",
+    "//textures\\modular_factory_facade_trim_01_nor_gl.png",
+    "//textures\\modular_factory_facade_trim_01_rough.png",
+    "//textures\\modular_factory_facade_windows_alpha.png",
+    "//textures\\modular_factory_facade_windows_diff.png",
+    "//textures\\modular_factory_facade_windows_nor_gl.png",
+    "//textures\\modular_factory_facade_windows_rough.png",
+    "//textures\\modular_fire_escape_01_diff_1k.png",
+    "//textures\\modular_fire_escape_01_metal_1k.png",
+    "//textures\\modular_fire_escape_01_nor_gl_1k.png",
+    "//textures\\modular_fire_escape_01_rough_1k.png",
+    "//textures\\modular_fire_escape_02_diff_1k.png",
+    "//textures\\modular_fire_escape_02_metal_1k.png",
+    "//textures\\modular_fire_escape_02_nor_gl_1k.png",
+    "//textures\\modular_fire_escape_02_rough_1k.png",
+    "//textures\\modular_industrial_pipes_01_group01_diff_1k.png",
+    "//textures\\modular_industrial_pipes_01_group01_metal_1k.png",
+    "//textures\\modular_industrial_pipes_01_group01_nor_gl_1k.png",
+    "//textures\\modular_industrial_pipes_01_group01_rough_1k.png",
+    "//textures\\modular_industrial_pipes_01_group02_diff_1k.png",
+    "//textures\\modular_industrial_pipes_01_group02_metal_1k.png",
+    "//textures\\modular_industrial_pipes_01_group02_nor_gl_1k.png",
+    "//textures\\modular_industrial_pipes_01_group02_rough_1k.png",
+    "//textures\\modular_metal_gutter_diff_1k.jpg",
+    "//textures\\modular_metal_gutter_metal_1k.exr",
+    "//textures\\modular_metal_gutter_nor_gl_1k.exr",
+    "//textures\\modular_metal_gutter_rough_1k.exr",
+    "//textures\\modular_pipes_plastic_01_diff_1k.jpg",
+    "//textures\\modular_pipes_plastic_01_metal_1k.exr",
+    "//textures\\modular_pipes_plastic_01_nor_gl_1k.exr",
+    "//textures\\modular_pipes_plastic_01_rough_1k.exr",
+    "//textures\\modular_street_seating_armrests_diff_1k.png",
+    "//textures\\modular_street_seating_armrests_metal_1k.png",
+    "//textures\\modular_street_seating_armrests_nor_gl_1k.png",
+    "//textures\\modular_street_seating_armrests_rough_1k.png",
+    "//textures\\modular_street_seating_supports_diff_1k.png",
+    "//textures\\modular_street_seating_supports_metal_1k.png",
+    "//textures\\modular_street_seating_supports_nor_gl_1k.png",
+    "//textures\\modular_street_seating_supports_rough_1k.png",
+    "//textures\\modular_street_seating_timber_diff_1k.png",
+    "//textures\\modular_street_seating_timber_nor_gl_1k.png",
+    "//textures\\modular_street_seating_timber_rough_1k.png",
+    "//textures\\modular_urban_apartments_facade_diff.png",
+    "//textures\\modular_urban_apartments_facade_mask01.png",
+    "//textures\\modular_urban_apartments_facade_nor_gl.png",
+    "//textures\\modular_urban_apartments_facade_objects_alpha.png",
+    "//textures\\modular_urban_apartments_facade_objects_diff.png",
+    "//textures\\modular_urban_apartments_facade_objects_metal.png",
+    "//textures\\modular_urban_apartments_facade_objects_nor_gl.png",
+    "//textures\\modular_urban_apartments_facade_objects_rough.png",
+    "//textures\\modular_urban_apartments_facade_rough.png",
+    "//textures\\modular_urban_apartments_facade_trim_01_diff.png",
+    "//textures\\modular_urban_apartments_facade_trim_01_mask01.png",
+    "//textures\\modular_urban_apartments_facade_trim_01_nor_gl.png",
+    "//textures\\modular_urban_apartments_facade_trim_02_diff.png",
+    "//textures\\modular_urban_apartments_facade_trim_02_nor_gl.png",
+    "//textures\\modular_urban_apartments_facade_trim_02_rough.png",
+    "//textures\\multi_cleaner_bottle_diff_1k.jpg",
+    "//textures\\multi_cleaner_bottle_nor_gl_1k.exr",
+    "//textures\\multi_cleaner_bottle_rough_1k.exr",
+    "//textures\\Mural.png",
+    "//textures\\old_tyre_diff_1k.jpg",
+    "//textures\\old_tyre_nor_gl_1k.exr",
+    "//textures\\old_tyre_rough_1k.exr",
+    "//textures\\outdoor_table_chair_set_01_chair_diff_1k.png",
+    "//textures\\outdoor_table_chair_set_01_chair_metal_1k.png",
+    "//textures\\outdoor_table_chair_set_01_chair_nor_gl_1k.png",
+    "//textures\\outdoor_table_chair_set_01_chair_rough_1k.png",
+    "//textures\\outdoor_table_chair_set_01_table_diff_1k.png",
+    "//textures\\outdoor_table_chair_set_01_table_metal_1k.png",
+    "//textures\\outdoor_table_chair_set_01_table_nor_gl_1k.png",
+    "//textures\\outdoor_table_chair_set_01_table_rough_1k.png",
+    "//textures\\ph_gate_boards_arm.png",
+    "//textures\\ph_gate_boards_diff.png",
+    "//textures\\ph_gate_boards_nor_gl.png",
+    "//textures\\ph_lens_dirt.png",
+    "//textures\\ph_shed_ground_leaves_arm.png",
+    "//textures\\ph_shed_ground_leaves_diff.png",
+    "//textures\\ph_shed_ground_leaves_nor_gl.png",
+    "//textures\\ph_shed_ivy_arm.png",
+    "//textures\\ph_shed_ivy_diff.png",
+    "//textures\\ph_shed_ivy_nor_gl.png",
+    "//textures\\pipe_wrench_diff_1k.jpg",
+    "//textures\\pipe_wrench_metal_1k.exr",
+    "//textures\\pipe_wrench_nor_gl_1k.exr",
+    "//textures\\pipe_wrench_rough_1k.exr",
+    "//textures\\planter_pot_clay_diff_1k.jpg",
+    "//textures\\planter_pot_clay_nor_gl_1k.exr",
+    "//textures\\planter_pot_clay_rough_1k.exr",
+    "//textures\\plastic_bottle_gallon_diff_1k.jpg",
+    "//textures\\plastic_bottle_gallon_nor_gl_1k.exr",
+    "//textures\\plastic_bottle_gallon_rough_1k.exr",
+    "//textures\\plastic_monobloc_chair_01_diff_1k.jpg",
+    "//textures\\plastic_monobloc_chair_01_metal_1k.exr",
+    "//textures\\plastic_monobloc_chair_01_nor_gl_1k.exr",
+    "//textures\\plastic_monobloc_chair_01_rough_1k.exr",
+    "//textures\\potted_plant_01_leaves_alpha_1k.png",
+    "//textures\\potted_plant_01_leaves_diff_1k.png",
+    "//textures\\potted_plant_01_leaves_nor_gl_1k.png",
+    "//textures\\potted_plant_01_leaves_rough_1k.png",
+    "//textures\\potted_plant_01_pot_diff_1k.png",
+    "//textures\\potted_plant_01_pot_nor_gl_1k.png",
+    "//textures\\potted_plant_01_pot_rough_1k.png",
+    "//textures\\power_box_01_diff_1k.jpg",
+    "//textures\\power_box_01_metal_1k.exr",
+    "//textures\\power_box_01_nor_gl_1k.exr",
+    "//textures\\power_box_01_rough_1k.exr",
+    "//textures\\raw_plank_wall_diff_1k.jpg",
+    "//textures\\raw_plank_wall_disp_1k.png",
+    "//textures\\raw_plank_wall_nor_gl_1k.exr",
+    "//textures\\raw_plank_wall_rough_1k.exr",
+    "//textures\\red_plaster_weathered_diff_1k.jpg",
+    "//textures\\red_plaster_weathered_disp_1k.png",
+    "//textures\\red_plaster_weathered_nor_gl_1k.exr",
+    "//textures\\red_plaster_weathered_rough_1k.exr",
+    "",
+    "//textures\\rock_moss_set_02_diff_1k.jpg",
+    "//textures\\rock_moss_set_02_nor_gl_1k.exr",
+    "//textures\\rock_moss_set_02_rough_1k.jpg",
+    "//textures\\rocky_trail_02_diff_4k.jpg",
+    "//textures\\rocky_trail_02_disp_4k.png",
+    "//textures\\rocky_trail_02_nor_gl_4k.exr",
+    "//textures\\rocky_trail_02_rough_4k.exr",
+    "//textures\\rollershutter_door_graffiti_diff_1k.png",
+    "//textures\\rollershutter_door_metal_1k.exr",
+    "//textures\\rollershutter_door_nor_gl_1k.exr",
+    "//textures\\rollershutter_door_rough_1k.exr",
+    "//textures\\rollershutter_window_01_graffiti_diff_1k.png",
+    "//textures\\rollershutter_window_01_metal_1k.exr",
+    "//textures\\rollershutter_window_01_nor_gl_1k.exr",
+    "//textures\\rollershutter_window_01_rough_1k.exr",
+    "//textures\\rusted_wheel_rim_01_diff_1k.jpg",
+    "//textures\\rusted_wheel_rim_01_nor_gl_1k.exr",
+    "//textures\\rusted_wheel_rim_01_rough_1k.exr",
+    "//textures\\rusted_wheel_rim_02_diff_1k.jpg",
+    "//textures\\rusted_wheel_rim_02_nor_gl_1k.exr",
+    "//textures\\rusted_wheel_rim_02_rough_1k.exr",
+    "//textures\\security_camera_01_diff_1k.jpg",
+    "//textures\\security_camera_01_metal_1k.exr",
+    "//textures\\security_camera_01_nor_gl_1k.exr",
+    "//textures\\security_camera_01_rough_1k.exr",
+    "//textures\\security_camera_02_diff_1k.jpg",
+    "//textures\\security_camera_02_metal_1k.exr",
+    "//textures\\security_camera_02_nor_gl_1k.exr",
+    "//textures\\security_camera_02_rough_1k.exr",
+    "//textures\\security_light_diff_1k.jpg",
+    "//textures\\security_light_metal_1k.exr",
+    "//textures\\security_light_nor_gl_1k.exr",
+    "//textures\\security_light_rough_1k.exr",
+    "//textures\\spray_paint_bottles_02_diff_1k.jpg",
+    "//textures\\spray_paint_bottles_02_metal_1k.exr",
+    "//textures\\spray_paint_bottles_02_nor_gl_1k.exr",
+    "//textures\\spray_paint_bottles_02_rough_1k.exr",
+    "//textures\\street_lamp_01_diff_1k.jpg",
+    "//textures\\street_lamp_01_metal_1k.exr",
+    "//textures\\street_lamp_01_nor_gl_1k.exr",
+    "//textures\\street_lamp_01_rough_1k.exr",
+    "//textures\\street_lamp_02_diff_1k.jpg",
+    "//textures\\street_lamp_02_metal_1k.exr",
+    "//textures\\street_lamp_02_nor_gl_1k.exr",
+    "//textures\\street_lamp_02_rough_1k.exr",
+    "//textures\\street_rat_diff_1k.jpg",
+    "//textures\\street_rat_nor_gl_1k.exr",
+    "//textures\\street_rat_rough_1k.exr",
+    "//textures\\street_rat_sss_1k.png",
+    "//textures\\Television_01_diff_1k.jpg",
+    "//textures\\Television_01_metallic_1k.exr",
+    "//textures\\Television_01_nor_gl_1k.exr",
+    "//textures\\Television_01_roughness_1k.jpg",
+    "//textures\\TexturesCom_Overlay_Abstract23_4K_overlay.png",
+    "//textures\\tree_small_02_branch_diff_1k.png",
+    "//textures\\tree_small_02_branch_diff_1k.png",
+    "//textures\\tree_small_02_branch_disp_1k.png",
+    "//textures\\tree_small_02_branch_disp_1k.png",
+    "//textures\\tree_small_02_branch_nor_gl_1k.png",
+    "//textures\\tree_small_02_branch_nor_gl_1k.png",
+    "//textures\\tree_small_02_branch_rough_1k.png",
+    "//textures\\tree_small_02_branch_rough_1k.png",
+    "//textures\\tree_small_02_diff_1k.jpg",
+    "//textures\\tree_small_02_diff_1k.jpg",
+    "//textures\\tree_small_02_disp_1k.png",
+    "//textures\\tree_small_02_disp_1k.png",
+    "//textures\\tree_small_02_leaves_alpha_1k.png",
+    "//textures\\tree_small_02_leaves_alpha_1k.png",
+    "//textures\\tree_small_02_leaves_diff_1k.png",
+    "//textures\\tree_small_02_leaves_diff_1k.png",
+    "//textures\\tree_small_02_leaves_nor_gl_1k.png",
+    "//textures\\tree_small_02_leaves_nor_gl_1k.png",
+    "//textures\\tree_small_02_leaves_rough_1k.png",
+    "//textures\\tree_small_02_leaves_rough_1k.png",
+    "//textures\\tree_small_02_nor_gl_1k.exr",
+    "//textures\\tree_small_02_nor_gl_1k.exr",
+    "//textures\\tree_small_02_rough_1k.exr",
+    "//textures\\tree_small_02_rough_1k.exr",
+    "//textures\\tree_stump_02_diff_1k.jpg",
+    "//textures\\tree_stump_02_nor_gl_1k.exr",
+    "//textures\\tree_stump_02_rough_1k.exr",
+    "//textures\\utility_box_01_diff_1k.jpg",
+    "//textures\\utility_box_01_metal_1k.exr",
+    "//textures\\utility_box_01_nor_gl_1k.exr",
+    "//textures\\utility_box_01_rough_1k.exr",
+    "//textures\\utility_box_02_diff_1k.jpg",
+    "//textures\\utility_box_02_metal_1k.exr",
+    "//textures\\utility_box_02_nor_gl_1k.exr",
+    "//textures\\utility_box_02_rough_1k.exr",
+    "",
+    "//textures\\wall_bricks_plaster_diff_1k.jpg",
+    "//textures\\wall_bricks_plaster_disp_1k.png",
+    "//textures\\wall_bricks_plaster_nor_gl_1k.exr",
+    "//textures\\wall_bricks_plaster_rough_1k.jpg",
+    "//textures\\water_manhole_cover_diff_1k.jpg",
+    "//textures\\water_manhole_cover_metal_1k.exr",
+    "//textures\\water_manhole_cover_nor_gl_1k.exr",
+    "//textures\\water_manhole_cover_rough_1k.exr",
+    "//textures\\weed_plant_02_alpha_1k.png",
+    "//textures\\weed_plant_02_diff_1k.jpg",
+    "//textures\\weed_plant_02_nor_gl_1k.exr",
+    "//textures\\weed_plant_02_rough_1k.exr",
+    "//textures\\wooden_handle_saber_diff_1k.jpg",
+    "//textures\\wooden_handle_saber_metal_1k.exr",
+    "//textures\\wooden_handle_saber_nor_gl_1k.exr",
+    "//textures\\wooden_handle_saber_rough_1k.exr"
+  ],
+  "meshes": 113,
+  "vertices": 5154405
+}

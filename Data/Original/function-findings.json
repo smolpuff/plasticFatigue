@@ -1,0 +1,40 @@
+{
+  "schema": "mf.static-function-findings.v1",
+  "source_sha256": "26d428f1ee8da3c2c499d85f2c3f002fa19e4cd63f4ae9cdc82c08d9b8547cde",
+  "scope": "Narrow static findings only; not recovered original source or complete function coverage",
+  "findings": [
+    {
+      "symbol": "?GetMetaJoules@CPlayerManager@@QAEMXZ",
+      "va": "0x0042E820",
+      "evidence": "VERIFIED_BINARY",
+      "instructions": ["fld dword ptr [ecx+000000C0h]", "ret"],
+      "conclusion": "This build returns a 32-bit floating-point value at CPlayerManager instance offset 0xC0 through the x87 return stack.",
+      "unresolved": "Resource update, limits, rounding, deductions, save representation and all other economy behavior",
+      "implemented": false,
+      "runtime_compared": false
+    },
+    {
+      "symbol": "?GetAddress@CTbdFixupManager@@SAPAXK@Z",
+      "va": "0x0042E140",
+      "evidence": "VERIFIED_BINARY",
+      "conclusion": "Reads the table pointer at VA 0x00567D20, masks the supplied key with table field 0, selects a 12-byte bucket from table field 4, calls helper 0x00434880, and returns the first dword of its result.",
+      "unresolved": "Hash key generation, collision helper semantics, initialization and invalid lookup behavior",
+      "implemented": false,
+      "runtime_compared": false
+    },
+    {
+      "symbol": "?SetAddress@CTbdFixupManager@@SAXKPAX@Z",
+      "va": "0x0042E160",
+      "evidence": "VERIFIED_BINARY",
+      "conclusion": "Uses the same masked-key bucket and helper 0x00434880, then writes the supplied address into the first dword of the helper result.",
+      "unresolved": "Full fixup lifecycle and table/resource ownership",
+      "implemented": false,
+      "runtime_compared": false
+    }
+  ],
+  "riff_signature_comparison_candidates": {
+    "evidence": "VERIFIED_BINARY",
+    "instruction_vas": ["0x00432962", "0x00432FCA", "0x00433203"],
+    "conclusion": "Instructions compare against the RIFF FourCC; precise loader entrypoints and callers remain unresolved."
+  }
+}

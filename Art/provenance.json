@@ -1,0 +1,44 @@
+{
+  "sample": "PipelineMech iteration 02",
+  "geometry": "Newly authored by project Tools/Art/build_mech.py; no third-party mesh or original-game resource imported",
+  "materials": "New project-authored PBR materials and deterministic 1024x1024 microfinish/normal maps; paint, exposed metal and three runtime finish options",
+  "environment": "New project-authored terrain mesh, displaced stone mesh, concrete slabs and restrained industrial props; no original terrain or texture files imported",
+  "legal_status": "New sample geometry; no assertion of cleared Metal Fatigue branding, narrative or distribution rights",
+  "artistic_status": "Mech geometry accepted by director; scene/material/lighting/animation/VFX quality explicitly REJECTED and VISUAL_GATE incomplete.",
+  "reference_observations": [
+    {
+      "url": "https://cdn.mobygames.com/54c93140-ac1b-11ed-b6e7-02420a000135.webp",
+      "type": "THIRD_PARTY original gameplay screenshot visually inspected in browser",
+      "observations": "High three-quarter RTS camera; blue and light armor on a compact biped; broad shoulders relative to waist; distinct arm tools; terrain and unit scale visible. Exact part identity and faction assignment are unverified."
+    },
+    {
+      "url": "https://www.combatsim.com/htm/june99/jpg2/metal4.jpg",
+      "type": "Pre-release publisher-supplied image visually inspected in browser",
+      "observations": "High-angle view, rocky elevation changes, blue/white infrastructure. This image alone does not establish Combot geometry."
+    }
+  ],
+  "candidates_evaluated": [
+    {
+      "name": "CODA Mech Constructor",
+      "url": "https://www.fab.com/listings/c4800b8e-973a-4c21-9f3c-ec67bc436f55",
+      "creator_url": "https://codadevstudio.gumroad.com/l/MechConstructor",
+      "observed": "Fab advertises trial, 7 parts and 2 weapons; AI-use flag is No. Creator page shows free trial checkout. Exact acquired license and trial completeness not verified.",
+      "decision": "Not acquired or used; no checkout, account, purchase or license acceptance performed."
+    },
+    {
+      "name": "Robot Modular RM-3H",
+      "url": "https://www.fab.com/listings/29ba8bd5-17f6-47ca-bf5e-479a0c20d905",
+      "observed": "Listing describes humanoid Epic mannequin rig and 37 separate meshes; no asset acquired or heavy Combot silhouette established.",
+      "decision": "Not acquired or used; custom original sample chosen under PLAN 5A.1b option 3."
+    }
+  ],
+  "combat_effects": {
+    "textures": [
+      "UE5.8 bundled /Engine/Tutorial/SubEditors/TutorialAssets/T_SmokeSubUV_8X8; referenced by authored runtime materials"
+    ],
+    "meshes": "UE bundled basic plane/cone/cube/sphere for bounded effect and missile pools; authored mech remains separate",
+    "audio": "Project-authored deterministic synthetic weapon/impact PCM, no original game audio",
+    "fidelity": "Generic prototype energy bursts, missile and blade attacks. Native original statistics, timing, motion, effect appearance and weapon meshes UNVERIFIED."
+  },
+  "environment_revision": "CC0 Poly Haven asphalt, photographic metal surface maps and Factory Yard HDR integrated; three additional CC0 industrial props downloaded but not yet imported. See per-asset provenance. Director rejects current scene quality; mech geometry accepted separately."
+}

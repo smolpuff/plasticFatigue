@@ -1,0 +1,172 @@
+{
+  "schema": "mf.static-implementation-trace.v1",
+  "source_build_sha256": "26d428f1ee8da3c2c499d85f2c3f002fa19e4cd63f4ae9cdc82c08d9b8547cde",
+  "evidence": "VERIFIED_BINARY",
+  "status": "IMPLEMENTED_SUBSETS_WITH_STATIC_REFERENCES",
+  "not_complete_function_parity": true,
+  "precision_limit": "MSVC double intermediates are not proven identical to original x87 extended precision at all edge cases",
+  "original_runtime_comparison": "NOT_RUN_ORIGINAL_EXECUTION_FORBIDDEN",
+  "tests": [
+    "Tools/test-native-game.ps1",
+    "Tests/compare_native_catalog.py",
+    "Evidence/Tests/native-game-runtime.json"
+  ],
+  "items": [
+    {
+      "va": "0x004345A0",
+      "native_routine": "Native symbol CRC32",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: SymbolId",
+      "scope": "Full ASCII/raw-byte scalar routine; original CRC table checked"
+    },
+    {
+      "va": "0x0042A260",
+      "native_routine": "CGobject static registry",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: EntityTypeCatalog",
+      "scope": "202 direct registrations recovered; dynamic/unseen registrations and per-class behavior not verified"
+    },
+    {
+      "va": "0x004A6E50",
+      "native_routine": "GetUnitParams",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: UnitCatalog",
+      "scope": "137 named families, three 268-byte faction slots; faction labels/availability unresolved"
+    },
+    {
+      "va": "0x004A6E80",
+      "native_routine": "GetUnitParamsCost",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: PurchaseCost",
+      "scope": "Scalar base cost times explicitly provided difficulty factor; global difficulty selection not reconstructed"
+    },
+    {
+      "va": "0x004A7180",
+      "native_routine": "GetMechanicalOffense",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: EffectiveOffense",
+      "scope": "Scalar base*(1+enhancer); enhancer acquisition/caller state unresolved"
+    },
+    {
+      "va": "0x004A71A0",
+      "native_routine": "GetEnergyOffense",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: EffectiveOffense",
+      "scope": "Scalar base*(1+enhancer); enhancer acquisition/caller state unresolved"
+    },
+    {
+      "va": "0x004A71C0",
+      "native_routine": "GetMechanicalShield",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: EffectiveShield",
+      "scope": "Scalar boosted base capped at native float32 0.9; structure multiplier separate/unimplemented"
+    },
+    {
+      "va": "0x004A71F0",
+      "native_routine": "GetEnergyShield",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: EffectiveShield",
+      "scope": "Scalar boosted base capped at native float32 0.9; structure multiplier separate/unimplemented"
+    },
+    {
+      "va": "0x004A7240",
+      "native_routine": "GetManPower",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: ManpowerRequirement",
+      "scope": "Default -1 selects param+0x74; subtract trunc(base*enhancer); extreme x87 conversion cases unverified"
+    },
+    {
+      "va": "0x004A9770",
+      "native_routine": "CBasicUnit::HitMe",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: UnitVitals::ApplyDamage",
+      "scope": "Only dual-channel HP math and HP<1 threshold; modifiers, god-mode branch, crew, effects/events and other attack classes incomplete"
+    },
+    {
+      "va": "0x004A9890",
+      "native_routine": "CBasicUnit::HealMe",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: UnitVitals::Heal",
+      "scope": "HP increment and maximum cap only; native event callback separate"
+    },
+    {
+      "va": "0x0047A0A0",
+      "native_routine": "InitialResource",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: Initialize",
+      "scope": "Scalar fields and initial workforce counters only"
+    },
+    {
+      "va": "0x0047A050",
+      "native_routine": "NeedResource",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: CanAfford",
+      "scope": "Read-only availability check; does not deduct resources"
+    },
+    {
+      "va": "0x0047A350",
+      "native_routine": "NeedMetaJoules",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: SpendMetajoules",
+      "scope": "Check available balance, then subtract accepted cost"
+    },
+    {
+      "va": "0x0047A610",
+      "native_routine": "IncreaseMetaJoules",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: IncreaseMetajoules",
+      "scope": "Balance/cap/bypass paths only; scoreboard/statistics side effects incomplete"
+    },
+    {
+      "va": "0x0047A6D0",
+      "native_routine": "IncreaseMaxMetaJoules",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: IncreaseMaximumMetajoules",
+      "scope": "Positive scalar additions only"
+    },
+    {
+      "va": "0x0047A700",
+      "native_routine": "CheckMaxMetaJoules",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: CheckMaximumMetajoules",
+      "scope": "Clamp suppressed by explicit caller/global flags; global state semantics unresolved"
+    },
+    {
+      "va": "0x0047B0A0",
+      "native_routine": "GetAvailableManPower",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: AvailableManpower",
+      "scope": "max(0,total-(nativeCC+nativeC8)); allocation counter lifecycle incomplete"
+    },
+    {
+      "va": "0x0042E850",
+      "native_routine": "GetBeingUsedManPower",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: BeingUsedManpower",
+      "scope": "nativeD0+nativeC8; counter lifecycle incomplete"
+    },
+    {
+      "va": "0x004A8B20",
+      "native_routine": "CBasicUnit::GetPointerCaps",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.h: UnitDefinition::PointerCapabilities",
+      "scope": "Typed uint32 field at parameter+0xD0/instance+0x108; not a guessed unit class enum"
+    },
+    {
+      "va": "0x004A7220",
+      "native_routine": "CBasicGobject::BuildTime",
+      "implementation": "Source/PlasticFatigue/Game/NativeGameData.cpp: BuildDuration",
+      "scope": "Native duration*(1-constructionEnhancer) scalar; caller supplies actual enhancer"
+    },
+    {
+      "va": "0x0047A270",
+      "native_routine": "CPlayerManager::NeedManPower",
+      "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h: AllocateManpower",
+      "scope": "Native capability-mask counter updates and resource state1/3; emits redistribution request rather than pretending priority/power redistribution is implemented"
+    },
+    {
+      "va": "0x004AA090",
+      "native_routine": "CStructure constructor",
+      "implementation": "Source/PlasticFatigue/Game/GameEntity.h: InitializeConstruction",
+      "scope": "New-building HP1/progress0 subset at0x004AA17E; preplaced101 marker; no placement/geometry/complete constructor parity"
+    },
+    {
+      "va": "0x004AAEB0",
+      "native_routine": "CStructure::BuildStructure",
+      "implementation": "Source/PlasticFatigue/Game/ConstructionProgress.h",
+      "scope": "Scalar one-second batching, incremental integer spending, one-MJ fallback, starvation time debt, progress/HP increments, unattended decay and multi-builder loop. Native coroutine scheduling, power/eligibility, negative-progress lifecycle, completion callbacks, networking, builder discovery and visuals incomplete."
+    }
+  ],
+  "native_time_evidence": {
+    "game_time_va": "0x0057A028",
+    "timer_brain_va": "0x00437080",
+    "iat_va": "0x004D20EC",
+    "import": "KERNEL32.dll!GetTickCount",
+    "milliseconds_to_seconds_constant_va": "0x004D28F4",
+    "scale_float32": 0.0010000000474974513,
+    "build_duration_field_offset": 24,
+    "build_time_vtable_slot": 188,
+    "build_time_vtable_target_va": "0x004A7220",
+    "note": "Native time units recovered as seconds; remake fixed30Hz is still infrastructure tuning, not the original frame scheduler"
+  }
+}

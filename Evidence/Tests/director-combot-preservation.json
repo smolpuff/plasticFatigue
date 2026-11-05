@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "unchanged_files": [
+    "Art/Generated/manifest.json",
+    "Art/Source/PipelineMech.blend",
+    "Content/VisualProof/Mech/Arm_L.uasset",
+    "Content/VisualProof/Mech/Arm_R.uasset",
+    "Content/VisualProof/Mech/CombatRocket.uasset",
+    "Content/VisualProof/Mech/Foot_L.uasset",
+    "Content/VisualProof/Mech/Foot_R.uasset",
+    "Content/VisualProof/Mech/Forearm_L.uasset",
+    "Content/VisualProof/Mech/Forearm_R.uasset",
+    "Content/VisualProof/Mech/Pelvis.uasset",
+    "Content/VisualProof/Mech/Rock.uasset",
+    "Content/VisualProof/Mech/Shin_L.uasset",
+    "Content/VisualProof/Mech/Shin_R.uasset",
+    "Content/VisualProof/Mech/Terrain.uasset",
+    "Content/VisualProof/Mech/Thigh_L.uasset",
+    "Content/VisualProof/Mech/Thigh_R.uasset",
+    "Content/VisualProof/Mech/Torso.uasset",
+    "Tools/Art/build_mech.py"
+  ],
+  "baseline": "Last published project fingerprints before detailed remodel"
+}

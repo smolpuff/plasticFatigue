@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-02T21:56:29.056406+00:00",
+  "inner_exe_sha256": "013f683150a9afa13dc15c79ca2a0a0f4be4f09d3cc7da462a691156c14377d2",
+  "identical_runtime_files": 28,
+  "features": [
+    "Content-sized single-line floating labels and thin health bars",
+    "Compact selected-unit health/weapon/target rows",
+    "H toggles friendly health bars independently",
+    "J toggles enemy health bars independently",
+    "Current Combot bars reflect sample torso health; native controllers are not presented as 1 HP Combots",
+    "Normal play writes health-bar preferences to game-user settings; automated suites do not modify those preferences"
+  ],
+  "executed": {
+    "editor": "PASS 15.12s",
+    "package": "PASS 43.27s",
+    "ControlsTest": {
+      "passed": true,
+      "selection": true,
+      "orders": true,
+      "layers": 3,
+      "save_load": true,
+      "batched_modifiers": true,
+      "camera_rotation": true,
+      "world_objects": 7,
+      "same_type_selection": true,
+      "stop_button": true,
+      "scope": "Packaged input handlers and PlayerController event-stack checks; OS mouse orbit delivery separate; native gameplay/art fidelity remains incomplete"
+    },
+    "health_toggles": "PASS independent H/J input, restoration and no new game commands",
+    "CombinedTest": {
+      "passed": true,
+      "shared_clock": true,
+      "sample_combat": true,
+      "parts_physics": true,
+      "navigation": true,
+      "save_load": true,
+      "scope": "Combined development fixture with provisional combat and grid navigation; not native parity, final catalogs or multiplayer qualification"
+    }
+  },
+  "captures_inspected": [
+    "Evidence/Runs/rts-controls/rts_surface.png",
+    "Evidence/Runs/rts-controls/rts_underground.png",
+    "Evidence/Runs/combined-demo/combined_02_combat.png"
+  ],
+  "earlier_failure": "First compact-label candidate had a double_click_selects_visible_same_type assertion failure; final two ControlsTest runs passed. Input code was not changed. Root cause unestablished; earlier log retained as compact-labels-controls-first.log.",
+  "validation_limits": [
+    "Preference persistence implemented, separate close/relaunch persistence test not run",
+    "BuildingTest and WorldTest not rerun for HUD-only changes",
+    "No new native parity, art approval or FPS qualification",
+    "Elevator report remains unresolved; current code rejects Combots underground; reported unit type unconfirmed"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED",
+  "vm": "No VM operations; existing authenticated guest-execution blocker unchanged",
+  "next": "3A.2 construction lifecycle then 3A.3 economy; 3B factory production after those"
+}

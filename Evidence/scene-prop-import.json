@@ -1,0 +1,382 @@
+{
+  "concrete_road_barrier_02": [
+    {
+      "path": "/Game/VisualProof/Environment/concrete_road_barrier_02/concrete_road_barrier_02_2k/StaticMeshes/concrete_road_barrier_02_2k.concrete_road_barrier_02_2k",
+      "origin": [
+        0.65277099609375,
+        -3.2977981567382812,
+        55.31820307672024
+      ],
+      "extent": [
+        78.27046966552734,
+        22.107099533081055,
+        55.597644701600075
+      ],
+      "materials": [
+        "concrete_road_barrier_02"
+      ]
+    }
+  ],
+  "Barrel_01": [
+    {
+      "path": "/Game/VisualProof/Environment/Barrel_01/Barrel_01_2k/StaticMeshes/Barrel_01_2k.Barrel_01_2k",
+      "origin": [
+        -2.86102294921875e-06,
+        1.049041748046875e-05,
+        43.338570952415466
+      ],
+      "extent": [
+        28.15175724029541,
+        28.151761054992676,
+        43.999998688697815
+      ],
+      "materials": [
+        "Barrel_01"
+      ]
+    }
+  ],
+  "overhead_crane": [
+    {
+      "path": "/Game/VisualProof/Environment/overhead_crane/overhead_crane_2k/StaticMeshes/overhead_crane_rails.overhead_crane_rails",
+      "origin": [
+        0.0,
+        104.47659683227539,
+        -40.425987243652344
+      ],
+      "extent": [
+        624.5830078125,
+        200.00002670288086,
+        36.295867919921875
+      ],
+      "materials": [
+        "overhead_crane_trim"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/overhead_crane/overhead_crane_2k/StaticMeshes/overhead_crane_winch.overhead_crane_winch",
+      "origin": [
+        4.919563293457031,
+        -2.2265071868896484,
+        -164.28686904907227
+      ],
+      "extent": [
+        229.07238006591797,
+        61.09560585021973,
+        227.0257225036621
+      ],
+      "materials": [
+        "overhead_crane_trim",
+        "overhead_crane"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/overhead_crane/overhead_crane_2k/StaticMeshes/overhead_crane.overhead_crane",
+      "origin": [
+        0.0,
+        61.14905071258545,
+        -40.36173629760742
+      ],
+      "extent": [
+        610.9367065429688,
+        89.51255512237549,
+        162.3072853088379
+      ],
+      "materials": [
+        "overhead_crane_trim",
+        "overhead_crane"
+      ]
+    }
+  ],
+  "sand_rocks_small_01": [
+    {
+      "path": "/Game/VisualProof/Environment/sand_rocks_small_01/sand_rocks_small_01_2k/StaticMeshes/sand_rocks_small_01_2k.sand_rocks_small_01_2k",
+      "origin": [
+        -16.16901397705078,
+        2.509918212890625,
+        16.30560064315796
+      ],
+      "extent": [
+        231.32964324951172,
+        194.15524291992188,
+        26.744516849517822
+      ],
+      "materials": [
+        "sand_rocks_small_01"
+      ]
+    }
+  ],
+  "grass_medium_01": [
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_small_a_LOD0.grass_medium_01_small_a_LOD0",
+      "origin": [
+        1.2492010593414307,
+        -0.14254069328308105,
+        6.773220971226692
+      ],
+      "extent": [
+        9.242005109786987,
+        8.115652322769165,
+        7.021333739161491
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_large_b_LOD0.grass_medium_01_large_b_LOD0",
+      "origin": [
+        -200.39608001708984,
+        0.4033622741699219,
+        5.90182101726532
+      ],
+      "extent": [
+        14.204872131347656,
+        13.786993980407715,
+        8.463131070137024
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_mid_b_LOD0.grass_medium_01_mid_b_LOD0",
+      "origin": [
+        -78.25603103637695,
+        1.2829551696777344,
+        8.551640629768372
+      ],
+      "extent": [
+        9.38943862915039,
+        10.051429748535156,
+        8.886078715324402
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tall_b_LOD0.grass_medium_01_tall_b_LOD0",
+      "origin": [
+        119.10543823242188,
+        0.7096648216247559,
+        14.093318976461887
+      ],
+      "extent": [
+        7.4974212646484375,
+        6.739483833312988,
+        14.283149681985378
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tall_a_LOD0.grass_medium_01_tall_a_LOD0",
+      "origin": [
+        80.08940124511719,
+        0.47627711296081543,
+        15.569521129131317
+      ],
+      "extent": [
+        8.047821044921875,
+        7.926573991775513,
+        16.127319157123566
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tall_c_LOD0.grass_medium_01_tall_c_LOD0",
+      "origin": [
+        160.98868560791016,
+        1.3515534400939941,
+        11.239648878574371
+      ],
+      "extent": [
+        7.651542663574219,
+        6.4078450202941895,
+        11.81280893087387
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_small_b_LOD0.grass_medium_01_small_b_LOD0",
+      "origin": [
+        39.08226490020752,
+        -0.2896270751953125,
+        4.229135155677795
+      ],
+      "extent": [
+        8.297835350036621,
+        9.494606018066406,
+        4.994763731956482
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_mid_c_LOD0.grass_medium_01_mid_c_LOD0",
+      "origin": [
+        -38.39908790588379,
+        -0.6594181060791016,
+        5.090882897377014
+      ],
+      "extent": [
+        9.616525650024414,
+        10.142773628234863,
+        7.2317832708358765
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_mid_a_LOD0.grass_medium_01_mid_a_LOD0",
+      "origin": [
+        -120.40408325195312,
+        -0.16692876815795898,
+        8.59324026107788
+      ],
+      "extent": [
+        10.78076171875,
+        11.068893909454346,
+        10.88721513748169
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_large_a_LOD0.grass_medium_01_large_a_LOD0",
+      "origin": [
+        -239.4290008544922,
+        0.5570917129516602,
+        6.583984166383743
+      ],
+      "extent": [
+        15.850448608398438,
+        16.327940940856934,
+        7.3344394862651825
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_large_c_LOD0.grass_medium_01_large_c_LOD0",
+      "origin": [
+        -160.58021545410156,
+        -0.7833213806152344,
+        4.969637632369995
+      ],
+      "extent": [
+        13.939559936523438,
+        12.753494262695312,
+        7.117370843887329
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_c_LOD0.grass_medium_01_tiny_c_LOD0",
+      "origin": [
+        240.5984115600586,
+        1.3840820491313934,
+        3.966664582490921
+      ],
+      "extent": [
+        0.8015670776367188,
+        1.4501886665821075,
+        4.119435042142868
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_a_LOD0.grass_medium_01_tiny_a_LOD0",
+      "origin": [
+        201.03732299804688,
+        -1.4122133255004883,
+        5.357236176729202
+      ],
+      "extent": [
+        3.3673858642578125,
+        3.6884379386901855,
+        5.622667044401169
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_b_LOD0.grass_medium_01_tiny_b_LOD0",
+      "origin": [
+        220.7611312866211,
+        -1.6935013430193067,
+        2.780745282769203
+      ],
+      "extent": [
+        1.1784896850585938,
+        1.7199367387220263,
+        3.010423883795738
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_d_LOD0.grass_medium_01_tiny_d_LOD0",
+      "origin": [
+        262.05433654785156,
+        -1.004633903503418,
+        2.1243564188480377
+      ],
+      "extent": [
+        2.1519927978515625,
+        4.429123878479004,
+        2.3913343846797943
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_e_LOD0.grass_medium_01_tiny_e_LOD0",
+      "origin": [
+        281.587890625,
+        1.4735605716705322,
+        2.0101771503686905
+      ],
+      "extent": [
+        4.263275146484375,
+        3.70759654045105,
+        2.472539409995079
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    },
+    {
+      "path": "/Game/VisualProof/Environment/grass_medium_01/grass_medium_01_2k/StaticMeshes/grass_medium_01_tiny_f_LOD0.grass_medium_01_tiny_f_LOD0",
+      "origin": [
+        302.45912170410156,
+        -1.1063727140426636,
+        2.0626514554023743
+      ],
+      "extent": [
+        2.7597808837890625,
+        3.4445072412490845,
+        2.353740394115448
+      ],
+      "materials": [
+        "grass_medium_01"
+      ]
+    }
+  ]
+}

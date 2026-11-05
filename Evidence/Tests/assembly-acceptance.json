@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-03T03:03:29.839291+00:00",
+  "scope": "Partial basic Combot assembly, crew training/selection and actual produced fighter combat; NOT full crew/component parity",
+  "inner_exe_sha256": "c7aabcafefc52f8b077ca6c05985fcbc4cf1953ac7d0a5c82f3c871908dc961e",
+  "matching_runtime_files": 28,
+  "implemented": [
+    "Explicit Cryo Farm crew training queue/cancel, MJ payment, workforce reservation and owned roster",
+    "Bay selects distinct stored right/left arms, legs, torso and owned unused crew; torso/legs minimum with optional arms",
+    "Ordered assembly with cancel/Stop, staffing and blocked-output retention; components consumed once only after real spawn",
+    "Produced Combots use dynamic stable entity/combat mapping beyond four samples, native installed basic component max/current HP and shields, selected-target melee damage",
+    "Move/Stop/explicit attack operate on new units; optional absent arms are hidden rather than spawning fake detached limbs",
+    "Crew returns to roster on unit death provisionally; debug sample reset preserves produced units; native maximum HP used for repairs/bars/cards",
+    "New v12 dynamic fighter/crew/assembly payloads; v11/v10 reads retained"
+  ],
+  "executed": {
+    "new_focused_msvc": "PASS /W4 /WX /fp:strict (~3s): training/cancel/reservation, selection/consume/cancel, optional arms, fifth fighter movement/explicit melee, disallowed invented ranged mode and new record codecs",
+    "packaged_new_flow": {
+      "passed": true,
+      "crew_training_selection": true,
+      "explicit_part_selection_assembly": true,
+      "produced_combot_movement": true,
+      "explicit_melee_combat": true
+    },
+    "runtime_build": "Gameplay-equivalent candidate passed build/cook/stage/archive41.54s and AssemblyTest exit0; genuine configured/produced/combat captures",
+    "final_package": "PASS38.22s after ONLY stat-card maximum-health/unarmed-label text correction; did not repeat the already-proven gameplay flow for this formatting edit",
+    "review": "One independent read-only reviewer limited to new assembly/crew/dynamic fighter paths. Found pre-Spawn spatial pointer lifetime defect; copied layer before Spawn, confirmed fix. No further critical new-code finding. No broad old/save/control/MP sweep."
+  },
+  "captures_inspected": [
+    "Evidence/Runs/assembly/assembly_01_configured.png",
+    "Evidence/Runs/assembly/assembly_03_combat.png"
+  ],
+  "capture_limit": "Captures precede final HUD-only denominator correction; final source/card uses actual component max HP. No new aggregate FPS benchmark or art approval.",
+  "provenance": "Manual PDF31-32 concepts, existing guest-sanitized native component stats; crew costs/3-person reservation/10sec training/8sec assembly and combat timing are INFERRED development values. Basic component model proxies reused.",
+  "remaining": [
+    "Advanced/ranged component fitting/abilities",
+    "Physical crew ejection/escape/pathing and crew upgrades/names/native numerical rules",
+    "Exact native assembly/delivery/crew state machine, movement/attack timing and faction tree",
+    "Development combat capacity128 including sample/dead slots is not a recovered original unit limit; production scale still unfinished",
+    "Remaining building/vehicle/AI/map/mission/MP/art/audio content"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; real runtime captures only, no fresh aggregate benchmark/final art approval",
+  "vm": "Deferred; untouched",
+  "next": "Integrate native ranged component weapons/abilities into produced Combots, then continue remaining building/unit functions; limit checks to new/directly affected paths"
+}

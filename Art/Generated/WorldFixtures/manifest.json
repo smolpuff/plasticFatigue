@@ -1,0 +1,104 @@
+{
+  "schema": "pf.fixture-art.v1",
+  "author": "Newly authored project geometry",
+  "status": "Development world representations, not final native production art",
+  "license": "Project-authored; no original-game payload used",
+  "entities": [
+    {
+      "name": "HoverTruck",
+      "bounds_cm": [
+        [
+          -190.0,
+          -155.5,
+          28.0
+        ],
+        [
+          190.0,
+          155.5,
+          257.5
+        ]
+      ],
+      "triangles": 28904
+    },
+    {
+      "name": "HoverJet",
+      "bounds_cm": [
+        [
+          -240.0,
+          -342.936,
+          50.0
+        ],
+        [
+          254.5,
+          342.936,
+          235.5
+        ]
+      ],
+      "triangles": 16676
+    },
+    {
+      "name": "CryoFarm",
+      "bounds_cm": [
+        [
+          -352.5,
+          -262.5,
+          0.0
+        ],
+        [
+          352.5,
+          262.5,
+          460.0
+        ]
+      ],
+      "triangles": 62040
+    },
+    {
+      "name": "DrillTruck",
+      "bounds_cm": [
+        [
+          -190.0,
+          -155.5,
+          28.0
+        ],
+        [
+          316.5,
+          155.5,
+          257.5
+        ]
+      ],
+      "triangles": 44992
+    },
+    {
+      "name": "Elevator",
+      "bounds_cm": [
+        [
+          -350.0,
+          -350.0,
+          0.0
+        ],
+        [
+          350.0,
+          350.0,
+          765.0
+        ]
+      ],
+      "triangles": 15224
+    },
+    {
+      "name": "Outpost",
+      "bounds_cm": [
+        [
+          -370.0,
+          -360.0,
+          5.0
+        ],
+        [
+          370.0,
+          360.0,
+          250.0
+        ]
+      ],
+      "triangles": 25276
+    }
+  ]
+}

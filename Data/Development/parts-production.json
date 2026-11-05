@@ -1,0 +1,1043 @@
+{
+  "scope": "Native part bindings for real manufacture/cargo/research, not complete abilities or original faction unlock tree",
+  "native_binding_evidence": "VERIFIED_BINARY",
+  "development_unlocks": "INFERRED development start: basic hand/legs/torso, energy blaster/homing missile/Gatling arms and Recon Torso/Legs for own decoded slot. Foreign variants require explicit research; no automatic production/tasks. Not native faction tech availability.",
+  "parts": [
+    {
+      "native_class": "CPowerPulseLegs",
+      "native_key": 70345383,
+      "parameter_binding": {
+        "symbol": "PowerPulseLegs_UnitParams",
+        "key": 235094173,
+        "initializer_va": 4827520
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Power Pulse Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CArmorTorso",
+      "native_key": 616167168,
+      "parameter_binding": {
+        "symbol": "ArmorTorso_UnitParams",
+        "key": 3213470832,
+        "initializer_va": 4832320
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Armor Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CTracerFireTorso",
+      "native_key": 635316365,
+      "parameter_binding": {
+        "symbol": "TracerFireTorso_UnitParams",
+        "key": 3891559524,
+        "initializer_va": 4836752
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Tracer Fire Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CAlienGenericArm",
+      "native_key": 681260839,
+      "parameter_binding": {
+        "symbol": "AlienGenericArm_UnitParams",
+        "key": 763565908,
+        "initializer_va": 4824032
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Alien Generic Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CFlakTorso",
+      "native_key": 746207239,
+      "parameter_binding": {
+        "symbol": "FlakTorso_UnitParams",
+        "key": 2526847775,
+        "initializer_va": 4831984
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Flak Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CJumpJetLegs",
+      "native_key": 777151805,
+      "parameter_binding": {
+        "symbol": "JumpJetLegs_UnitParams",
+        "key": 53984772,
+        "initializer_va": 4829728
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Jump Jet Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CLaserLegs",
+      "native_key": 937078596,
+      "parameter_binding": {
+        "symbol": "LaserLegs_UnitParams",
+        "key": 1060430064,
+        "initializer_va": 4830960
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Laser Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CDrunkMissileLegs",
+      "native_key": 943406337,
+      "parameter_binding": {
+        "symbol": "DrunkMissileLegs_UnitParams",
+        "key": 2644344484,
+        "initializer_va": 4829440
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Drunk Missile Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CGRPCammoTorso",
+      "native_key": 1033417294,
+      "parameter_binding": {
+        "symbol": "GRPCammoTorso_UnitParams",
+        "key": 1804598644,
+        "initializer_va": 4833840
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "GRPCammo Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CHomingMissilesArm",
+      "native_key": 1035701127,
+      "parameter_binding": {
+        "symbol": "HomingMissilesArm_UnitParams",
+        "key": 44234340,
+        "initializer_va": 4825376
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Homing Missiles Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CReconTorso",
+      "native_key": 1092563585,
+      "parameter_binding": {
+        "symbol": "ReconTorso_UnitParams",
+        "key": 2563102323,
+        "initializer_va": 4836080
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Recon Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ],
+      "implementation": "LOCAL_RECON_FUNCTIONS_PACKAGED_PASS_ORIGINAL_PARITY_UNVERIFIED",
+      "ability_evidence": {
+        "tag": "DOCUMENTED_MANUAL",
+        "pdf_pages": [
+          37,
+          39
+        ]
+      },
+      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art."
+    },
+    {
+      "native_class": "CHTHupgradeLegs",
+      "native_key": 1111840787,
+      "parameter_binding": {
+        "symbol": "HTHupgradeLegs_UnitParams",
+        "key": 3694986974,
+        "initializer_va": 4828672
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "HTHupgrade Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CAxeArm",
+      "native_key": 1232919541,
+      "parameter_binding": {
+        "symbol": "AxeArm_UnitParams",
+        "key": 1327898227,
+        "initializer_va": 4824512
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Axe Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CCarpetBombArm",
+      "native_key": 1261177078,
+      "parameter_binding": {
+        "symbol": "CarpetBombArm_UnitParams",
+        "key": 1755607236,
+        "initializer_va": 4824704
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Carpet Bomb Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CLongMissileArm",
+      "native_key": 1302429093,
+      "parameter_binding": {
+        "symbol": "LongMissileArm_UnitParams",
+        "key": 2089662657,
+        "initializer_va": 4825712
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Long Missile Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CSelfRepairTorso",
+      "native_key": 1405631137,
+      "parameter_binding": {
+        "symbol": "SelfRepairTorso_UnitParams",
+        "key": 4258042701,
+        "initializer_va": 4836512
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Self Repair Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CPowerShieldLegs",
+      "native_key": 1564625048,
+      "parameter_binding": {
+        "symbol": "PowerShieldLegs_UnitParams",
+        "key": 3131452306,
+        "initializer_va": 4828512
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Power Shield Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CJetPackTorso",
+      "native_key": 1652238399,
+      "parameter_binding": {
+        "symbol": "JetPackTorso_UnitParams",
+        "key": 1719296223,
+        "initializer_va": 4834848
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Jet Pack Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CPowerGunLegs",
+      "native_key": 1671470348,
+      "parameter_binding": {
+        "symbol": "PowerGunLegs_UnitParams",
+        "key": 3855995589,
+        "initializer_va": 4831056
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Power Gun Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CLaserSwordArm",
+      "native_key": 1791482146,
+      "parameter_binding": {
+        "symbol": "LaserSwordArm_UnitParams",
+        "key": 3931009652,
+        "initializer_va": 4825568
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Laser Sword Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CEnergyBlasterArm",
+      "native_key": 1980331543,
+      "parameter_binding": {
+        "symbol": "EnergyBlasterArm_UnitParams",
+        "key": 2169812208,
+        "initializer_va": 4824896
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Energy Blaster Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CBasicHandArm",
+      "native_key": 2001478988,
+      "parameter_binding": {
+        "symbol": "BasicHandArm_UnitParams",
+        "key": 2320453065,
+        "initializer_va": 4824608
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Basic Hand Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CHammerHandArm",
+      "native_key": 2036703157,
+      "parameter_binding": {
+        "symbol": "HammerHandArm_UnitParams",
+        "key": 2980085222,
+        "initializer_va": 4825280
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Hammer Hand Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CGattlingGunArm",
+      "native_key": 2057506770,
+      "parameter_binding": {
+        "symbol": "GattlingGunArm_UnitParams",
+        "key": 4174829814,
+        "initializer_va": 4825184
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Gattling Gun Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CHowitzerTorso",
+      "native_key": 2067282418,
+      "parameter_binding": {
+        "symbol": "HowitzerTorso_UnitParams",
+        "key": 732801600,
+        "initializer_va": 4834752
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Howitzer Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CAlienGenericLegs",
+      "native_key": 2109901688,
+      "parameter_binding": {
+        "symbol": "AlienGenericLegs_UnitParams",
+        "key": 3224522980,
+        "initializer_va": 4826352
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Alien Generic Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CMultiClawArm",
+      "native_key": 2138588795,
+      "parameter_binding": {
+        "symbol": "MultiClawArm_UnitParams",
+        "key": 301344334,
+        "initializer_va": 4823744
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Multi Claw Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CKatanaSwordArm",
+      "native_key": 2142168350,
+      "parameter_binding": {
+        "symbol": "KatanaSwordArm_UnitParams",
+        "key": 3389657802,
+        "initializer_va": 4825472
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Katana Sword Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CForceFieldTorso",
+      "native_key": 2264780345,
+      "parameter_binding": {
+        "symbol": "ForceFieldTorso_UnitParams",
+        "key": 2917421658,
+        "initializer_va": 4833664
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Force Field Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CSteadyLegs",
+      "native_key": 2327677883,
+      "parameter_binding": {
+        "symbol": "SteadyLegs_UnitParams",
+        "key": 3447559187,
+        "initializer_va": 4831600
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Steady Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CProtoBlastArm",
+      "native_key": 2353530413,
+      "parameter_binding": {
+        "symbol": "ProtoBlastArm_UnitParams",
+        "key": 738177294,
+        "initializer_va": 4823840
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Proto Blast Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CHighSpeedLegs",
+      "native_key": 2362602719,
+      "parameter_binding": {
+        "symbol": "HighSpeedLegs_UnitParams",
+        "key": 1465381542,
+        "initializer_va": 4829536
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "High Speed Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CDrunkMissileTorso",
+      "native_key": 2415012574,
+      "parameter_binding": {
+        "symbol": "DrunkMissileTorso_UnitParams",
+        "key": 2703823020,
+        "initializer_va": 4832416
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Drunk Missile Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CElectroGripArm",
+      "native_key": 2483762009,
+      "parameter_binding": {
+        "symbol": "ElectroGripArm_UnitParams",
+        "key": 402595644,
+        "initializer_va": 4824800
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Electro Grip Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CPlasmaCannonArm",
+      "native_key": 2490871685,
+      "parameter_binding": {
+        "symbol": "PlasmaCannonArm_UnitParams",
+        "key": 196439511,
+        "initializer_va": 4825904
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Plasma Cannon Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CBlastPulseLegs",
+      "native_key": 2522857595,
+      "parameter_binding": {
+        "symbol": "BlastPulseLegs_UnitParams",
+        "key": 1609501111,
+        "initializer_va": 4826544
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Blast Pulse Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CEMPTorso",
+      "native_key": 2524602568,
+      "parameter_binding": {
+        "symbol": "EMPTorso_UnitParams",
+        "key": 3348781392,
+        "initializer_va": 4832608
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "EMPTorso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CBasicTorso",
+      "native_key": 2561209770,
+      "parameter_binding": {
+        "symbol": "BasicTorso_UnitParams",
+        "key": 2454457179,
+        "initializer_va": 4831696
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Basic Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CArmorLegs",
+      "native_key": 2732309038,
+      "parameter_binding": {
+        "symbol": "ArmorLegs_UnitParams",
+        "key": 1020512822,
+        "initializer_va": 4829344
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Armor Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CAlienGenericTorso",
+      "native_key": 2792233712,
+      "parameter_binding": {
+        "symbol": "AlienGenericTorso_UnitParams",
+        "key": 3618176530,
+        "initializer_va": 4832080
+      },
+      "role": "torso",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Alien Generic Torso",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CReconLegs",
+      "native_key": 3033005430,
+      "parameter_binding": {
+        "symbol": "ReconLegs_UnitParams",
+        "key": 1927832391,
+        "initializer_va": 4831152
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Recon Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ],
+      "implementation": "LOCAL_RECON_FUNCTIONS_PACKAGED_PASS_ORIGINAL_PARITY_UNVERIFIED",
+      "ability_evidence": {
+        "tag": "DOCUMENTED_MANUAL",
+        "pdf_pages": [
+          37,
+          39
+        ]
+      },
+      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art."
+    },
+    {
+      "native_class": "CArmorFistArm",
+      "native_key": 3115274638,
+      "parameter_binding": {
+        "symbol": "ArmorFistArm_UnitParams",
+        "key": 3770619313,
+        "initializer_va": 4824224
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Armor Fist Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CEnergyShieldArm",
+      "native_key": 3150247982,
+      "parameter_binding": {
+        "symbol": "EnergyShieldArm_UnitParams",
+        "key": 3550363976,
+        "initializer_va": 4824992
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Energy Shield Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CHighStrengthLegs",
+      "native_key": 3283394307,
+      "parameter_binding": {
+        "symbol": "HighStrengthLegs_UnitParams",
+        "key": 1941035531,
+        "initializer_va": 4829632
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "High Strength Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CSonarLegs",
+      "native_key": 3434188750,
+      "parameter_binding": {
+        "symbol": "SonarLegs_UnitParams",
+        "key": 2568001886,
+        "initializer_va": 4828768
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Sonar Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CShieldArm",
+      "native_key": 3505021238,
+      "parameter_binding": {
+        "symbol": "ShieldArm_UnitParams",
+        "key": 1479072122,
+        "initializer_va": 4826160
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Shield Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CBasicLegs",
+      "native_key": 3579447967,
+      "parameter_binding": {
+        "symbol": "BasicLegs_UnitParams",
+        "key": 4221267145,
+        "initializer_va": 4826448
+      },
+      "role": "legs",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Basic Legs",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CBladeFistArm",
+      "native_key": 3701877458,
+      "parameter_binding": {
+        "symbol": "BladeFistArm_UnitParams",
+        "key": 2820291769,
+        "initializer_va": 4824128
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Blade Fist Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CRotaryBladeArm",
+      "native_key": 3757585979,
+      "parameter_binding": {
+        "symbol": "RotaryBladeArm_UnitParams",
+        "key": 585292389,
+        "initializer_va": 4826000
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Rotary Blade Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CPowerFistArm",
+      "native_key": 4006797934,
+      "parameter_binding": {
+        "symbol": "PowerFistArm_UnitParams",
+        "key": 4232337521,
+        "initializer_va": 4824368
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Power Fist Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "native_class": "CSniperLaserArm",
+      "native_key": 4016335721,
+      "parameter_binding": {
+        "symbol": "SniperLaserArm_UnitParams",
+        "key": 3887485231,
+        "initializer_va": 4826256
+      },
+      "role": "arm",
+      "role_evidence": "INFERRED_SUFFIX",
+      "name": "Sniper Laser Arm",
+      "decoded_slots": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "research_tuning": "INFERRED: native component cost and build duration reused for research; original research formulas unknown",
+  "cargo_policy": "INFERRED one component per truck; explicit pickup/delivery/drop, capture on pickup; dead carrier/bay drops cargo; research retains sample",
+  "assembly_status": "PARTIAL: basic torso/legs/hand plus three ranged arm classes fit real produced Combots; remaining component abilities and physical crew behavior incomplete",
+  "crew_assembly_development_tuning": {
+    "evidence": "INFERRED",
+    "crew_cost_mj": 100,
+    "crew_training_seconds": 10,
+    "people_reserved_per_crew": 3,
+    "assembly_seconds": 8,
+    "dynamic_fighter_capacity_including_samples": 128,
+    "crew_scope": "Explicit training/selection and workforce reservation; roster return on death is provisional, physical ejection/escape and upgrades not implemented",
+    "assembly_supported_parts": [
+      "CBasicHandArm",
+      "CBasicLegs",
+      "CBasicTorso",
+      "CEnergyBlasterArm",
+      "CHomingMissilesArm",
+      "CGattlingGunArm"
+    ],
+    "combat_scope": "Installed native component HP/shields and named projectile damage channels; energy bolt/homing missile/ballistic tracer, explicit arm selection and selected-arm melee. Arm/projectile binding, attack scheduling, range, velocity and original special effects/abilities remain unverified."
+  },
+  "ranged_profiles": [
+    {
+      "arm": "CEnergyBlasterArm",
+      "projectile_parameter": "EnergyBlast_UnitParams",
+      "kind": "energy",
+      "mechanical_slot0": 5,
+      "energy_slot0": 30,
+      "cooldown_ticks": 15,
+      "speed_cm_per_tick": 150,
+      "range_cm": 3300
+    },
+    {
+      "arm": "CHomingMissilesArm",
+      "projectile_parameter": "HomingMissile_UnitParams",
+      "kind": "homing",
+      "mechanical_slot0": 7,
+      "energy_slot0": 33,
+      "cooldown_ticks": 65,
+      "speed_cm_per_tick": 95,
+      "range_cm": 4500
+    },
+    {
+      "arm": "CGattlingGunArm",
+      "projectile_parameter": "GattlingBullet_UnitParams",
+      "kind": "ballistic",
+      "mechanical_slot0": 31,
+      "energy_slot0": 5,
+      "cooldown_ticks": 6,
+      "speed_cm_per_tick": 220,
+      "range_cm": 3000
+    }
+  ],
+  "ranged_evidence": {
+    "damage_channels": "VERIFIED_RESOURCE: existing guest-sanitized decoded parameter records; each installed component uses its own decoded slot",
+    "arm_to_projectile_binding": "INFERRED_NAME_MATCH, not binary-xref/runtime-verified in original",
+    "cadence_range_speed": "INFERRED development tuning, not native build-time field reused as firing delay",
+    "behavior": "Shared arm-switch cooldown retained; launch-time damage/type survive switching/arm loss/Stop; selected-arm melee uses its own channels; original AI/aim/AOE/sever algorithms remain incomplete",
+    "stop_reload": "Produced units stop firing but cooldown advances with the authoritative clock; an already-launched projectile continues"
+  },
+  "battlefield_salvage": {
+    "status": "IMPLEMENTED_LOCAL_PACKAGED_FLOW_PASS_NATIVE_PARITY_PARTIAL",
+    "manual": "DOCUMENTED_MANUAL PDF32-33/printed30-31: salvage use, Hover Truck bay delivery, research unlocks reproduction for mission",
+    "native_provenance": "Assembled units preserve installed Recipe.Type/Slot; component retains SourceUnit/SourcePart while loose/carried/stored; reassembly preserves Recipe and condition",
+    "sample_mapping": "INFERRED loadout mapping only for four original development sample fighters; not recovered original loadouts",
+    "survival_policy": "INFERRED: live-torso sever events for arms/legs produce quarter-native-maximum health salvage; fatal torso collapse produces none; exact sever/destruction/survival algorithm UNKNOWN",
+    "pickup_policy": "Explicit player pickup/delivery only; no automatic friendly scavenging or research",
+    "reuse": "Captured supported component can be assembled before research; research is for manufacturing further copies",
+    "rendering": "Existing physical fragment shown for two simulation seconds, then hidden in favor of authoritative pickup/cargo actor; native variant-specific models remain incomplete",
+    "payload": "v15 adds component SourceUnit/SourcePart; earlier v14 and older readers retained",
+    "limits": [
+      "Only supported component weapons/abilities can currently assemble",
+      "Torso wreck recovery and original damage/sever algorithms unfinished",
+      "Final native per-variant models/animations/audio unfinished"
+    ]
+  },
+  "faction_visual_profiles": {
+    "catalog": "Data/Development/faction-combots.json",
+    "state": "v17 per-component art profile, retained on severed salvage and mixed assembly; native parameter slots unchanged",
+    "initial_layout": "Three additional prebuilt controllable native-backed development units; no friendly movement/production/attack tasks seeded",
+    "limits": "Manufactured component/faction appearance mapping and all true faction-specific stats/abilities remain unfinished; these are explicitly visual placeholders"
+  },
+  "captured_parts_and_refitting": {
+    "status": "LOCAL_PACKAGED_ACCEPTANCE_PASS_ORIGINAL_PARITY_UNVERIFIED",
+    "manual_evidence": {
+      "tag": "DOCUMENTED_MANUAL",
+      "pdf_pages": [
+        32,
+        33
+      ],
+      "rules": [
+        "Hover Truck delivers found parts to Combot Assembly Bay inventory.",
+        "Captured parts can be used without research.",
+        "Unfamiliar parts must be analyzed to manufacture more copies."
+      ]
+    },
+    "local_flow": [
+      "Battlefield arms: Combot ejects unwanted arm, then RMB dropped arm to fit an empty socket directly; truck/bay not required.",
+      "Select truck; RMB loose part, then RMB friendly Assembly Bay to deliver.",
+      "Select existing Combot; RMB friendly Assembly Bay to return for refit.",
+      "Choose right arm/left arm/legs/torso, then stored component. Replaced surviving component returns to bay storage with condition/origin profile.",
+      "Research Facility lists unfamiliar delivered or installed samples. Research unlocks the exact native class/variant for manufacture.",
+      "Known recipes need no research. Reproduced captured recipes retain learned art profile."
+    ],
+    "equipment_coverage": "All 51 registered native part types across three decoded variants can fit and use native vitals/shields and available melee/weapon bindings. Unknown special abilities remain pending and marked with * in refit UI. This is not full component behavioral parity.",
+    "inferred_policies": [
+      "Assembly-bay docking/refit reach 900cm and immediate explicit fitting",
+      "Installed-sample research at a staffed friendly Assembly Bay, without consuming that part",
+      "Legacy development sample conversion uses prior inferred loadout mapping, preserves proportional condition and existing crew without new worker allocation",
+      "Replaced current sever-link is retired; native recipe, component ID, location, condition and art remain intact",
+      "Exact original refit timing, prerequisites, research policies and native faction-slot mapping remain unverified"
+    ]
+  },
+  "battlefield_arm_recovery": {
+    "status": "IMPLEMENTED_LOCAL_PACKAGED_PASS_NATIVE_PARITY_UNVERIFIED",
+    "rule": "Eject an unwanted arm, then right-click a dropped arm with the Combot to approach and fit it into an empty arm socket on the battlefield. No truck, Assembly Bay or prior research required. Arms only; no inferred battlefield torso/leg swapping.",
+    "source_evidence": [
+      {
+        "tag": "THIRD_PARTY",
+        "kind": "Contemporary original-game review dated 2000-04-01",
+        "url": "https://www.gamestar.de/artikel/metal-fatigue,1330089,seite3.html",
+        "finding": "Describes ejecting an arm on the battlefield to take a better arm and bringing recovered parts home for research as an alternative."
+      },
+      {
+        "tag": "THIRD_PARTY",
+        "kind": "Publisher-supplied developer interview, June1999",
+        "url": "https://www.combatsim.com/htm/june99/metal2.htm",
+        "finding": "Amputated parts may be picked up and used, or researched for production."
+      },
+      {
+        "tag": "THIRD_PARTY",
+        "kind": "Community description of actual controls; corroboration, not native-binary proof",
+        "url": "https://metalfatigue.fandom.com/wiki/Combot",
+        "finding": "Eject Left/Right Arm buttons; after ejecting, RMB a ground arm to fit it."
+      }
+    ],
+    "manual_scope_correction": "PDF29/32-33 documents Hover Truck recovery and Assembly Bay storage/research. That route is not an exclusive prerequisite for direct Combot arm recovery. The previous bay-only interpretation was incorrect.",
+    "implemented_boundaries": [
+      "Explicit left/right eject preserves surviving component condition",
+      "RMB chooses the unique empty arm slot; if both are empty, player chooses the socket explicitly",
+      "Loose arms from any owner/native variant can be fitted; carried/stored parts cannot be stolen",
+      "Stop/replacement/transit/death/layer/contested-claim guards; pending recovery persists in v20 snapshots",
+      "Recovered native weapon fires using its actual recipe/variant; no automatic attack after fitting",
+      "Truck collection/storage remains available; unfamiliar installed samples must return to a staffed friendly bay for analysis"
+    ],
+    "unverified": [
+      "450cm contact distance and approach scheduling",
+      "Exact original native eject animation/timing, damaged-part condition/sever survival and slot precedence",
+      "No new guest runtime/binary comparison; VM work remains deferred"
+    ]
+  }
+}

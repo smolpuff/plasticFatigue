@@ -1,0 +1,95 @@
+{
+  "recorded_utc": "2026-11-03T08:58:56.974863+00:00",
+  "status": "IMPLEMENTED_FUNCTIONAL_VISUAL_PLACEHOLDERS_NATIVE_PARITY_PARTIAL",
+  "inner_exe_sha256": "d017c7f2c9fe644e12650ac04a664e66a3c274a9852d9b972b173d0d9713a962",
+  "features": [
+    "Three additional RimTech/MilAgro/Neuropa-inspired humanoid kits, 12 compatible jointed mesh pieces each; original samples retained",
+    "Distinct contoured chest/shoulder armor, heads/necks, foot/leg detail and weapon geometry",
+    "Existing AProofMech camera/pose/exploded/physics/selection/collision rendering; same authoritative movement/combat",
+    "Existing supported native energy/basic/Gatling component rules; dedicated original hammer/sniper/rotary abilities not claimed",
+    "Shared native Combot initializer factored from ordinary assembly; additional units are prebuilt development starts, not autonomous production",
+    "Per-component art profiles follow severed salvage into mixed assembly; new v17 payload with older readers",
+    "Cargo actor visual cache cleared on successful load, profile colors retained on cargo",
+    "No original model, installer, binary or runtime asset fetched or executed; no VM operation"
+  ],
+  "art": {
+    "editable_sources": [
+      "Art/Source/Combot_RimTech.blend",
+      "Art/Source/Combot_MilAgro.blend",
+      "Art/Source/Combot_Neuropa.blend"
+    ],
+    "pipeline": [
+      "Tools/Art/build_faction_combots.py",
+      "Tools/Unreal/import_faction_combots.py"
+    ],
+    "source_triangles": {
+      "RimTech": 508244,
+      "MilAgro": 520464,
+      "Neuropa": 528852
+    },
+    "meshes": 36,
+    "lods_per_mesh": 4,
+    "nanite": true,
+    "original_preservation": "Evidence/Tests/faction-original-preservation.json:18 original assets/pipeline source files hash-identical to preceding build inputs",
+    "research": "Data/Development/faction-combots.json; official gameplay screenshot/manual and qualified community reference sheets; exact original silhouettes unverified, especially Neuropa"
+  },
+  "checks": {
+    "strict_cpp": "PASS Tools/test-faction-models.ps1 (~2.1s): original retained, three native-backed profiles idle until orders, each ranged weapon fires, captured profile retained into mixed assembly and new art payload",
+    "import": "PASS36 meshes, existing cm pivot/bounds convention, LODs/Nanite; final one-forearm correction imported using exact-source hash cache",
+    "package": "PASS41.08s final UAT build/cook/stage/archive; material compilation gate passed",
+    "editor": "PASS24.39s; no user editor running, fresh project module built",
+    "runtime": {
+      "passed": true,
+      "three_additional_articulated_profiles": true,
+      "original_mech_preserved": true,
+      "strategic_and_close_runtime_views": true,
+      "exploded_and_physics_detachment": true,
+      "milagro_real_combat": true,
+      "neuropa_player_movement": true
+    },
+    "captures_inspected": [
+      "factions_01_lineup.png",
+      "factions_02_rimtech.png",
+      "factions_03_milagro.png",
+      "factions_04_neuropa.png"
+    ],
+    "scope": "Only new/directly affected source/assets/runtime. No old save UI, base, controls, MP or full-game sweep",
+    "review": [
+      "One scoped source reviewer found cargo actor mesh retained across style-changing load; actor cache reset fixed",
+      "One independent visual reviewer accepted bounded humanoid-placeholder appearance; caught lineup omission and stray rotor teeth, both fixed and revised images confirmed"
+    ]
+  },
+  "iterations": [
+    "Fixed Unreal Python nanite property access and duplicate Blender material suffix normalization",
+    "Refined inherited box-like torso/pauldron pieces into contoured faceted armor after inspecting first runtime images",
+    "Initial runtime timed out before combat approach finished; exact route failure not isolated. New samples are placed on separated visible tactical sites near the existing target",
+    "Second runtime showed real combat but its chosen test move stalled; exact earlier route failure not isolated. Selecting a destination clear of static terrain and dynamic footprints passed in the final run",
+    "Neuropa floating rotary teeth rotated around world origin; corrected to rotate about own centers and reimported that mesh only",
+    "Lineup camera now fits all three-unit bounds; final new runtime flow PASS, retained prior logs"
+  ],
+  "visual_gate": "IN PROGRESS / PARTIAL DIRECTION ACCEPTED; functional-placeholder visual review only, genuine UE captures; not final premium art approval or native model fidelity; no new aggregate stress benchmark",
+  "phase3b": {
+    "status": "IN_PROGRESS_NOT_READY_TO_CLOSE",
+    "building_catalog": {
+      "partial_functions": 17,
+      "not_implemented": 8,
+      "native_parity_complete": 0
+    },
+    "working_verticals": [
+      "supported factory/hangar production and repair",
+      "parts inventory/cargo/salvage/research",
+      "selected crew/component Combot assembly and three ranged weapon bindings",
+      "paired elevator construction/travel",
+      "AIL workforce and captured Hedoth modifiers"
+    ],
+    "remaining": [
+      "recon/imaging/fog/visibility",
+      "walls/turrets/rail/PDS",
+      "remaining unit/component/crew roles and dedicated abilities",
+      "native technology unlock tree and exact original algorithms",
+      "true faction/native-part appearance/balance mappings"
+    ]
+  },
+  "vm": "Deferred and untouched; no new original evidence/authorization attempt",
+  "next": "Resume3B recon/imaging/visibility vertical"
+}

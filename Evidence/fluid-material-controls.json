@@ -1,0 +1,154 @@
+[
+  {
+    "path": "/NiagaraFluids/Materials/Grid3D/Instances/MI_HeterogeneousVolumes_GasExplosionCine.MI_HeterogeneousVolumes_GasExplosionCine",
+    "scalar": {
+      "Albedo": 1.0,
+      "ConstantExtinction": 0.0,
+      "DensityGain": 1.0,
+      "DensityOffset": 0.0,
+      "TemperatureOpacityGain": 1.0,
+      "TemperatureGain": 1.0,
+      "TemperatureOffset": 0.0,
+      "TemperatureRange": 0.0,
+      "UseBlackbodyCurve": 1.0,
+      "UseColorTexture": 0.0,
+      "UseDensityCurve": 0.0,
+      "DensityRange": 0.0,
+      "AlbedoGain": 1.0,
+      "EmissionGain": 1.0,
+      "UseTemperatureCurve": 1.0,
+      "UseTemperatureOpacity'Curve": 0.0
+    },
+    "vector": {
+      "WorldGridExtents": "<Struct 'LinearColor' (0x0000017F63EE95A0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal0": "<Struct 'LinearColor' (0x0000017F63EE95E0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal1": "<Struct 'LinearColor' (0x0000017F63EE9620) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal2": "<Struct 'LinearColor' (0x0000017F63EE9660) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal3": "<Struct 'LinearColor' (0x0000017F63EE96A0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+    }
+  },
+  {
+    "path": "/NiagaraFluids/Materials/Grid3D/Instances/MI_HeterogeneousVolumes_Basic.MI_HeterogeneousVolumes_Basic",
+    "scalar": {
+      "Albedo": 1.0,
+      "ConstantExtinction": 0.0,
+      "DensityGain": 1.0,
+      "DensityOffset": 0.0,
+      "TemperatureOpacityGain": 1.0,
+      "TemperatureGain": 1.0,
+      "TemperatureOffset": 0.0,
+      "TemperatureRange": 1.0,
+      "UseBlackbodyCurve": 1.0,
+      "UseColorTexture": 0.0,
+      "UseDensityCurve": 0.0,
+      "DensityRange": 1.0,
+      "AlbedoGain": 1.0,
+      "EmissionGain": 1.0,
+      "UseTemperatureCurve": 0.0,
+      "UseTemperatureOpacity'Curve": 0.0
+    },
+    "vector": {
+      "WorldGridExtents": "<Struct 'LinearColor' (0x0000017F63EE9920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal0": "<Struct 'LinearColor' (0x0000017F63EE9960) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal1": "<Struct 'LinearColor' (0x0000017F63EE99A0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal2": "<Struct 'LinearColor' (0x0000017F63EE99E0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal3": "<Struct 'LinearColor' (0x0000017F63EE9A20) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+    }
+  },
+  {
+    "path": "/NiagaraFluids/Materials/Grid3D/Instances/MI_3DGas_Base.MI_3DGas_Base",
+    "scalar": {
+      "Albedo": 1.0,
+      "ConstantExtinction": 0.0,
+      "DensityGain": 1.0,
+      "DensityOffset": 0.0,
+      "FireOpacityGain": 1.0,
+      "TemperatureOffset": 0.0,
+      "TemperatureRange": 1.0,
+      "DensityRange": 0.0,
+      "FireGain": 1.0,
+      "ScatterMaskPosition": 0.30000001192092896,
+      "ScatterMaskWidth": 0.30000001192092896,
+      "ScatterMaskContribution": 0.8999999761581421
+    },
+    "vector": {
+      "WorldGridExtents": "<Struct 'LinearColor' (0x0000017F63EE9C60) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal0": "<Struct 'LinearColor' (0x0000017F63EE9CA0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal1": "<Struct 'LinearColor' (0x0000017F63EE9CE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal2": "<Struct 'LinearColor' (0x0000017F63EE9D20) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal3": "<Struct 'LinearColor' (0x0000017F63EE9D60) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "Smoke Color": "<Struct 'LinearColor' (0x0000017F63EE9DA0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 0.000000}>",
+      "LocalPivot": "<Struct 'LinearColor' (0x0000017F63EE9DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "Fire Color": "<Struct 'LinearColor' (0x0000017F63EE9E20) {r: 1.000000, g: 1.000000, b: 1.000000, a: 0.000000}>"
+    }
+  },
+  {
+    "path": "/NiagaraFluids/Materials/Grid3D/Instances/MI_RayMarch_Fire_Ramps.MI_RayMarch_Fire_Ramps",
+    "scalar": {
+      "TemperatureOffset": 0.0,
+      "TemperatureRange": 1.0,
+      "DensityOffset": 0.0,
+      "DensityRange": 1.0,
+      "DensityGain": 1.0,
+      "Step Size Mult": 1.0,
+      "Snap Ray to Plane Interval": 1.0,
+      "Voxel Size": 8.0,
+      "RandomRayStartOffset": 1.0,
+      "TraceDistance": 1.0,
+      "Albedo": 1.0,
+      "ConstantExtinction": 0.0,
+      "TexBlend": 0.0,
+      "TexScale": 0.20000000298023224,
+      "TexFit_0": 0.10000000149011612,
+      "TexFit_1": 0.8999999761581421,
+      "TemperatureGain": 1.0,
+      "FireOpacityGain": 1.0,
+      "UseBlackbodyCurve": 1.0,
+      "DebugTexture": 0.0,
+      "TextureSmoke": 1.0,
+      "TextureFire": 0.0,
+      "TextureSmokeColor": 0.0,
+      "TextureFireColor": 0.0,
+      "UseDensityCurve": 0.0,
+      "UseColorTexture": 0.0,
+      "UseTemperatureCurve": 1.0
+    },
+    "vector": {
+      "SunColor": "<Struct 'LinearColor' (0x0000017F63EEA3A0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+      "FillColor": "<Struct 'LinearColor' (0x0000017F63EEA3E0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+      "WorldToLocal0": "<Struct 'LinearColor' (0x0000017F63EEA420) {r: 1.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal1": "<Struct 'LinearColor' (0x0000017F63EEA460) {r: 0.000000, g: 1.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal2": "<Struct 'LinearColor' (0x0000017F63EEA4A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 0.000000}>",
+      "WorldToLocal3": "<Struct 'LinearColor' (0x0000017F63EEA4E0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldGridExtents": "<Struct 'LinearColor' (0x0000017F63EEA4E0) {r: 256.000000, g: 256.000000, b: 256.000000, a: 0.000000}>",
+      "LuminanceMult": "<Struct 'LinearColor' (0x0000017F63EEA520) {r: 1.000000, g: 1.000000, b: 1.000000, a: 0.000000}>"
+    }
+  },
+  {
+    "path": "/NiagaraFluids/Materials/Grid3D/Instances/M_RayMarch_Fire_Inst.M_RayMarch_Fire_Inst",
+    "scalar": {
+      "Step Size Mult": 1.0,
+      "DensityMult": 0.0,
+      "TemperatureMult": 1500.0,
+      "UseSunColor": 0.0,
+      "Snap Ray to Plane Interval": 1.0,
+      "Voxel Size": 8.0,
+      "RandomRayStartOffset": 1.0,
+      "Anisotropy": 0.0,
+      "TraceDistance": 1.0,
+      "Sun Boost": 2.0,
+      "Albedo": 0.20000000298023224,
+      "FireOpacityMult": 1.0,
+      "FireBrightness": 5.0
+    },
+    "vector": {
+      "WorldToLocal0": "<Struct 'LinearColor' (0x0000017F63EEA8E0) {r: 1.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal1": "<Struct 'LinearColor' (0x0000017F63EEA920) {r: 0.000000, g: 1.000000, b: 0.000000, a: 0.000000}>",
+      "WorldToLocal2": "<Struct 'LinearColor' (0x0000017F63EEA960) {r: 0.000000, g: 0.000000, b: 1.000000, a: 0.000000}>",
+      "WorldToLocal3": "<Struct 'LinearColor' (0x0000017F63EEA9A0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+      "WorldGridExtents": "<Struct 'LinearColor' (0x0000017F63EEA9A0) {r: 256.000000, g: 256.000000, b: 256.000000, a: 0.000000}>",
+      "LightColor": "<Struct 'LinearColor' (0x0000017F63EEA9E0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+      "Offset for SkyAtmosphereLight": "<Struct 'LinearColor' (0x0000017F63EEA9E0) {r: 0.000000, g: 0.000000, b: 512.000000, a: 0.000000}>"
+    }
+  }
+]

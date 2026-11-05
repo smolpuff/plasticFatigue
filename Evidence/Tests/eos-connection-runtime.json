@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-05T02:30:23.4161265Z",
+  "artifacts": "Evidence/Runs/eos-connection-20261105T023019072",
+  "inner_exe_sha256": "d061adbda76088ef41f5373ecf76fed72a3dd5ec3bd156f1e46ea2c59f6dc250",
+  "report": {
+    "passed": true,
+    "signed_in": true,
+    "lobby_ready": true,
+    "host": true,
+    "peer_gameplay_tested": false
+  },
+  "scope": "Actual packaged EOS Connect DeviceID sign-in and hosted lobby; forced-relay configuration accepted. No remote peer, relay packet delivery or internet gameplay qualification."
+}

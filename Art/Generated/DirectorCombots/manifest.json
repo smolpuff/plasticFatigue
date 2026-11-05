@@ -1,0 +1,1208 @@
+{
+  "variants": [
+    {
+      "style": 1,
+      "name": "RimTech",
+      "reference": "Art/References/Director/RimTech.png",
+      "pivots_m": {
+        "Torso": [
+          0,
+          0,
+          4.7
+        ],
+        "Arm_L": [
+          0,
+          -1.4,
+          5.7
+        ],
+        "Arm_R": [
+          0,
+          1.4,
+          5.7
+        ],
+        "Forearm_L": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Pelvis": [
+          0,
+          0,
+          3.73
+        ],
+        "Thigh_L": [
+          0,
+          -0.64,
+          3.6
+        ],
+        "Thigh_R": [
+          0,
+          0.64,
+          3.6
+        ],
+        "Shin_L": [
+          0.05,
+          -0.64,
+          2.55
+        ],
+        "Shin_R": [
+          0.05,
+          0.64,
+          2.55
+        ],
+        "Foot_L": [
+          0.13,
+          -0.64,
+          0.5
+        ],
+        "Foot_R": [
+          0.13,
+          0.64,
+          0.5
+        ],
+        "Shield": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_L_Basic": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_L_Ranged": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R_Basic": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Forearm_R_Ranged": [
+          0.02,
+          1.4,
+          4.77
+        ]
+      },
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 125730,
+          "expected_bounds_cm": [
+            [
+              -83.87855887413025,
+              -129.39999103546143,
+              -50.0
+            ],
+            [
+              65.38342833518982,
+              129.69999313354492,
+              187.00003623962402
+            ]
+          ],
+          "authored_subassemblies": 205,
+          "authoring_sha256": "7ea6c49d6f10536a43b75be7e31990363ffdabd97cd9eb8c5b24fbafc61193c5",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 52758,
+          "expected_bounds_cm": [
+            [
+              -49.00001883506775,
+              -58.289945125579834,
+              -111.9999885559082
+            ],
+            [
+              51.99999213218689,
+              58.289939165115356,
+              44.10843849182129
+            ]
+          ],
+          "authored_subassemblies": 82,
+          "authoring_sha256": "ffdeff40c45ab30848a88d1979c3d453e86be403d4eb518788225800a68423d1",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 52766,
+          "expected_bounds_cm": [
+            [
+              -48.99997413158417,
+              -58.2899272441864,
+              -111.9999647140503
+            ],
+            [
+              51.99999213218689,
+              58.289945125579834,
+              44.10843849182129
+            ]
+          ],
+          "authored_subassemblies": 82,
+          "authoring_sha256": "57dd8e3e95458f2c2988e1584c8cc02d86e74fd5ace08df22c04a0e9706c6ce3",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 59156,
+          "expected_bounds_cm": [
+            [
+              -28.000018000602722,
+              -40.72390794754028,
+              -146.00000381469727
+            ],
+            [
+              49.39189851284027,
+              34.57052707672119,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 77,
+          "authoring_sha256": "0cc174e9d68e6619a396c6f609382c9024afdd85a38fa555eaa2c861ab9c2c15",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 74160,
+          "expected_bounds_cm": [
+            [
+              -27.99997627735138,
+              -40.723901987075806,
+              -380.04438877105713
+            ],
+            [
+              57.50000476837158,
+              64.55572843551636,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 90,
+          "authoring_sha256": "051adb364b68802fc66d7be8bbd59a67c6a83a957d9d1a181781d66b04980136",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 50392,
+          "expected_bounds_cm": [
+            [
+              -46.500006318092346,
+              -84.79025959968567,
+              -56.606340408325195
+            ],
+            [
+              44.99999284744263,
+              84.79025959968567,
+              69.0000057220459
+            ]
+          ],
+          "authored_subassemblies": 65,
+          "authoring_sha256": "790bf67798669057026ce329261f3179d1adc56b4714565f41767a8c60e993e5",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 49096,
+          "expected_bounds_cm": [
+            [
+              -33.3984375,
+              -36.59598529338837,
+              -125.99999904632568
+            ],
+            [
+              36.799994111061096,
+              36.31153404712677,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "8d7aa16c894c2a4508bed1c36dcc948c97c560a18fa97cb4deb461d933415bbc",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 49096,
+          "expected_bounds_cm": [
+            [
+              -33.3984375,
+              -36.59598231315613,
+              -125.99999904632568
+            ],
+            [
+              36.799994111061096,
+              36.311545968055725,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "22f25f031065bc1df552e3b50ea257d2166b93a2ce4a0cef4d384aa2d2e6dbef",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 82920,
+          "expected_bounds_cm": [
+            [
+              -65.97726941108704,
+              -44.655704498291016,
+              -224.00000095367432
+            ],
+            [
+              45.99993824958801,
+              44.070857763290405,
+              28.11295986175537
+            ]
+          ],
+          "authored_subassemblies": 88,
+          "authoring_sha256": "779f03d31da093e679cbc4b43f55136e564a214b91343d2f37f4c7a4ddf40cdc",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 82920,
+          "expected_bounds_cm": [
+            [
+              -65.97726345062256,
+              -44.655704498291016,
+              -224.00000095367432
+            ],
+            [
+              45.99993824958801,
+              44.07087564468384,
+              28.11295986175537
+            ]
+          ],
+          "authored_subassemblies": 88,
+          "authoring_sha256": "3f6e12fd8c6d18aa6305b9f720c662e9329bfd3db5678a2d740055e118c008d4",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 14796,
+          "expected_bounds_cm": [
+            [
+              -54.91406321525574,
+              -48.078131675720215,
+              -47.00000286102295
+            ],
+            [
+              93.1640625,
+              48.07812571525574,
+              24.000000953674316
+            ]
+          ],
+          "authored_subassemblies": 35,
+          "authoring_sha256": "ae2ea95bd8e0555682ff6e8af637694636da9586e3e3b147f47b854abfc16af5",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 14796,
+          "expected_bounds_cm": [
+            [
+              -54.91406321525574,
+              -48.07812571525574,
+              -47.00000286102295
+            ],
+            [
+              93.1640625,
+              48.078131675720215,
+              24.000000953674316
+            ]
+          ],
+          "authored_subassemblies": 35,
+          "authoring_sha256": "a834a73e62ccfb707f74496415614ff02a164617d7c8cfa73620204f1af7d2e4",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Shield",
+          "triangles": 35742,
+          "expected_bounds_cm": [
+            [
+              21.425844728946686,
+              -65.76083898544312,
+              -157.7608346939087
+            ],
+            [
+              69.9999988079071,
+              65.76084494590759,
+              143.75600814819336
+            ]
+          ],
+          "authored_subassemblies": 8,
+          "authoring_sha256": "b153a91bdb93534773898dc77e7702fdb8e36f8ccf53325a318e18dc03932354",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L_Basic",
+          "triangles": 59156,
+          "expected_bounds_cm": [
+            [
+              -28.000018000602722,
+              -40.72390794754028,
+              -146.00000381469727
+            ],
+            [
+              49.39189851284027,
+              34.57052707672119,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 77,
+          "authoring_sha256": "0cc174e9d68e6619a396c6f609382c9024afdd85a38fa555eaa2c861ab9c2c15",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L_Ranged",
+          "triangles": 57546,
+          "expected_bounds_cm": [
+            [
+              -28.000018000602722,
+              -58.000004291534424,
+              -99.00000095367432
+            ],
+            [
+              201.99999809265137,
+              34.57052707672119,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 68,
+          "authoring_sha256": "980eca7e198531bfef8636f35010a243bc66c5be8c9d64619de83563919981a4",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R_Basic",
+          "triangles": 59156,
+          "expected_bounds_cm": [
+            [
+              -27.99997627735138,
+              -40.723901987075806,
+              -146.00000381469727
+            ],
+            [
+              49.39189851284027,
+              34.57052707672119,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 77,
+          "authoring_sha256": "afdfc8221fe1ad56ab48bb2f44bdcb838bcde222dab0f8c28027749541e7cf37",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R_Ranged",
+          "triangles": 57546,
+          "expected_bounds_cm": [
+            [
+              -27.99997627735138,
+              -35.62753200531006,
+              -99.00000095367432
+            ],
+            [
+              201.99999809265137,
+              58.000004291534424,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 68,
+          "authoring_sha256": "fc6d76892dd495c4b0fcfb01fda92ca31295f6b5f4870992324f39e70d8c2c9c",
+          "unchanged_export_cached": false
+        }
+      ]
+    },
+    {
+      "style": 2,
+      "name": "MilAgro",
+      "reference": "Art/References/Director/MilAgro.png",
+      "pivots_m": {
+        "Torso": [
+          0,
+          0,
+          4.7
+        ],
+        "Arm_L": [
+          0,
+          -1.4,
+          5.7
+        ],
+        "Arm_R": [
+          0,
+          1.4,
+          5.7
+        ],
+        "Forearm_L": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Pelvis": [
+          0,
+          0,
+          3.73
+        ],
+        "Thigh_L": [
+          0,
+          -0.64,
+          3.6
+        ],
+        "Thigh_R": [
+          0,
+          0.64,
+          3.6
+        ],
+        "Shin_L": [
+          0.05,
+          -0.64,
+          2.45
+        ],
+        "Shin_R": [
+          0.05,
+          0.64,
+          2.45
+        ],
+        "Foot_L": [
+          0.13,
+          -0.64,
+          0.5
+        ],
+        "Foot_R": [
+          0.13,
+          0.64,
+          0.5
+        ],
+        "Forearm_L_Basic": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_L_Ranged": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R_Basic": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Forearm_R_Ranged": [
+          0.02,
+          1.4,
+          4.77
+        ]
+      },
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 127498,
+          "expected_bounds_cm": [
+            [
+              -96.09999656677246,
+              -129.39999103546143,
+              -50.0
+            ],
+            [
+              66.99994206428528,
+              129.69999313354492,
+              194.0126895904541
+            ]
+          ],
+          "authored_subassemblies": 205,
+          "authoring_sha256": "3425905e8e64f4c9066fa5ca63252c64238b32bea0b0f1ad621df350123b6f10",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 56754,
+          "expected_bounds_cm": [
+            [
+              -49.00001883506775,
+              -58.289945125579834,
+              -111.9999885559082
+            ],
+            [
+              44.99968886375427,
+              62.13937997817993,
+              44.10843849182129
+            ]
+          ],
+          "authored_subassemblies": 97,
+          "authoring_sha256": "1d987c27e84f39ccd420a798ec2c7fa9b0269e874837dadcea7b9ad40e086553",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 56750,
+          "expected_bounds_cm": [
+            [
+              -48.99997413158417,
+              -58.2899272441864,
+              -111.9999647140503
+            ],
+            [
+              44.99968886375427,
+              62.13940382003784,
+              44.10843849182129
+            ]
+          ],
+          "authored_subassemblies": 97,
+          "authoring_sha256": "8df7096a4f85a3ce9641cd85775592a74cc4f879135be099c55f52f36208d361",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 89384,
+          "expected_bounds_cm": [
+            [
+              -34.01496410369873,
+              -126.0623574256897,
+              -266.91761016845703
+            ],
+            [
+              51.99999213218689,
+              65.1571273803711,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 110,
+          "authoring_sha256": "d27d9e4b931f1f6de0bb60148f87897d5d419401a7026399ecfcd58c0e82689e",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 89384,
+          "expected_bounds_cm": [
+            [
+              -34.014952182769775,
+              -65.1571273803711,
+              -266.91761016845703
+            ],
+            [
+              51.99999213218689,
+              126.0623574256897,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 110,
+          "authoring_sha256": "fe49cc5520672fa6e89f059c608a970b274df58b0c05f9633499aed5e0abb28d",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 50392,
+          "expected_bounds_cm": [
+            [
+              -46.500006318092346,
+              -84.79025959968567,
+              -56.606340408325195
+            ],
+            [
+              44.99999284744263,
+              84.79025959968567,
+              69.0000057220459
+            ]
+          ],
+          "authored_subassemblies": 65,
+          "authoring_sha256": "38bfd4df78cff3c2afe9ae73c62e5bda2e9e1abefc6ab38dbc31ef6c9150fd24",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 49096,
+          "expected_bounds_cm": [
+            [
+              -33.39844048023224,
+              -36.650583148002625,
+              -135.99998950958252
+            ],
+            [
+              36.799997091293335,
+              36.459869146347046,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "7d310cba40d943fd3e0f3d49fd545301c746888ea227787fd9f6b678def9dd06",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 49096,
+          "expected_bounds_cm": [
+            [
+              -33.39844048023224,
+              -36.65057420730591,
+              -135.99998950958252
+            ],
+            [
+              36.799997091293335,
+              36.45986616611481,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "dc4e1d2c4d922d20897a6750c0b1752829974427da86692b8e4da4ab864741c5",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 84372,
+          "expected_bounds_cm": [
+            [
+              -65.78695774078369,
+              -44.60630416870117,
+              -214.00001049041748
+            ],
+            [
+              40.47999978065491,
+              43.99104714393616,
+              29.089689254760742
+            ]
+          ],
+          "authored_subassemblies": 90,
+          "authoring_sha256": "e8723b8cbede79af6453bca9538907d044e136547c1ab672627a402bf5c9388a",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 84372,
+          "expected_bounds_cm": [
+            [
+              -65.78695178031921,
+              -44.60631012916565,
+              -214.00001049041748
+            ],
+            [
+              40.47999978065491,
+              43.991053104400635,
+              29.089689254760742
+            ]
+          ],
+          "authored_subassemblies": 90,
+          "authoring_sha256": "f96c617b3e121c093dfdd136a3e315b6e8e441816eb62eaed84c1a5d7d44233b",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 14796,
+          "expected_bounds_cm": [
+            [
+              -54.91406321525574,
+              -48.078131675720215,
+              -47.00000286102295
+            ],
+            [
+              93.1640625,
+              48.07812571525574,
+              24.000000953674316
+            ]
+          ],
+          "authored_subassemblies": 35,
+          "authoring_sha256": "dff608b0808d101af7b400039356c924973d86912cf6ca9e0137bd7ce49c91c5",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 14796,
+          "expected_bounds_cm": [
+            [
+              -54.91406321525574,
+              -48.07812571525574,
+              -47.00000286102295
+            ],
+            [
+              93.1640625,
+              48.078131675720215,
+              24.000000953674316
+            ]
+          ],
+          "authored_subassemblies": 35,
+          "authoring_sha256": "4fc81cf01e1d0a7b2dc3ab80f58e12c33135d64dd9207a6020a8eaf187d57732",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Forearm_L_Basic",
+          "triangles": 66456,
+          "expected_bounds_cm": [
+            [
+              -34.01496410369873,
+              -43.33682060241699,
+              -146.00000381469727
+            ],
+            [
+              51.99999213218689,
+              42.05046892166138,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 86,
+          "authoring_sha256": "c9ec87a7bcbd767987e9c4a20f13888ee65bb1e4aaeb3f318e902ddbee34812e",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L_Ranged",
+          "triangles": 60710,
+          "expected_bounds_cm": [
+            [
+              -34.01496410369873,
+              -58.500003814697266,
+              -99.00000095367432
+            ],
+            [
+              202.69999504089355,
+              42.05046892166138,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 80,
+          "authoring_sha256": "9c2d194ebfe62e04535456c1418960e80445a9d4ae73d01a0eda0974cde08cd6",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R_Basic",
+          "triangles": 66456,
+          "expected_bounds_cm": [
+            [
+              -34.014952182769775,
+              -43.336814641952515,
+              -146.00000381469727
+            ],
+            [
+              51.99999213218689,
+              42.05048084259033,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 86,
+          "authoring_sha256": "8d994422797ebf5dee984db98098ed854a9cff48e187fcbc2604075a93485880",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R_Ranged",
+          "triangles": 60710,
+          "expected_bounds_cm": [
+            [
+              -34.014952182769775,
+              -43.336814641952515,
+              -99.00000095367432
+            ],
+            [
+              202.69999504089355,
+              58.500003814697266,
+              -10.500001907348633
+            ]
+          ],
+          "authored_subassemblies": 80,
+          "authoring_sha256": "8de2873db9648004f9ce383d617e0ff43cf2ff93679911b3e40490327886b262",
+          "unchanged_export_cached": false
+        }
+      ]
+    },
+    {
+      "style": 3,
+      "name": "Neuropa",
+      "reference": "Art/References/Director/Neuropa.png",
+      "pivots_m": {
+        "Torso": [
+          0,
+          0,
+          4.7
+        ],
+        "Arm_L": [
+          0,
+          -1.4,
+          5.7
+        ],
+        "Arm_R": [
+          0,
+          1.4,
+          5.7
+        ],
+        "Forearm_L": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Pelvis": [
+          0,
+          0,
+          3.73
+        ],
+        "Thigh_L": [
+          0,
+          -0.64,
+          3.6
+        ],
+        "Thigh_R": [
+          0,
+          0.64,
+          3.6
+        ],
+        "Shin_L": [
+          0.05,
+          -0.64,
+          2.3
+        ],
+        "Shin_R": [
+          0.05,
+          0.64,
+          2.3
+        ],
+        "Foot_L": [
+          0.13,
+          -0.64,
+          0.5
+        ],
+        "Foot_R": [
+          0.13,
+          0.64,
+          0.5
+        ],
+        "Forearm_L_Basic": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_L_Ranged": [
+          0.02,
+          -1.4,
+          4.77
+        ],
+        "Forearm_R_Basic": [
+          0.02,
+          1.4,
+          4.77
+        ],
+        "Forearm_R_Ranged": [
+          0.02,
+          1.4,
+          4.77
+        ]
+      },
+      "parts": [
+        {
+          "name": "Torso",
+          "triangles": 94872,
+          "expected_bounds_cm": [
+            [
+              -115.05502462387085,
+              -116.82929992675781,
+              -50.0
+            ],
+            [
+              67.87377595901489,
+              116.82929992675781,
+              203.0923366546631
+            ]
+          ],
+          "authored_subassemblies": 71,
+          "authoring_sha256": "26ee47599a011afa0505086863341474a62df7e27be6cd3e9c372470a86ef582",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_L",
+          "triangles": 35446,
+          "expected_bounds_cm": [
+            [
+              -50.00001788139343,
+              -61.91450357437134,
+              -111.9999885559082
+            ],
+            [
+              55.796658992767334,
+              58.76995325088501,
+              54.81281280517578
+            ]
+          ],
+          "authored_subassemblies": 55,
+          "authoring_sha256": "fc074a49dd9370592a5802480e6f2a229bd327c4d85b1d5eac4cc6015673b618",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Arm_R",
+          "triangles": 35446,
+          "expected_bounds_cm": [
+            [
+              -49.99997317790985,
+              -58.769941329956055,
+              -111.9999647140503
+            ],
+            [
+              55.796658992767334,
+              61.91450357437134,
+              54.81281280517578
+            ]
+          ],
+          "authored_subassemblies": 55,
+          "authoring_sha256": "b7ca3710c2fb4fc0b734137c8067a702f96e7c5dcf195af1a5d3f487fee063a2",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L",
+          "triangles": 51174,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -41.47078990936279,
+              -188.09804916381836
+            ],
+            [
+              75.84845423698425,
+              35.76556444168091,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 96,
+          "authoring_sha256": "c9700672b610b56b413955398c5085a463cb59c5497030a34559f1ec6c7a8cc2",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R",
+          "triangles": 51174,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -32.512617111206055,
+              -188.09804916381836
+            ],
+            [
+              75.84845423698425,
+              41.47078990936279,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 96,
+          "authoring_sha256": "8170ece96e59b02542bc42e17cf7910629add9162c50ce069bf7f43b3b58602f",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Pelvis",
+          "triangles": 50680,
+          "expected_bounds_cm": [
+            [
+              -87.05976605415344,
+              -85.9104335308075,
+              -146.06471061706543
+            ],
+            [
+              44.99999284744263,
+              85.9104335308075,
+              69.0000057220459
+            ]
+          ],
+          "authored_subassemblies": 67,
+          "authoring_sha256": "86567aaac671430ad439174177053560c90b480f83b6b0783226f2305b909af0",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Thigh_L",
+          "triangles": 34120,
+          "expected_bounds_cm": [
+            [
+              -33.3984375,
+              -36.742982268333435,
+              -150.99999904632568
+            ],
+            [
+              47.499969601631165,
+              36.58507466316223,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 64,
+          "authoring_sha256": "fc01c4d3f1091cd6235b7386b61dbb2ab3ce78c7f528773cf506d697339adc20",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Thigh_R",
+          "triangles": 34120,
+          "expected_bounds_cm": [
+            [
+              -33.3984375,
+              -36.742979288101196,
+              -150.99999904632568
+            ],
+            [
+              47.499969601631165,
+              36.58507168292999,
+              20.999999344348907
+            ]
+          ],
+          "authored_subassemblies": 64,
+          "authoring_sha256": "098d37a32efa1c7621768fc00b3f3cdcb512dcc54e4624c74a9c9188db005da4",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Shin_L",
+          "triangles": 62290,
+          "expected_bounds_cm": [
+            [
+              -65.63194394111633,
+              -44.57060098648071,
+              -199.00000095367432
+            ],
+            [
+              49.4999885559082,
+              48.14598560333252,
+              28.459620475769043
+            ]
+          ],
+          "authored_subassemblies": 66,
+          "authoring_sha256": "4f9644dd6caf5dafce5d17f299bca22e1012e34f587b07468c7fb17d3fa9e204",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Shin_R",
+          "triangles": 62290,
+          "expected_bounds_cm": [
+            [
+              -65.63193798065186,
+              -44.57058906555176,
+              -199.00000095367432
+            ],
+            [
+              49.4999885559082,
+              48.145973682403564,
+              28.459620475769043
+            ]
+          ],
+          "authored_subassemblies": 66,
+          "authoring_sha256": "a70e7b97a0a237f9d488b584219cd0e58b89f7d651f678b3d7e9e778e7fec576",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Foot_L",
+          "triangles": 37720,
+          "expected_bounds_cm": [
+            [
+              -31.999999284744263,
+              -35.50001382827759,
+              -44.0899521112442
+            ],
+            [
+              86.04369163513184,
+              35.50001382827759,
+              8.99999737739563
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "2ce744e69f5d89a168d022c2470ce93decb308df4a41ae086ab0fcf562df63af",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Foot_R",
+          "triangles": 37720,
+          "expected_bounds_cm": [
+            [
+              -31.999999284744263,
+              -35.50000786781311,
+              -44.0899521112442
+            ],
+            [
+              86.04369163513184,
+              35.500019788742065,
+              8.99999737739563
+            ]
+          ],
+          "authored_subassemblies": 70,
+          "authoring_sha256": "7c84bbcd72f2defafabb522546c19e0f418a6f40f42f8ef2b58d688d9e11344c",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L_Basic",
+          "triangles": 51174,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -41.47078990936279,
+              -188.09804916381836
+            ],
+            [
+              75.84845423698425,
+              35.76556444168091,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 96,
+          "authoring_sha256": "813c0f24b3229a1d2758b594391b8d0cae8324da5e4217bfad32882f12e1a949",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_L_Ranged",
+          "triangles": 28220,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -58.000004291534424,
+              -102.47137546539307
+            ],
+            [
+              201.99999809265137,
+              35.76556444168091,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 34,
+          "authoring_sha256": "e24025f94710308ca1c7797b0a38a77714e2aff30f6b47fc688e2be9e3a6efaf",
+          "unchanged_export_cached": true
+        },
+        {
+          "name": "Forearm_R_Basic",
+          "triangles": 51174,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -32.512617111206055,
+              -188.09804916381836
+            ],
+            [
+              75.84845423698425,
+              41.47078990936279,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 96,
+          "authoring_sha256": "e54bcfb96acb152a7bc0ed841ea00ddb47e91401fb2aff7be99c2ca170a25cbf",
+          "unchanged_export_cached": false
+        },
+        {
+          "name": "Forearm_R_Ranged",
+          "triangles": 28220,
+          "expected_bounds_cm": [
+            [
+              -38.169220089912415,
+              -32.512617111206055,
+              -102.47137546539307
+            ],
+            [
+              201.99999809265137,
+              58.000004291534424,
+              -1.3120651245117188
+            ]
+          ],
+          "authored_subassemblies": 34,
+          "authoring_sha256": "493ba25800b3ce580a05ac2ba119a539f23af5d2d4e3a4eb2ef300bc6eb73347",
+          "unchanged_export_cached": true
+        }
+      ]
+    }
+  ],
+  "geometry": "New closed sculpted shells, anatomy, mechanisms and articulated digits; no rejected meshes reused"
+}

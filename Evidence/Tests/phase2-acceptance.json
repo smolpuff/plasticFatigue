@@ -1,0 +1,31 @@
+{
+  "milestone": "09 / Phase2: RTS controls and world integration",
+  "implementation": "COMPLETE",
+  "packaged_acceptance": "PASS",
+  "full_native_parity": "UNVERIFIED",
+  "full_game": "INCOMPLETE",
+  "inner_exe_sha256": "70e2d4889b12c349333c57c747d5ef353abc8ecfdc648d9b6e1c778d5e712069",
+  "requirements": {
+    "click_shift_box_selection": true,
+    "same_type_double_click": true,
+    "groups": true,
+    "contextual_move_target_stop": true,
+    "no_spontaneous_attack": true,
+    "camera_pan_rotate_zoom": true,
+    "minimap_and_layers": true,
+    "rendered_world_entities": 7,
+    "save_load_replay": true
+  },
+  "native_held_middle_drag": {
+    "status": "UNQUALIFIED",
+    "reason": "Documented desktop drag API has no button-selection parameter. Packaged PlayerController event-stack test passed; no physical-gesture claim."
+  },
+  "art": "Three new project-authored development representations; not final native catalog art",
+  "evidence": [
+    "rts-controls-runtime.json",
+    "combined-demo-runtime.json",
+    "fixture-import.json",
+    "match-integration.log",
+    "repair-package-parity.json"
+  ]
+}

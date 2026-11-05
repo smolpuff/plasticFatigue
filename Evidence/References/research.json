@@ -1,0 +1,13 @@
+{
+  "source": "https://www.ea.com/games/battlefield/battlefield-6/features/maps",
+  "image": "https://drop-assets.ea.com/images/3AnIaIVTpSwMAQFFtG8f8Q/07918caeb194a73bd1d2eb3be8a9ade9/battlefield-6-map-new-sobek-city-16x9.jpg",
+  "purpose": "Visual research only. Copyright EA; not a remake asset and not imported into game.",
+  "observations": [
+    "Layered foreground/midground/background structure",
+    "Coherent sun/sky exposure, substantial shadow depth",
+    "Surface wear and grime visible at multiple scales",
+    "Broken ground silhouettes and scattered aggregate",
+    "Human-scale structures and props establish scale"
+  ],
+  "unreal_physical_light_source": "https://dev.epicgames.com/documentation/unreal-engine/using-physical-lighting-units-in-unreal-engine?lang=en-US"
+}

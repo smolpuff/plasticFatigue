@@ -1,0 +1,193 @@
+{
+  "schema": "mf.documented-rules.v1",
+  "scope": "Visually checked manual claims for later native differential tests, not implemented/verified original algorithms",
+  "rules": [
+    {
+      "id": "economy.lava.regeneration",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 21,
+      "printed_page": 19,
+      "behavior": "Harvesting depletes lava pools; pools regenerate while extraction is stopped. Underground pools are richer. Exact capacities and rates must be recovered.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "economy.metajoules.repair_cost",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 21,
+      "printed_page": 19,
+      "behavior": "Metajoules pay for construction and repairs; manpower is a separate workforce resource.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "economy.manpower.thaw",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 21,
+      "printed_page": 19,
+      "behavior": "Cryo Farms release their frozen workforce gradually until their supply is exhausted; additional farms are then needed.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "hover_truck.harvest.direct_deposit",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 29,
+      "printed_page": 27,
+      "behavior": "Collected Metajoules are deposited directly in the player account; the described process has no return-to-base unload step.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "hover_truck.raze.refund",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 29,
+      "printed_page": 27,
+      "behavior": "Razing a building returns part of its construction energy, with full refund during prebuild; own-building manpower is returned.",
+      "documented_parameters": {
+        "mission_metajoule_fraction": 0.5,
+        "prebuild_metajoule_fraction": 1.0
+      },
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "hover_truck.patrol.utility",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 29,
+      "printed_page": 27,
+      "behavior": "Patrolling Hover Trucks repair nearby units/structures and collect nearby Combot salvage.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "layer.combot.underground_restriction",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 31,
+      "printed_page": 29,
+      "behavior": "A Combot cannot enter underground, while its dismounted crew can.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "crew.destroyed_combot.recovery",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 31,
+      "printed_page": 29,
+      "behavior": "Surviving dismounted crews seek an Assembly Bay; without a bay they await orders. Survival details require runtime verification.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "aircraft.layer_and_supply",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 31,
+      "printed_page": 29,
+      "behavior": "Hover Jets and Hover Bombers operate on surface/orbit, transfer between these layers, and remain aloft without fuel/resupply. They cannot enter underground.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "mobile_artillery.deploy_and_arc",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 31,
+      "printed_page": 29,
+      "behavior": "Mobile Artillery must stop to fire, has a minimum engagement distance and a limited traverse arc.",
+      "documented_parameters": {
+        "documented_arc_degrees": 90
+      },
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "nemesis.emp_suicide",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 31,
+      "printed_page": 29,
+      "behavior": "Nemesis closes on Combots and self-destructs; the blast disables Combots, can harm nearby objects and may kill crews in heavily damaged Combots.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "rail_turret.tectonic_cross_layer",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 27,
+      "printed_page": 25,
+      "behavior": "Tectonic Torpedoes target underground objects from surface or orbit and damage objects on surface and underground within the blast region.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "rail_turret.faction_variants",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 27,
+      "printed_page": 25,
+      "behavior": "EMP turret belongs to MilAgro, Neutron Bomb to Rimtech and Phase Charge to Neuropa; orbital bomb and tectonic variants are available to all three factions.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    },
+    {
+      "id": "hedoth.enhancer.capture",
+      "evidence": "DOCUMENTED_MANUAL",
+      "source": "metal_fatigue_manual.pdf",
+      "pdf_page": 27,
+      "printed_page": 25,
+      "behavior": "Drill Trucks capture Hedoth enhancer structures that improve offense, defense or construction.",
+      "documented_parameters": null,
+      "binary_verified": false,
+      "runtime_verified": false,
+      "implementation": "NOT_IMPLEMENTED",
+      "comparison_test": "NOT_RUN"
+    }
+  ]
+}

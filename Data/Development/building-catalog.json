@@ -1,0 +1,1163 @@
+{
+  "schema": "mf.building-implementation.v1",
+  "scope": "Exhaustive native pointer-capability1 structure registrations across all decoded faction slots; linked turrets/components require their own coverage",
+  "native_structure_count": 25,
+  "buildings": [
+    {
+      "native_class": "CPointDefenseSystem",
+      "native_class_key": 15572816,
+      "parameter_symbol": "PointDefenseSystem_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Point Defense",
+      "role": "Interception",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Initial three protectors; maximum six",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Player orders replacement discs",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Single-hit interception of rail shells/bombs",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Enemy aircraft airspace denial",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CMobileWall",
+      "native_class_key": 63698336,
+      "parameter_symbol": "MobileWall_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Mobile Wall",
+      "role": "Wall",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Ordered movement without changing original facing",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Weaker protection during movement",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Connection sections between eligible nearby wall columns",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Gun, anti-air missile and laser turret upgrades with legal target categories",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CRobotPartFactory",
+      "native_class_key": 466393959,
+      "parameter_symbol": "RobotPartFactory_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Combot Parts Factory",
+      "role": "Parts",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction; explicit component manufacturing with native costs/durations",
+        "Initially three basic component recipes; delivered/researched variants unlock more",
+        "Per-recipe queues, cancellation/refund, workforce/funding/output stalls and separated physical output"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Select and queue known native Combot components",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Native faction/tech/foreign-research availability",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Payment, staffing, completion and physical part delivery",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CRailGun",
+      "native_class_key": 577291991,
+      "parameter_symbol": "RailGun_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Rail Gun",
+      "role": "Artillery",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Player selects platform turret",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Explicit attack targets and minimum range",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Recon salvo, orbital bomb, faction-specific EMP/neutron/phase and tectonic payload rules",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Cross-layer targeting, interception and blast effects",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CMatterConverter",
+      "native_class_key": 810604847,
+      "parameter_symbol": "MatterConverter_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Matter Converter",
+      "role": "Core",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "storage",
+        "finite workforce supply"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Base prerequisite and initial workforce",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 22
+        },
+        {
+          "function": "2050MJ storage and shield source",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 22
+        },
+        {
+          "function": "Documented evacuation/lift-off behavior",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 22
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CSolarPanel",
+      "native_class_key": 1124734906,
+      "parameter_symbol": "SolarPanel_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Solar Panel",
+      "role": "Solar",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "layer-aware energy generation"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Passive solar generation without personnel",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "No underground generation",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Native layer-specific generation rates",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CConstructionEnhancer",
+      "native_class_key": 1200021952,
+      "parameter_symbol": "ConstructionEnhancer_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Construction Enhancer",
+      "role": "ConstructionEnhancer",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Drill Truck capture/recapture of neutral/enemy site",
+        "Live structure and production build duration reduction without cost reduction; death removes benefit"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Drill Truck capture",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Construction bonus for controlling player",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Native stacking and ownership/death lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "development_tuning": "INFERRED strengths/stacking/capture/dynamic scope; native scalar formulas reused, no original behavior parity claim"
+    },
+    {
+      "native_class": "CAIFacility",
+      "native_class_key": 1419166130,
+      "parameter_symbol": "AIFacility_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "AIL Facility",
+      "role": "AI",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Hover Truck placement and native-cost timed construction",
+        "Diminishing live workforce reservations for base structures; removal restores requirements",
+        "Visible AIL level; original tech-tree unlocks still unfinished"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Base workforce requirement reduction with diminishing returns",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Native technology unlocks",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "development_tuning": "INFERRED strengths/stacking/capture/dynamic scope; native scalar formulas reused, no original behavior parity claim"
+    },
+    {
+      "native_class": "CCrewTrainingFacility",
+      "native_class_key": 1541739341,
+      "parameter_symbol": "CrewTrainingFacility_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Crew Training Facility",
+      "role": "Unknown",
+      "role_evidence": "UNKNOWN",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "UNKNOWN: recover native role, availability and commands before implementation",
+          "status": "UNVERIFIED",
+          "evidence": "UNKNOWN",
+          "pdf_page": null
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CAircraftHanger",
+      "native_class_key": 1736662434,
+      "parameter_symbol": "AircraftHanger_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Aircraft Hangar",
+      "role": "AircraftFactory",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction",
+        "Explicit Hover Jet queue, per-type cancellation and rally",
+        "Explicit paid return-to-hangar repair; aircraft combat and landing choreography incomplete"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Player queues Hover Jets and Hover Bombers",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Repair aircraft explicitly returned to any friendly hangar",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Landing, repair, takeoff and independent rally orders",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CEnergyBank",
+      "native_class_key": 1815722742,
+      "parameter_symbol": "EnergyBank_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Energy Bank",
+      "role": "Storage",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "storage capacity"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Energy storage capacity and destruction lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Native storage capacity",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CDataRelay",
+      "native_class_key": 2006043491,
+      "parameter_symbol": "DataRelay_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Defense Relay",
+      "role": "Relay",
+      "role_evidence": "INFERRED",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction",
+        "Connected owner/layer shield ring propagation",
+        "Disconnected rings disable building shields"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Extend connected defense rings",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Disconnected relays do not generate their own powered ring",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Owner/layer-specific shielding",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CReconEnhancer",
+      "native_class_key": 2049469058,
+      "parameter_symbol": "ReconEnhancer_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Recon Enhancer",
+      "role": "ReconEnhancer",
+      "role_evidence": "INFERRED",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Recover native role; class name alone is insufficient evidence",
+          "status": "UNVERIFIED",
+          "evidence": "UNKNOWN",
+          "pdf_page": null
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CDefenseEnhancer",
+      "native_class_key": 2251031149,
+      "parameter_symbol": "DefenseEnhancer_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Defense Enhancer",
+      "role": "DefenseEnhancer",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Drill Truck capture/recapture of neutral/enemy site",
+        "Live native unit/component and powered-building relative shield bonus; death removes benefit"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Drill Truck capture",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Defense bonus for controlling player",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Native stacking and ownership/death lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "development_tuning": "INFERRED strengths/stacking/capture/dynamic scope; native scalar formulas reused, no original behavior parity claim"
+    },
+    {
+      "native_class": "CVehicleFactory",
+      "native_class_key": 2333289782,
+      "parameter_symbol": "VehicleFactory_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Vehicle Factory",
+      "role": "VehicleFactory",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction",
+        "Explicit Hover Truck and Drill Truck queues",
+        "Per-type ten-item limits, cancellation, resource/staff/exit stalls and rally"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Player queues artillery, Drill Truck, Hover Truck, Missile Car, Nemesis and Tank",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 45
+        },
+        {
+          "function": "Native prerequisites, costs, workforce, payment and completion",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 45
+        },
+        {
+          "function": "Ten queued per type, cancellation and explicit rally",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 45
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CRobotAssemblyBay",
+      "native_class_key": 2599104682,
+      "parameter_symbol": "RobotAssemblyBay_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Combot Assembly Bay",
+      "role": "Assembly",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction and explicit component storage",
+        "Selected basic torso/legs/optional arms and trained crew",
+        "Ordered/cancelable assembly, blocked-exit retention, actual new movable melee Combot",
+        "Advanced components, crew physical escape/ejection and original algorithms remain unfinished",
+        "Explicit return/docking and refit of existing Combots, including legacy development samples; selected stored native part fits without research and replaced surviving part returns to inventory. All registered part types fit; unknown specials remain pending."
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Store produced and salvaged physical parts",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Select crew and legal torso/arms/legs assembly",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Create commandable Combot with actual component combat/abilities",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Expose unfamiliar salvaged parts to research",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CImagingPole",
+      "native_class_key": 2687055613,
+      "parameter_symbol": "ImagingPole_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Imaging Pole",
+      "role": "Recon",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Hover Truck placement/construction with native parameters",
+        "Current owner/layer vision coverage; completion/loss reflected in rendering, picking and minimap",
+        "Unarmed; cannot receive an attack target",
+        "Rail-salvo deployment NOT_IMPLEMENTED; original radii/prerequisites/algorithms UNVERIFIED",
+        "Director override: discovery now remains revealed after pole loss; source radius discovers new cells. Native original returning-fog parity intentionally differs."
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Hover Truck placement and rail-salvo deployment",
+          "status": "PARTIAL: truck placement integrated; rail salvo NOT_IMPLEMENTED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "Persistent reconnaissance removes fog in coverage",
+          "status": "PARTIAL: current coverage integrated; original numeric/runtime parity UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        },
+        {
+          "function": "No offensive capability",
+          "status": "IMPLEMENTED_LOCAL: attack target rejected",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 24
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "COutpost",
+      "native_class_key": 2751433188,
+      "parameter_symbol": "Outpost_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Outpost",
+      "role": "Outpost",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction on surface/orbit",
+        "Self-powered shield source",
+        "Existing launch/teleport/primary commands; native transit parity incomplete"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Self-powered defense ring",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Ordered launch between surface and orbit",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Teleport between two non-launch outposts",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Primary receiving destination for three or more",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        },
+        {
+          "function": "Blocked orbital landing behavior",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 26
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CUndergroundElevator",
+      "native_class_key": 3188986123,
+      "parameter_symbol": "UndergroundElevator_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Underground Elevator",
+      "role": "Elevator",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Drill Truck explicitly places a paired shaft from surface or underground; Hover Truck cannot build it",
+        "Both endpoint footprints reserved, one native-cost construction process, mirrored progress; Drill assist from either end",
+        "Cancellation/refund, common health/damage/repair/raze and paired destruction; exact original lifecycle unverified",
+        "Completed receiving chamber and actual bidirectional eligible vehicle transport; enemy access and shared shaft transit capacity",
+        "In-transit status and safe visible return if the shaft dies or landing remains blocked"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Drill Truck construction",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Paired surface/underground transport",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Friendly and enemy eligible units may use shaft",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Safe transit, blocked exit and destruction lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CPrison",
+      "native_class_key": 3222970762,
+      "parameter_symbol": "Prison_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Prison",
+      "role": "Unknown",
+      "role_evidence": "UNKNOWN",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "UNKNOWN: recover native role, availability and commands before implementation",
+          "status": "UNVERIFIED",
+          "evidence": "UNKNOWN",
+          "pdf_page": null
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CResearchFacility",
+      "native_class_key": 3347163033,
+      "parameter_symbol": "ResearchFacility_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Research Facility",
+      "role": "Research",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Player construction",
+        "Explicit research of unfamiliar components delivered to own bay",
+        "Paid progress, cancellation/refund, player-wide duplicate reservation prevention and variant reproduction unlock",
+        "Unfamiliar samples remain researchable while installed on a living owned Combot. Learned native recipe/variant and captured art profile drive subsequent manufacture. Known recipes need no analysis."
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Unfamiliar salvage delivered to assembly bay becomes selectable",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Player explicitly chooses research",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Progress/payment and mission-scoped unlock",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Researched part becomes producible at parts factory",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CAttackEnhancer",
+      "native_class_key": 3393842352,
+      "parameter_symbol": "AttackEnhancer_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Attack Enhancer",
+      "role": "AttackEnhancer",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Drill Truck capture/recapture of neutral/enemy site",
+        "Live owner attack bonus; launch-time damage snapshot and boosted melee; death removes benefit"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Drill Truck capture",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Offense bonus for controlling player",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        },
+        {
+          "function": "Native stacking and ownership/death lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 27
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "development_tuning": "INFERRED strengths/stacking/capture/dynamic scope; native scalar formulas reused, no original behavior parity claim"
+    },
+    {
+      "native_class": "CSurfaceElevator",
+      "native_class_key": 3400515978,
+      "parameter_symbol": "SurfaceElevator_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Surface Elevator",
+      "role": "Elevator",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Drill Truck explicitly places a paired shaft from surface or underground; Hover Truck cannot build it",
+        "Both endpoint footprints reserved, one native-cost construction process, mirrored progress; Drill assist from either end",
+        "Cancellation/refund, common health/damage/repair/raze and paired destruction; exact original lifecycle unverified",
+        "Completed receiving chamber and actual bidirectional eligible vehicle transport; enemy access and shared shaft transit capacity",
+        "In-transit status and safe visible return if the shaft dies or landing remains blocked"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "Drill Truck construction",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Paired surface/underground transport",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Friendly and enemy eligible units may use shaft",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        },
+        {
+          "function": "Safe transit, blocked exit and destruction lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 25
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CCryoFarm",
+      "native_class_key": 3424898157,
+      "parameter_symbol": "CryoFarm_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Cryo Farm",
+      "role": "Workforce",
+      "role_evidence": "DOCUMENTED_MANUAL",
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Finite workforce thaw",
+        "Explicit development crew training/cancel, owned crew roster and workforce reservation; original numeric crew rules unrecovered"
+      ],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "40-person finite frozen reserve",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Pooled thawed workers and capacity lifecycle",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        },
+        {
+          "function": "Native thaw timing and tech prerequisites",
+          "status": "UNVERIFIED",
+          "evidence": "DOCUMENTED_MANUAL",
+          "pdf_page": 23
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    },
+    {
+      "native_class": "CArcheologyStation",
+      "native_class_key": 3552813643,
+      "parameter_symbol": "ArcheologyStation_UnitParams",
+      "faction_slots": [
+        0,
+        1,
+        2
+      ],
+      "name": "Archeology Station",
+      "role": "Unknown",
+      "role_evidence": "UNKNOWN",
+      "status": "NOT_IMPLEMENTED",
+      "actual_current_functions": [],
+      "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
+      "required_functions": [
+        {
+          "function": "UNKNOWN: recover native role, availability and commands before implementation",
+          "status": "UNVERIFIED",
+          "evidence": "UNKNOWN",
+          "pdf_page": null
+        }
+      ],
+      "native_behavior_comparison": "NOT_RUN",
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+    }
+  ],
+  "release_ready": false,
+  "linked_components": [
+    {
+      "native_class": "CMobileWallLaserTurret",
+      "native_class_key": 70043896,
+      "parameter_binding": {
+        "symbol": "MobileWallLaserTurret_UnitParams",
+        "key": 2679222360,
+        "initializer_va": 4666160
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CEMPTurret",
+      "native_class_key": 322734169,
+      "parameter_binding": {
+        "symbol": "EMPTurret_UnitParams",
+        "key": 3284657496,
+        "initializer_va": 4759408
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CPointDefenseSystemDisc",
+      "native_class_key": 1431001308,
+      "parameter_binding": {
+        "symbol": "PointDefenseSystemDisc_UnitParams",
+        "key": 3761095903,
+        "initializer_va": 4685536
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "COrbitalBombTurret",
+      "native_class_key": 1635008900,
+      "parameter_binding": {
+        "symbol": "OrbitalBombTurret_UnitParams",
+        "key": 2435458077,
+        "initializer_va": 4759504
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CMobileWallGate",
+      "native_class_key": 1983782839,
+      "parameter_binding": {
+        "symbol": "MobileWallGate_UnitParams",
+        "key": 2458833730,
+        "initializer_va": 4666736
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CPhaseChargeTurret",
+      "native_class_key": 2265683225,
+      "parameter_binding": {
+        "symbol": "PhaseChargeTurret_UnitParams",
+        "key": 3220608927,
+        "initializer_va": 4759696
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CImagingPoleSalvoTurret",
+      "native_class_key": 2932265488,
+      "parameter_binding": {
+        "symbol": "ImagingPoleSalvoTurret_UnitParams",
+        "key": 2409761956,
+        "initializer_va": 4759216
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CMobileWallTruck",
+      "native_class_key": 3177674866,
+      "parameter_binding": {
+        "symbol": "MobileWallTruck_UnitParams",
+        "key": 1551478788,
+        "initializer_va": 4667024
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CMobileWallGunTurret",
+      "native_class_key": 3790027823,
+      "parameter_binding": {
+        "symbol": "MobileWallGunTurret_UnitParams",
+        "key": 3443693784,
+        "initializer_va": 4666064
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CNeutronBombTurret",
+      "native_class_key": 3802080588,
+      "parameter_binding": {
+        "symbol": "NeutronBombTurret_UnitParams",
+        "key": 932958253,
+        "initializer_va": 4758672
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CTectonicTorpedoTurret",
+      "native_class_key": 3960032844,
+      "parameter_binding": {
+        "symbol": "TectonicTorpedoTurret_UnitParams",
+        "key": 61553959,
+        "initializer_va": 4759312
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    },
+    {
+      "native_class": "CMobileWallMissileLauncher",
+      "native_class_key": 4154925012,
+      "parameter_binding": {
+        "symbol": "MobileWallMissileLauncher_UnitParams",
+        "key": 2503470680,
+        "initializer_va": 4666256
+      },
+      "status": "NOT_IMPLEMENTED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+    }
+  ],
+  "linked_component_coverage": "PARTIAL: native constructor/resource dependencies still need guest-side recovery"
+}

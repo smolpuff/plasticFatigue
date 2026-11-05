@@ -1,0 +1,240 @@
+{
+  "schema": "mf.native-coverage.v1",
+  "native_build": {
+    "status": "FINGERPRINTED_STATIC_ONLY",
+    "hash": "26d428f1ee8da3c2c499d85f2c3f002fa19e4cd63f4ae9cdc82c08d9b8547cde",
+    "blocker": null,
+    "installation_report": "Latest director instruction explicitly authorizes static reading of Desktop/GOG Games/Metal Fatigue on the host; 887 files inventoried",
+    "execution_policy": "Never launch, load or execute the original game, installer or DLLs. VM access and provisioning credential use are no longer pursued.",
+    "inventory": "Data/Original/Inventories/desktop-static-20261101.json",
+    "resource_structure": "Data/Original/Inventories/tbdf-structure-20261101.json",
+    "native_exports": "Data/Original/Inventories/native-exports-20261101.json"
+  },
+  "source_evidence": [
+    {
+      "id": "publisher_listing",
+      "url": "https://store.steampowered.com/app/888040/Metal_Fatigue/",
+      "tag": "THIRD_PARTY",
+      "role": "Publisher product description; not binary/runtime verification",
+      "advertised": {
+        "factions": [
+          "Rimtech",
+          "Milagro",
+          "Neuropa"
+        ],
+        "layers": [
+          "surface",
+          "underground",
+          "orbit"
+        ],
+        "campaign_missions": 30,
+        "multiplayer_maps_and_missions": 30,
+        "lan_players": 8,
+        "multiplayer_modes": [
+          "cooperative",
+          "deathmatch"
+        ]
+      }
+    },
+    {
+      "id": "developer_interview_1999",
+      "url": "https://www.combatsim.com/htm/june99/metal2.htm",
+      "tag": "THIRD_PARTY",
+      "role": "Pre-release developer interview; shipped-build verification required",
+      "research_topics": [
+        "four-component Combots",
+        "recover, reuse, sell and research amputated parts",
+        "simultaneous layers",
+        "underground tunnelling",
+        "orbital solar collection",
+        "optional prebuild and multiplayer prebuild timer",
+        "campaign upgrade rewards",
+        "AI general personalities and adaptation"
+      ]
+    }
+  ],
+  "catalogs": [
+    {
+      "category": "executables_and_engine_paths",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "pe_images": 24,
+        "main_named_exports": 985,
+        "code_exports": 912,
+        "data_exports": 73,
+        "direct_calls_to_named_code": 7248,
+        "semantics_complete": false,
+        "registered_native_classes": 202,
+        "registry": "Data/Original/entity-registry.native.json"
+      }
+    },
+    {
+      "category": "resources_and_formats",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "tbdf_files": 540,
+        "container_structures_parsed": 540,
+        "gameplay_fields_decoded": false
+      }
+    },
+    {
+      "category": "factions",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "combot_parts",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "documented_manual_catalog": "combot-parts.manual.json",
+      "evidence": {
+        "native_resource_bundles": 44,
+        "catalog": "Data/Original/catalog.native.json",
+        "individual_native_component_records_decoded": false,
+        "parameter_catalog": "Data/Original/unit-parameters.native.json",
+        "named_parameter_families": 137,
+        "faction_records": 411,
+        "decoded_fields_per_record": 10,
+        "registry": "Data/Original/entity-registry.native.json",
+        "native_classification_and_availability_complete": false,
+        "implementation": "Source/PlasticFatigue/Game",
+        "note": "137 parameter families span these categories; do not add this count across categories or treat it as a playable-unit count"
+      }
+    },
+    {
+      "category": "weapons_and_abilities",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "parameter_catalog": "Data/Original/unit-parameters.native.json",
+        "named_parameter_families": 137,
+        "faction_records": 411,
+        "decoded_fields_per_record": 10,
+        "registry": "Data/Original/entity-registry.native.json",
+        "native_classification_and_availability_complete": false,
+        "implementation": "Source/PlasticFatigue/Game",
+        "note": "137 parameter families span these categories; do not add this count across categories or treat it as a playable-unit count"
+      }
+    },
+    {
+      "category": "units",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "parameter_catalog": "Data/Original/unit-parameters.native.json",
+        "named_parameter_families": 137,
+        "faction_records": 411,
+        "decoded_fields_per_record": 10,
+        "registry": "Data/Original/entity-registry.native.json",
+        "native_classification_and_availability_complete": false,
+        "implementation": "Source/PlasticFatigue/Game",
+        "note": "137 parameter families span these categories; do not add this count across categories or treat it as a playable-unit count"
+      }
+    },
+    {
+      "category": "buildings",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "parameter_catalog": "Data/Original/unit-parameters.native.json",
+        "named_parameter_families": 137,
+        "faction_records": 411,
+        "decoded_fields_per_record": 10,
+        "registry": "Data/Original/entity-registry.native.json",
+        "native_classification_and_availability_complete": false,
+        "implementation": "Source/PlasticFatigue/Game",
+        "note": "137 parameter families span these categories; do not add this count across categories or treat it as a playable-unit count"
+      }
+    },
+    {
+      "category": "economy_and_research",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "implementation": "Source/PlasticFatigue/Game/PlayerEconomy.h",
+        "scope": "Scalar balance and capability-based workforce assignment, plus native incremental construction progress; queue ordering, production state machines, redistribution/power, collection, research and HUD incomplete"
+      }
+    },
+    {
+      "category": "missions_and_triggers",
+      "status": "PARTIAL",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software",
+      "evidence": {
+        "campaign_candidate_directories": 30,
+        "multiplayer_candidate_directories": 30,
+        "catalog": "Data/Original/catalog.native.json",
+        "scenario_semantics_decoded": false
+      }
+    },
+    {
+      "category": "maps_and_layers",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "AI_and_pathing",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "menus_and_commands",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "saves_and_serialization",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "network_modes_and_protocol",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    },
+    {
+      "category": "audio_and_narrative",
+      "status": "UNKNOWN",
+      "native_count": null,
+      "items": [],
+      "required_next": "Recover record semantics and behavior through the authorized host static analysis; reconcile every native item without launching original software"
+    }
+  ],
+  "approved_additions": [
+    {
+      "id": "environment.destructible_buildings",
+      "user_request": "Carry the demonstrated building direction into the actual game with destruction",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "parity_boundary": "Additional destruction must not silently change verified original campaign/navigation/economy behavior"
+    }
+  ]
+}

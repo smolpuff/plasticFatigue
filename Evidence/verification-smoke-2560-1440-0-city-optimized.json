@@ -1,0 +1,61 @@
+{
+  "result": "PASS",
+  "models": 1,
+  "scope": "Packaged artifacts, scripted control-state assertions, captures and performance sample validity. Physical keyboard/mouse delivery and artistic approval are separate checks.",
+  "runtime": {
+    "test": "runtime_smoke",
+    "passed": true,
+    "benchmark": false,
+    "models": 1,
+    "frame_count": 2892,
+    "mean_frame_ms": 8.6455,
+    "average_fps": 115.667,
+    "one_percent_low_fps": 14.271,
+    "mean_game_thread_ms": 1.2203,
+    "mean_render_thread_ms": 8.3047,
+    "mean_gpu_ms": 7.8174,
+    "scope": "benchmark: fixed camera, samples after 10s warmup, no capture during sample; smoke: moving camera and screenshot stalls included. Artistic approval, physical input delivery and gameplay parity not tested"
+  },
+  "captures": [
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\smoke-2560-1440-0-city-optimized\\ProofCaptures\\01_strategic.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "7dbc060ec1d246f11516b4fe8d0e6ddee5010327c7fc1a526858d4c01b3a226f"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\smoke-2560-1440-0-city-optimized\\ProofCaptures\\02_medium.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "030f911897468f2f715198926731bc4af8cd30a6ece5baaafe8872f524df12df"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\smoke-2560-1440-0-city-optimized\\ProofCaptures\\03_exploded.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "f16fc95821c9be4ad04b66aa53481e7561e3d99fd3ec04831f041a6cf962bc3a"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\smoke-2560-1440-0-city-optimized\\ProofCaptures\\04_detached.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "d6a7ebf2ef20449b49d2dd6e0f360c1aa1dae80a24bb2e7a75f0a4f8aa6958af"
+    },
+    {
+      "path": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\smoke-2560-1440-0-city-optimized\\ProofCaptures\\05_macro.png",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "sha256": "8e639c8b2be05bdf3f9934664855f33ad394e14f8e14e5dc777c896634ec292f"
+    }
+  ]
+}
