@@ -79,7 +79,7 @@ private:
     TSharedPtr<SWidget> LANMenu;
     TSharedPtr<SEditableTextBox> LANEndpoint,OnlineCodeEntry;
     TSharedPtr<SButton> LANHostButton,LANJoinButton;
-    uint8 SetupFactions[2]={0,0};
+    uint8 SetupFactions[2]={0,1};
     void CycleSetupFaction(int Seat);
     void StartLocalFromMenu();
     void ToggleLAN();void CloseLANMenu();void EnterLAN(bool Host,const FString& Endpoint);void EnterOnline(bool Host,const FString& Code);void LeaveLAN();void ResetLANPresentation();void TickLAN();void TestLAN();
@@ -104,7 +104,7 @@ private:
     bool bBaseSmoke=false,bBasePassed=true;int32 BaseStage=0;float BaseAfter=0,BaseMoney=0;uint32 BaseFactory=0,BaseSite=0,BaseHangar=0,BaseJet=0;size_t BaseCount=0;void TestBaseSystems();
     enum class BayMenu { Assembly, Inventory, Crew };
     mutable BayMenu BayPanel=BayMenu::Assembly;
-    mutable uint32 PendingFieldPart=0;mutable uint32 MenuEntity=0;mutable int32 MenuPage=0,RefitSlot=0;
+    mutable uint32 MenuEntity=0;mutable int32 MenuPage=0,RefitSlot=0;
     TMap<uint32,uint8> WorldObjectOwners;
     TMap<uint32,TWeakObjectPtr<AStaticMeshActor>> CargoActors;void RenderCargo();bool OrderCargoPickup(uint32 Part, bool OnlyIfCompatible);
     uint32 PickCargo(FVector2D Screen)const;

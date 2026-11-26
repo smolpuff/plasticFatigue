@@ -69,19 +69,23 @@ void CheckStartingFormation(const MatchState& M,uint8_t HostSlot,uint8_t GuestSl
     CHECK(M.Economy(0).Snapshot()==M.Economy(1).Snapshot());
     CHECK(M.AssemblyState().Units.size()==4&&M.AssemblyState().Crews.size()==4);
     std::set<uint32_t> Crews;
+    std::array<unsigned,2> StarterIndex{};
     for(const auto& Entry:M.AssemblyState().Units){
-        const auto Owner=M.Find(Entry.first)->Native.Owner();
+        const auto Id=Entry.first;
+        const auto Owner=M.Find(Id)->Native.Owner();
         const auto Slot=Owner?GuestSlot:HostSlot;
         const auto& U=Entry.second;
-        const auto& F=M.Battle().World.Fighters[M.Battle().Index(Entry.first)];
+        const auto& F=M.Battle().World.Fighters[M.Battle().Index(Id)];
         CHECK(U.Crew&&Crews.insert(U.Crew).second);
         const auto& Crew=M.AssemblyState().Crews.at(U.Crew);
-        CHECK(Crew.Unit==Entry.first&&Crew.Owner==Owner&&!Crew.Lost&&!Crew.Field&&Crew.Health==40);
+        CHECK(Crew.Unit==Id&&Crew.Owner==Owner&&!Crew.Lost&&!Crew.Field&&Crew.Health==40);
         CHECK(F.NativeParts&&F.ArmAttached&&F.LeftArmAttached&&F.LegsAttached);
-        const std::array<uint32_t,4> Loadout={PartCatalog::StartingRangedArm(Slot),SymbolId("CBasicHandArm"),
+        const auto Arms=PartCatalog::StartingArms(Slot,StarterIndex[Owner]++);
+        const std::array<uint32_t,4> Loadout={Arms[0],Arms[1],
                                              SymbolId("CBasicLegs"),SymbolId("CBasicTorso")};
         for(size_t K=0;K<Loadout.size();++K){
             CHECK(U.Parts[K].Type==Loadout[K]&&U.Parts[K].Slot==Slot);
+            if(K<2)CHECK(PartCatalog::Starter(Loadout[K],Slot));
             CHECK(F.Health[K]==F.MaximumHealth[K]&&F.Health[K]==EntityTypeCatalog::Parameters(Loadout[K],Slot)->MaximumHealth);
         }
         CHECK(F.Health[0]==F.ArmHealth&&F.Health[3]==F.HullHealth);

@@ -98,7 +98,7 @@ void AGameMatchPawn::ResetLANPresentation()
     RuinAt.Empty();DamageStages.Empty();NextDamageSmoke.Empty();
     if(BattleEffects)BattleEffects->Destroy();BattleEffects=GetWorld()->SpawnActor<ACombinedBattleEffects>();
     if(LayerTerrain)LayerTerrain->Destroy();LayerTerrain=GetWorld()->SpawnActor<ALayerTerrainView>();
-    BattleRevision=UINT64_MAX;MenuEntity=0;PendingFieldPart=0;ActiveLayer=0;
+    BattleRevision=UINT64_MAX;MenuEntity=0;ActiveLayer=0;
     if(auto* PC=Cast<APlayerController>(GetController()))if(auto* HUD=Cast<AGameMatchHUD>(PC->GetHUD()))HUD->ResetCombatFeedback();
     SetLayer(0);ResetCamera();PresentedPlayer=255;
 }

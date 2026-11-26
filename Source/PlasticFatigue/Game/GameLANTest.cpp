@@ -77,7 +77,8 @@ void AGameMatchPawn::TestLAN()
         LANEndpoint->SetText(FText::FromString(Endpoint));
         // Exercise the same actual Slate buttons a player clicks.
         LANFinalHash=Match()->GameState().Hash();
-        if(Host && !FParse::Param(FCommandLine::Get(),TEXT("MirrorStartSmoke")) && !FParse::Param(FCommandLine::Get(),TEXT("LANConnectionSmoke"))){CycleSetupFaction(0);CycleSetupFaction(1);CycleSetupFaction(1);}
+        if(Host&&FParse::Param(FCommandLine::Get(),TEXT("MirrorStartSmoke"))){CycleSetupFaction(1);CycleSetupFaction(1);}
+        else if(Host&&!FParse::Param(FCommandLine::Get(),TEXT("LANConnectionSmoke"))){CycleSetupFaction(0);CycleSetupFaction(1);}
         auto Button=Host?LANHostButton:LANJoinButton;Button->SimulateClick();
         if(Host)Check(!Match()->NetworkReady()&&Match()->GameState().Tick()==0,TEXT("host_waits_at_start_for_guest"));
         Check(Match()->IsNetworkMatch()&&!LANMenuOpen(),TEXT("menu_button_starts_match"));LANStage=1;

@@ -134,7 +134,7 @@ void UMatchSubsystem::StartDevelopmentMatch()
 {
     if(bGameStarted)return;bGameStarted=true;
     const bool WorldResources=!FParse::Param(FCommandLine::Get(),TEXT("RTSControlsSmoke"))&&!FParse::Param(FCommandLine::Get(),TEXT("CombinedDemoSmoke"))&&!FParse::Param(FCommandLine::Get(),TEXT("IntegratedMatchSmoke"))&&!FParse::Param(FCommandLine::Get(),TEXT("MatchListen"))&&!FString(FCommandLine::Get()).Contains(TEXT("MatchJoin="));
-    Game.Begin(FatigueGame::DevelopmentScenario(WorldResources));Accumulator=0;
+    Game.Begin(FatigueGame::DevelopmentScenario(WorldResources,0,WorldResources?1:0));Accumulator=0;
     const bool Listen=FParse::Param(FCommandLine::Get(),TEXT("MatchListen"));FString Join;
     FParse::Value(FCommandLine::Get(),TEXT("MatchJoin="),Join);
     if((Listen||!Join.IsEmpty())&&FParse::Param(FCommandLine::Get(),TEXT("NetworkMatchSmoke")))

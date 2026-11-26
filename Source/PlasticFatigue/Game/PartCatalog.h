@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include "NativeGameData.h"
 #include <string_view>
 namespace FatigueGame {
@@ -80,6 +81,20 @@ class PartCatalog {public:
  }
  static uint32_t StartingRangedArm(uint8_t Slot){
      return SymbolId(Slot==0?"CEnergyBlasterArm":Slot==1?"CGattlingGunArm":"CHomingMissilesArm");
+ }
+ static std::array<uint32_t,2> StartingArms(uint8_t Slot,unsigned Index){
+     static const std::array<uint32_t,2> Loadouts[3][3]={
+         {{SymbolId("CEnergyBlasterArm"),SymbolId("CKatanaSwordArm")},
+          {SymbolId("CLongMissileArm"),SymbolId("CEnergyShieldArm")},
+          {SymbolId("CLaserSwordArm"),SymbolId("CArmorFistArm")}},
+         {{SymbolId("CGattlingGunArm"),SymbolId("CAxeArm")},
+          {SymbolId("CCarpetBombArm"),SymbolId("CHammerHandArm")},
+          {SymbolId("CBladeFistArm"),SymbolId("CGattlingGunArm")}},
+         {{SymbolId("CHomingMissilesArm"),SymbolId("CRotaryBladeArm")},
+          {SymbolId("CPlasmaCannonArm"),SymbolId("CShieldArm")},
+          {SymbolId("CSniperLaserArm"),SymbolId("CElectroGripArm")}}
+     };
+     return Loadouts[Slot][Index%3];
  }
  static const char* DisplayName(uint32_t Type,uint8_t /*Slot*/){
      if(Type==SymbolId("CBasicHandArm"))return "Basic Arm";

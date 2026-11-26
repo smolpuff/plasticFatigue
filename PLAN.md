@@ -1148,6 +1148,12 @@ After these systems: exhaustive original missions/maps/story/progression and ful
 - Built the editor and Windows package with Tools/build-game.ps1. UnrealPak container inspection found all seven replacements and zero denoiser models. Verified the ZIP’s cooked containers against the tested candidate. Separate engine lookup tables for rendering use 64 tiles of 128×128 each.
 - Packaged faction-arm rendering, mixed and mirror local two-player matches, and EOS lobby creation passed. Tools/package-friend-test.py produced a CRC-verified 427,034,137-byte private friend ZIP (previously 635,999,653 bytes). See Evidence/Tests/friend-test-package.json. Separate internet peer gameplay and director visual approval remain open.
 
+#### Fixed-side battlefield arm pickup and varied starting equipment — 2026-11-25
+
+- Clicking a loose arm issues a field pickup immediately, including when both slots are empty. Dropped arms retain their left or right side from salvage appearance or saved provenance. A matching occupied slot can swap in the new arm and leave the old arm at the pickup location. Group orders prefer a vacant compatible slot, then the closest eligible Combot. Unassigned factory arms prefer an empty slot.
+- New matches default to Rimtech versus MilAgro, with both factions still selectable. Each faction has distinct starting arm pairs for the first two Combots and a third pair where the local formation has a third Combot. Current saves retain their fitted parts.
+- Focused field recovery and LAN gameplay tests passed. The Windows package built and passed FieldRecoveryTest through actual rendered mouse input, including pickup after both arms were ejected, a same-side foreign swap with the opposite slot empty, and damage from the fitted weapon. The visual approval and original comparison remain open.
+
 ### Definition of verified item
 
 An item may change to `VERIFIED` only when **(1)** original reference confirmed where applicable, **(2)** code/content truly implemented in production, **(3)** game executable built and run, **(4)** automated/original-comparison tests passed, and **(5)** evidence recorded. Never use percentage complete based solely on docs or compile success. Report actual missing work after each session without asking for homework.
