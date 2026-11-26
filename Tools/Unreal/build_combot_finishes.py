@@ -1,5 +1,7 @@
 """Dedicated physically-scaled PBR finishes for new models only. Old sample intact."""
+from pathlib import Path
 import unreal as u
+R=Path(u.Paths.project_dir()).resolve()
 L=u.MaterialEditingLibrary;EA=u.EditorAssetLibrary;A=u.AssetToolsHelpers.get_asset_tools()
 DEST='/Game/Combots/Materials';EA.make_directory(DEST)
 def E(m,c):return L.create_material_expression(m,c)
@@ -8,12 +10,12 @@ def V(m,v):n=E(m,u.MaterialExpressionConstant3Vector);n.set_editor_property('con
 def link(a,o,b,i):assert L.connect_material_expressions(a,o,b,i)
 def op(m,c,a,b):n=E(m,c);link(a,'',n,'A');link(b,'',n,'B');return n
 def prop(m,n,p,out=''):assert L.connect_material_property(n,out,p)
-normal=u.load_asset('/Game/VisualProof/Environment/rusty_metal_02_nor_dx_4k')
-rough=u.load_asset('/Game/VisualProof/Environment/rusty_metal_02_rough_4k')
+normal=u.load_asset('/Game/VisualProof/Environment/rusty_metal_02_nor_dx_1k')
+rough=u.load_asset('/Game/VisualProof/Environment/rusty_metal_02_rough_1k')
 micro=u.load_asset('/Game/VisualProof/Materials/Microfinish');assert normal and rough and micro
-photo_path=DEST+'/rusty_metal_02_diff_4k'
+photo_path=DEST+'/rusty_metal_02_diff_1k'
 if not EA.does_asset_exist(photo_path):
- task=u.AssetImportTask();task.filename=str(R/'Art/External/PolyHaven/rusty_metal_02/rusty_metal_02_diff_4k.jpg');task.destination_path=DEST;task.automated=True;task.save=True;A.import_asset_tasks([task])
+ task=u.AssetImportTask();task.filename=str(R/'Art/ReferenceTextures/Surfaces/rusty_metal_02_diff_1k.png');task.destination_path=DEST;task.automated=True;task.save=True;A.import_asset_tasks([task])
 photo=u.load_asset(photo_path);assert photo
 for name,col,metal,r in [('Paint_Blue',(.10,.19,.29),.42,.34),('Paint_White',(.64,.69,.70),.32,.39),('Gunmetal',(.055,.069,.074),.86,.32),('Steel',(.30,.34,.36),.95,.27),('Rubber',(.015,.022,.024),.02,.66),('Warning',(.52,.37,.13),.55,.32),('Optics',(.05,.30,.26),.35,.20),('Bone',(.59,.56,.40),.05,.45)]:
  path=DEST+'/'+name;m=u.load_asset(path) if EA.does_asset_exist(path) else A.create_asset(name,DEST,u.Material,u.MaterialFactoryNew())

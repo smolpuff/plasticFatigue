@@ -504,7 +504,7 @@ for STYLE,NAME in [(1,'RimTech'),(2,'MilAgro'),(3,'Neuropa')]:
     axis=max(range(3),key=lambda i:abs(face.normal[i]));axes=[i for i in range(3) if i!=axis]
     for li in face.loop_indices:
      q=ob.matrix_world@ob.data.vertices[ob.data.loops[li].vertex_index].co;physical.data[li].uv=(q[axes[0]]*.75,q[axes[1]]*.75)
- normal_path=R/'Art/External/PolyHaven/rusty_metal_02/rusty_metal_02_nor_dx_4k.png'
+ normal_path=R/'Art/ReferenceTextures/Surfaces/rusty_metal_02_nor_dx_1k.png'
  if normal_path.exists():
   image=bpy.data.images.load(str(normal_path),check_existing=True);image.colorspace_settings.name='Non-Color'
   for material in mats[:7]:

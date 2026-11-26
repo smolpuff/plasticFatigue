@@ -10,7 +10,7 @@ def link(a,o,b,i):assert L.connect_material_expressions(a,o,b,i),(o,i)
 def op(m,c,a,b):e=E(m,c);link(a,'',e,'A');link(b,'',e,'B');return e
 tex={}
 for kind,suffix in [('Normal','nor_dx'),('Rough','rough'),('AO','ao')]:
- t=u.AssetImportTask();t.filename=str(R/'Art'/'External'/'PolyHaven'/'rusty_metal_02'/('rusty_metal_02_'+suffix+'_4k.png'));t.destination_path='/Game/VisualProof/Environment';t.automated=True;t.replace_existing=True;t.save=True;A.import_asset_tasks([t]);a=u.load_asset(t.imported_object_paths[0]);a.set_editor_property('srgb',False)
+ t=u.AssetImportTask();t.filename=str(R/'Art'/'ReferenceTextures'/'Surfaces'/('rusty_metal_02_'+suffix+'_1k.png'));t.destination_path='/Game/VisualProof/Environment';t.automated=True;t.replace_existing=True;t.save=True;A.import_asset_tasks([t]);a=u.load_asset(t.imported_object_paths[0]);a.set_editor_property('srgb',False)
  if kind=='Normal':a.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP)
  EA.save_loaded_asset(a);tex[kind]=a
 for name,color,metal,rough in [('Paint_Blue',(.023,.105,.27),.05,.28),('Paint_White',(.5,.53,.55),.03,.32),('Gunmetal',(.18,.20,.22),.9,.18),('Steel',(.5,.52,.54),1.,.16)]:

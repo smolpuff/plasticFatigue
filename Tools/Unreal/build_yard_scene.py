@@ -23,7 +23,7 @@ uv=op(m,u.MaterialExpressionMultiply,xy,C(m,1/300))
 uv2=op(m,u.MaterialExpressionMultiply,xy,C(m,1/710))
 noise=E(m,u.MaterialExpressionNoise);noise.set_editor_property('scale',.0012);noise.set_editor_property('levels',3);noise.set_editor_property('quality',1);noise.set_editor_property('output_min',0);noise.set_editor_property('output_max',1)
 def sample(name,normal=False,coords=uv):
- e=E(m,u.MaterialExpressionTextureSample);e.set_editor_property('texture',u.load_asset('/Game/VisualProof/Environment/asphalt_02_'+name+'_4k'));e.set_editor_property('sampler_type',u.MaterialSamplerType.SAMPLERTYPE_NORMAL if normal else u.MaterialSamplerType.SAMPLERTYPE_COLOR if name=='diff' else u.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);link(coords,'',e,'UVs');return e
+ e=E(m,u.MaterialExpressionTextureSample);e.set_editor_property('texture',u.load_asset('/Game/VisualProof/Environment/asphalt_02_'+name+'_1k'));e.set_editor_property('sampler_type',u.MaterialSamplerType.SAMPLERTYPE_NORMAL if normal else u.MaterialSamplerType.SAMPLERTYPE_COLOR if name=='diff' else u.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR);link(coords,'',e,'UVs');return e
 base=lerp(m,sample('diff'),sample('diff',coords=uv2),noise)
 puddle=op(m,u.MaterialExpressionMultiply,op(m,u.MaterialExpressionSubtract,noise,C(m,.58)),C(m,3.6));clamp=E(m,u.MaterialExpressionClamp);link(puddle,'',clamp,'')
 base=op(m,u.MaterialExpressionMultiply,base,op(m,u.MaterialExpressionSubtract,C(m,1),op(m,u.MaterialExpressionMultiply,clamp,C(m,.45))))

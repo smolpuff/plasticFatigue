@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "recorded_utc": "2026-11-25T09:00:03.1835791Z",
-  "artifacts": "Evidence/Runs/eos-connection-20261125T090000113",
-  "inner_exe_sha256": "c3b61fef923090afe5d4ee5dd889672ec4882b260d50b06c87d32375858dc281",
+  "recorded_utc": "2026-11-26T03:40:10.0716637Z",
+  "artifacts": "Evidence/Runs/eos-connection-20261126T034006495",
+  "inner_exe_sha256": "38a65a4cd48574c44aace889366c4fceb5bbc7c9dd96e34ad3a95aceaf9948a1",
   "report": {
     "passed": true,
     "signed_in": true,

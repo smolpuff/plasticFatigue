@@ -32,7 +32,7 @@ assert set(settings['PlasticFatigue.EOS']) == {'productid','sandboxid','deployme
 files.append(client_config)
 archive = root / 'Builds/plasticFatigue-friend-test.zip'
 staging = archive.with_suffix('.zip.tmp')
-with zipfile.ZipFile(staging, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+with zipfile.ZipFile(staging, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for p in files:
         z.write(p, 'plasticFatigue/' + p.relative_to(source).as_posix())
     z.writestr('plasticFatigue/PLAY.txt',

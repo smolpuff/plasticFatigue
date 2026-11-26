@@ -6,7 +6,7 @@ levels=u.get_editor_subsystem(u.LevelEditorSubsystem);actors=u.get_editor_subsys
 levels.load_level('/Game/VisualProof/VisualProofLevel')
 textures={}
 for kind,suffix in [('Diffuse','diff'),('Normal','nor_dx'),('Rough','rough')]:
- t=u.AssetImportTask();t.filename=str(R/'Art'/'External'/'PolyHaven'/'asphalt_02'/('asphalt_02_'+suffix+'_4k.png'));t.destination_path='/Game/VisualProof/Environment';t.automated=True;t.replace_existing=True;t.save=True;A.import_asset_tasks([t]);tex=u.load_asset(t.imported_object_paths[0]);textures[kind]=tex
+ t=u.AssetImportTask();t.filename=str(R/'Art'/'ReferenceTextures'/'Surfaces'/('asphalt_02_'+suffix+'_1k.png'));t.destination_path='/Game/VisualProof/Environment';t.automated=True;t.replace_existing=True;t.save=True;A.import_asset_tasks([t]);tex=u.load_asset(t.imported_object_paths[0]);textures[kind]=tex
  if kind=='Normal':tex.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP);tex.set_editor_property('srgb',False)
  elif kind=='Rough':tex.set_editor_property('srgb',False)
  EA.save_loaded_asset(tex)
