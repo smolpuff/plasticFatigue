@@ -2,12 +2,13 @@
 #include "Game/MatchSession.h"
 #include <cstdio>
 #include <cstdlib>
+#include <source_location>
 using namespace FatigueGame;
 using FatigueMatch::Layer;using FatigueMatch::Kind;using FatigueMatch::Result;
 #define CHECK(c) do{if(!(c)){std::fprintf(stderr,"FAIL line %d: %s\n",__LINE__,#c);std::exit(1);}}while(false)
 MatchState Fixture(){GridNavigation G;G.Width=80;G.Cell=300;G.Minimum=-12000;G.Blocked.resize(6400);G.Occluded.resize(6400);auto M=DevelopmentScenario(true);CHECK(M.EnableDevelopmentBattle(G));CHECK(M.EnableLayerWorld());CHECK(M.TerrainState().Valid());return M;}
 bool Command(MatchSession& S,uint32_t Id,Order Action,int X=0,int Y=0,uint32_t Target=0){return S.Submit({S.Tick()+1,S.State().NextSequence(0),0,Id,Action,X,Y,Target})==Result::Accepted;}
-template<class P> void Until(MatchSession& S,P Predicate,int Limit=2400){for(int I=0;I<Limit&&!Predicate();++I)S.Step();if(!Predicate()){for(const auto& P:S.Positions().Entities())std::fprintf(stderr,"entity %u layer %d xy %d %d moving %d route %zu\n",P.Id,int(P.Battlefield),P.X,P.Y,P.Moving,S.Find(P.Id)->Route.size());for(const auto& Pair:S.State().TerrainState().Work){const auto& J=Pair.second;std::fprintf(stderr,"job %u kind %d cell %d front %d remaining %u stall %u started %d\n",J.Entity,J.Kind,J.Cell,J.Front,J.Remaining,J.Stall,J.Started);}}CHECK(Predicate());}
+template<class P> void Until(MatchSession& S,P Predicate,int Limit=2400,std::source_location Call=std::source_location::current()){for(int I=0;I<Limit&&!Predicate();++I)S.Step();if(!Predicate()){std::fprintf(stderr,"predicate line %u, transfers %llu failed %llu\n",Call.line(),(unsigned long long)S.State().TerrainState().Transfers,(unsigned long long)S.State().TerrainState().FailedTransfers);for(const auto& P:S.Positions().Entities())std::fprintf(stderr,"entity %u layer %d xy %d %d moving %d route %zu\n",P.Id,int(P.Battlefield),P.X,P.Y,P.Moving,S.Find(P.Id)->Route.size());for(const auto& Pair:S.State().TerrainState().Work){const auto& J=Pair.second;std::fprintf(stderr,"job %u kind %d cell %d front %d remaining %u stall %u started %d\n",J.Entity,J.Kind,J.Cell,J.Front,J.Remaining,J.Stall,J.Started);}}CHECK(Predicate());}
 void RoundTrip(MatchSession& S){const auto Bytes=S.Save();MatchSession T;CHECK(T.Load(Bytes));CHECK(T.Save()==Bytes);CHECK(T.CheckReplay());CHECK(S.CheckReplay());}
 int main(){
  {MatchSession S;S.Begin(Fixture());CHECK(S.Objects().size()==12);CHECK(S.State().TerrainState().At(Layer::Underground,2200,2200)==Ground::Rock);CHECK(!Command(S,1,Order::Travel,0,0,1));CHECK(!Command(S,8,Order::Dig,9000,3000));

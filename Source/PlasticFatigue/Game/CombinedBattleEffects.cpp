@@ -61,6 +61,17 @@ void ACombinedBattleEffects::Present(const FatigueGame::DevelopmentBattle& Battl
  for(const auto& C:Battle.Cues)if(C.Sequence>LastCue){LastCue=C.Sequence;const auto& E=C.Event;if(E.Layer!=Layer)continue;const FVector P(E.Position.X,E.Position.Y,E.Position.Z);if(!VisiblePoint(P))continue;
   if(E.Type==CombatSample::EventType::Shot)++Shots;else if(E.Type==CombatSample::EventType::ProjectileHit)++Hits;else if(E.Type==CombatSample::EventType::MeleeHit)++Melee;else if(E.Type==CombatSample::EventType::ArmSevered)++Severs;
   if(E.Type==CombatSample::EventType::AttackStarted)continue;
+  if(E.Type==CombatSample::EventType::MeleeHit && E.Source>0 && E.Source<=Battle.World.ActiveCount){
+    const auto& Source=Battle.World.Fighters[E.Source-1];const auto ImpactRole=Source.Weapons[Source.ActiveArm].Role;
+    if(ImpactRole==CombatSample::ArmRole::ElectroGrip||ImpactRole==CombatSample::ArmRole::LaserSword||ImpactRole==CombatSample::ArmRole::RotaryBlade){
+        for(int J=0;J<8&&BattleParticles.Num()<512;++J){
+            const FVector V=FVector(FMath::Cos(J*PI/4)*290,FMath::Sin(J*PI/4)*290,110+J*17);
+            BattleParticles.Add({P,V,0,.15f+J*.012f,19.f,3});
+        }
+        if(ImpactRole==CombatSample::ArmRole::ElectroGrip && ElectroImpact && E.Target>0 && E.Target<=Battle.World.ActiveCount)
+            ElectroImpact(Battle.Entity(E.Target-1),Battle.World.Tick/30.f);
+    }
+  }
   const int WeaponKind=E.WeaponKind>=0?E.WeaponKind:E.Damage==9?0:1;
   if(E.Type==CombatSample::EventType::Shot){for(int I=0;I<3&&BattleParticles.Num()<512;++I)BattleParticles.Add({P,FVector::ZeroVector,0,.12f,70.f,WeaponKind==0?3:0});}
   else Blast(P,E.Type==CombatSample::EventType::Destroyed?3.f:E.Type==CombatSample::EventType::ArmSevered?1.5f:E.Type==CombatSample::EventType::MeleeHit?.65f:WeaponKind==1?1.2f:WeaponKind==2?.35f:.75f,E.Type==CombatSample::EventType::MeleeHit?2:E.Type==CombatSample::EventType::ProjectileHit?(WeaponKind==0?1:WeaponKind==2?2:0):0);
@@ -134,7 +145,11 @@ void ACombinedBattleEffects::RenderBattleEffects(float Delta)
         if(!P.Active||P.Layer!=ActiveLayer)continue;
         const FVector Position(P.Position.X,P.Position.Y,P.Position.Z),Previous(P.Previous.X,P.Previous.Y,P.Previous.Z);
         if(!VisiblePoint(Position))continue;const FVector Dir=(Position-Previous).GetSafeNormal();
-        if(P.Missile)
+        if(P.Carpet){
+            DebrisVisuals->AddInstance(FTransform(Dir.Rotation(),Position,FVector(.42,.28,.28)),true);
+            if(Exhaust&&BattleParticles.Num()<512)BattleParticles.Add({Position,-Dir*40,0,.26f,18.f,1});
+        }
+        else if(P.Missile)
         {
             MissileVisuals->AddInstance(FTransform(Dir.Rotation(),Position,FVector(1)),true);
             for(int I=0;Exhaust&&I<3&&BattleParticles.Num()<512;++I) BattleParticles.Add({Position-Dir*(55+I*25),-Dir*45+FVector(0,0,15),0,.65f,45.f,1});

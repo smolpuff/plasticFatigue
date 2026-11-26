@@ -1,4 +1,4 @@
-param([ValidateSet('Editor','Map','Package','DataTest','IntegrationTest','ControlsTest','CombinedTest','WorldTest','BuildingTest','WindowTest','BaseTest','WorkshopTest','AssemblyTest','WeaponsTest','ElevatorTest','SalvageTest','TechnologyTest','FactionModelsTest','DirectorModelsTest','ReconTest','RecoveryTest','FieldRecoveryTest')][string]$Stage='Package',[ValidateSet('Development','Combined','Candidate','BaseCandidate','CombatHUDCandidate')][string]$ArchiveName='CombatHUDCandidate')
+param([ValidateSet('Editor','Map','Package','DataTest','IntegrationTest','ControlsTest','CombinedTest','WorldTest','BuildingTest','WindowTest','BaseTest','WorkshopTest','AssemblyTest','WeaponsTest','ElevatorTest','SalvageTest','TechnologyTest','FactionModelsTest','DirectorModelsTest','ReconTest','RecoveryTest','FieldRecoveryTest')][string]$Stage='Package',[ValidateSet('Development','Combined','Candidate','BaseCandidate','CombatHUDCandidate','HUDRefreshCandidate')][string]$ArchiveName='CombatHUDCandidate')
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root

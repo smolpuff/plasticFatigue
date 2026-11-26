@@ -62,6 +62,10 @@ void UMatchSubsystem::Tick(float DeltaTime)
         if(bNetworkSmoke)TestNetwork(DeltaTime);
         if(bFinished)return;
         if(Network->IsClient()){return;}
+        if(bAwaitingGuest){
+            if(!Network->GuestReceivedStart()){Network->Publish(Game);return;}
+            bAwaitingGuest=false;
+        }
         if(bNetworkFrozen||(bNetworkSmoke&&!bNetworkStarted)){Network->Publish(Game);return;}
     }
     // 30Hz is remake infrastructure tuning, not a recovered original tick rate.
@@ -69,7 +73,7 @@ void UMatchSubsystem::Tick(float DeltaTime)
     // Freeze the fractional render clock as well as authoritative ticks. Keeping
     // it cycling while paused would rewind interpolation on resume.
     if(!bSmoke&&Game.State().IsPaused())return;
-    Accumulator+=FMath::Max(0.0,double(DeltaTime))*(FParse::Param(FCommandLine::Get(),TEXT("TechnologyCapture"))?20.:1.);
+    Accumulator+=FMath::Max(0.0,double(DeltaTime))*(FParse::Param(FCommandLine::Get(),TEXT("GameplayFunctionSmoke"))?GameplaySmokeSpeed:FParse::Param(FCommandLine::Get(),TEXT("TechnologyCapture"))?20.:1.);
     int Steps=0;
     while(Accumulator>=1.0/30.0&&Steps++<120)
     {
@@ -155,7 +159,18 @@ FatigueMatch::Result UMatchSubsystem::SubmitGameCommand(const FatigueGame::Match
     if(Network->IsClient())return Network->Submit(C);
     auto Owned=C;Owned.Player=0;Owned.Tick=Game.Tick()+1;Owned.Sequence=Game.State().NextSequence(0);return Game.Submit(Owned);
 }
-bool UMatchSubsystem::StartLAN(bool Host,const FString& Endpoint)
+bool UMatchSubsystem::NewLocalMatch(uint8 LocalFaction,uint8 EnemyFaction)
+{
+    if(Network||LocalFaction>=3||EnemyFaction>=3)return false;
+    auto Grid=Game.State().Navigation();
+    auto Previous=MakeUnique<FatigueGame::MatchSession>(MoveTemp(Game));
+    Game.Begin(FatigueGame::DevelopmentScenario(true,LocalFaction,EnemyFaction));
+    if(!ConfigureDevelopmentBattle(std::move(Grid),true,true,true)){
+        Game=MoveTemp(*Previous);return false;
+    }
+    Accumulator=0;return true;
+}
+bool UMatchSubsystem::StartLAN(bool Host,const FString& Endpoint,uint8 LocalFaction,uint8 GuestFaction)
 {
     if(Network)return false;
     FString Address=Endpoint.TrimStartAndEnd(),PortText;int32 Port=28740;
@@ -166,27 +181,27 @@ bool UMatchSubsystem::StartLAN(bool Host,const FString& Endpoint)
     }
     if(Port<1024||Port>65535||(!Host&&Address.IsEmpty()))return false;
     FatigueGame::MatchState Initial;
-    if(Host&&!FatigueGame::MultiplayerScenario(Game.State().Navigation(),Initial))return false;
+    if(Host&&!FatigueGame::MultiplayerScenario(Game.State().Navigation(),Initial,LocalFaction,GuestFaction))return false;
     auto Transport=MakeUnique<FMatchTransport>();
     if(!Transport->Start(TEXT("0.0.0.0"),Port,Host?FString():Address,2))return false;
-    BeforeLAN=Game;Network=MoveTemp(Transport);Accumulator=0;bNetworkFrozen=false;
+    BeforeLAN=Game;bAwaitingGuest=Host;Network=MoveTemp(Transport);Accumulator=0;bNetworkFrozen=false;
     if(Host)Game.Begin(std::move(Initial));
     return true;
 }
-bool UMatchSubsystem::StartOnline(bool Host,const FString& Code)
+bool UMatchSubsystem::StartOnline(bool Host,const FString& Code,uint8 LocalFaction,uint8 GuestFaction)
 {
     if(Network)return false;
     FatigueGame::MatchState Initial;
-    if(Host&&!FatigueGame::MultiplayerScenario(Game.State().Navigation(),Initial)){LastConnectionError=TEXT("Could not prepare the online battlefield");return false;}
+    if(Host&&!FatigueGame::MultiplayerScenario(Game.State().Navigation(),Initial,LocalFaction,GuestFaction)){LastConnectionError=TEXT("Could not prepare the online battlefield");return false;}
     auto Service=MakeShared<FEOSMatchService>();
     if(!Service->Start(Host,Code)){LastConnectionError=Service->Status();return false;}
     auto Transport=MakeUnique<FMatchTransport>();Transport->StartOnline(Service);
-    BeforeLAN=Game;Network=MoveTemp(Transport);Accumulator=0;bNetworkFrozen=false;LastConnectionError.Empty();
+    BeforeLAN=Game;bAwaitingGuest=Host;Network=MoveTemp(Transport);Accumulator=0;bNetworkFrozen=false;LastConnectionError.Empty();
     if(Host)Game.Begin(std::move(Initial));return true;
 }
 void UMatchSubsystem::LeaveLAN()
 {
-    Network.Reset();Accumulator=0;bNetworkFrozen=false;
+    Network.Reset();Accumulator=0;bNetworkFrozen=false;bAwaitingGuest=false;
     Game=std::move(BeforeLAN);
 }
 bool UMatchSubsystem::SaveMatch(const FString& Path) const

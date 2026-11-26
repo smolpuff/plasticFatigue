@@ -1,13 +1,17 @@
 {
   "passed": true,
-  "recorded_utc": "2026-11-05T02:30:23.4161265Z",
-  "artifacts": "Evidence/Runs/eos-connection-20261105T023019072",
-  "inner_exe_sha256": "d061adbda76088ef41f5373ecf76fed72a3dd5ec3bd156f1e46ea2c59f6dc250",
+  "recorded_utc": "2026-11-25T09:00:03.1835791Z",
+  "artifacts": "Evidence/Runs/eos-connection-20261125T090000113",
+  "inner_exe_sha256": "c3b61fef923090afe5d4ee5dd889672ec4882b260d50b06c87d32375858dc281",
   "report": {
     "passed": true,
     "signed_in": true,
     "lobby_ready": true,
     "host": true,
+    "max_players": 2,
+    "free_seats": 1,
+    "join_by_code": true,
+    "forced_relay": true,
     "peer_gameplay_tested": false
   },
   "scope": "Actual packaged EOS Connect DeviceID sign-in and hosted lobby; forced-relay configuration accepted. No remote peer, relay packet delivery or internet gameplay qualification."

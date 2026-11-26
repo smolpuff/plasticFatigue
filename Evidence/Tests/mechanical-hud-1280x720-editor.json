@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-17T20:02:46.2102721Z",
+  "artifacts": "Evidence/Runs/mechanical-hud-20261117T200227451",
+  "binary_sha256": "80a81c82b1798fc5102dc616f46ee8d67a16f05ec8d13b3a129e54b2ff4fe236",
+  "width": 1280,
+  "height": 720,
+  "packaged": false,
+  "report": {
+    "passed": true,
+    "stage": 10,
+    "scope": "actual mouse selection/commands/move/stop/pause/save/load/layers/build controls; no original UI pixel-parity claim"
+  },
+  "scope": "Actual rendered mouse selection, arm commands, move, stop, pause, isolated save/load, layers and construction selection; no native visual parity claim"
+}

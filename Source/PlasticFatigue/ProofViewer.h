@@ -27,12 +27,18 @@ public:
     void ToggleExploded();
     void SetArtParts(const std::array<uint8_t,4>& Styles);
     void SetReferenceArt(bool Value);
+    void SetArmEquipment(uint32 Right,uint32 Left,uint8 RightOrigin=0,uint8 LeftOrigin=0);
+    static FString EquipmentPath(uint32 Type,uint8 Origin=0);
+    static FTransform EquipmentMount(uint32 Type,bool Left,uint8 Style);
+    static FString EquipmentForearm(bool Left,uint8 Style);
+    UStaticMeshComponent* InstalledEquipment(int Slot)const{return Equipment.IsValidIndex(Slot)?Equipment[Slot].Get():nullptr;}
     const std::array<uint8_t,4>& ArtParts()const{return VisualStyles;}
     void SetUninstalledArms(bool Right,bool Left);
     void ConcealRecoveredParts(uint8 Mask);
     void DetachArm();
     void DetachPart(CombatSample::Part Part);
     void SetTeam(int32 Value) { Team=Value;SetFinish(1); }
+    void ElectroShock(float Time){LastElectricHit=Time;}
     void CombatPose(float Time,float Walk,float Swing,float AimYaw,float Alpha=0);
     void BattlePose(const CombatSample::Fighter& Fighter);
     void PresentTransform(FVector Position,float Yaw,uint64 Tick,float Alpha);
@@ -42,6 +48,7 @@ public:
     bool PartPhysics(CombatSample::Part Part) const;
     void Restore();
     void SetFinish(int32 Finish);
+    static void ApplyPartFinish(UStaticMeshComponent* Piece, uint8 Style, int32 Team, int32 Finish = 1);
     void ToggleAnimation() { bAnimating = !bAnimating; }
     bool IsExploded() const { return bExploded; }
     bool IsDetached() const { return bDetached; }
@@ -78,7 +85,7 @@ private:
     bool bLeftDetached=false,bLegsDetached=false,bCombatPose=false;
     float PoseTime=0,WalkAmount=0,SwingAmount=0,AimAngle=0,PoseBudget=0,GaitPhase=0,LegYaw=0;
     float LastPoseTime=-1;
-    float PoseAlpha=0;
+    float PoseAlpha=0, LastElectricHit=-1;
     CombotMotion::State Motion;
     bool bPresentationReady=false;
     uint64 PresentationTick=0;
@@ -88,6 +95,10 @@ private:
     uint8_t StyleFor(const UStaticMeshComponent* Piece)const;
     void RefreshArmMeshes();
     bool bReferenceArt=false;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Equipment;
+    std::array<uint32,2> EquipmentTypes{};
+    std::array<uint8,2> EquipmentOrigins{};
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> EquipmentRotors;
     uint8 RangedPresentation=0;
     int32 Team=0;
     UStaticMeshComponent* AddPiece(const TCHAR* Name, USceneComponent* Parent, FVector Relative);

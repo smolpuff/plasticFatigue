@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "packaged": false,
+  "binary_sha256": "7a8863bee4154868b63ee436103dccbd30151177a31376c6bb1bdf407028d5b1",
+  "artifacts": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\crew-20261118T080443571",
+  "report": {
+    "passed": true,
+    "stage": 7,
+    "detail": "ejection, selection, HUD portrait, moving shin, stop, staffed building evacuation and cooked LODs",
+    "fieldEntity": 25,
+    "modules": 15,
+    "walkingStaff": 5
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "archive": "Builds\\plasticFatigue-friend-test.zip",
+  "bytes": 635999653,
+  "sha256": "12f252f777f78e8ba2314c4280f17e695f41ffb457fa3350801c742ac6618b5c",
+  "inner_exe_sha256": "c3b61fef923090afe5d4ee5dd889672ec4882b260d50b06c87d32375858dc281",
+  "runtime_files": 49,
+  "saved_data_included": false,
+  "private_eos_client_configuration_included": true,
+  "archive_crc_verified": true,
+  "internet_peer_gameplay_verified": false
+}

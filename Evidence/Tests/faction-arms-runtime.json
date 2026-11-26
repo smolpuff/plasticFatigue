@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "packaged": true,
+  "binary_sha256": "c3b61fef923090afe5d4ee5dd889672ec4882b260d50b06c87d32375858dc281",
+  "artifacts": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\faction-arms-20261125T085911846",
+  "factions": [
+    0,
+    1,
+    2
+  ],
+  "reports": [
+    {
+      "passed": true,
+      "stage": 7,
+      "faction": 0,
+      "arms": 7,
+      "detail": "faction selection; exact factory menu; ordered manufacture and assembly; named visible meshes; selected-arm combat with component damage"
+    },
+    {
+      "passed": true,
+      "stage": 7,
+      "faction": 1,
+      "arms": 6,
+      "detail": "faction selection; exact factory menu; ordered manufacture and assembly; named visible meshes; selected-arm combat with component damage"
+    },
+    {
+      "passed": true,
+      "stage": 7,
+      "faction": 2,
+      "arms": 8,
+      "detail": "faction selection; exact factory menu; ordered manufacture and assembly; named visible meshes; selected-arm combat with component damage"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-17T20:14:31.1862790Z",
+  "artifacts": "Evidence/Runs/wall-turrets-20261117T201418113",
+  "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+  "packaged": true,
+  "report": {
+    "passed": true,
+    "stage": 6,
+    "fixture": "test-only completed walls, actual upgrade and attack controls"
+  },
+  "scope": "Actual rendered Unreal project game process with test-only completed columns; three real turret installation buttons, target restrictions, explicit mouse attack and Stop, projectile damage, mounted meshes and disk state. Not an original-runtime parity test."
+}

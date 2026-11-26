@@ -1,0 +1,131 @@
+{
+  "focused_cpp_checks": {
+    "assembly": {
+      "log": "Evidence\\Tests\\assembly.log",
+      "sha256": "888d9e757a1d71e43a9273ff5c208d28ef0b0889749e49d592bb5261b85f51c4"
+    },
+    "lan_gameplay": {
+      "log": "Evidence\\Tests\\lan_gameplay.log",
+      "sha256": "e49b29ec6b3079e10006441bafeb9d4d6a44a476bb9d985db538481b19e18776"
+    }
+  },
+  "passed": true,
+  "recorded_utc": "2026-11-19T22:50:29.955494+00:00",
+  "source": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\HUDRefreshCandidate\\Windows",
+  "destination": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\CombatHUDCandidate\\Windows",
+  "inner_exe_sha256": "c3e5f6fa78040edbe4fbdc3cad99d42e1bc8942cf1c78b2b8637e06add1b936a",
+  "copied_files": 49,
+  "preserved_local_files": 11,
+  "file_hashes": {
+    "Manifest_DebugFiles_Win64.txt": "054aeb8e57e3e8123697f9366a713236674e48947b865c9f0af85d597863484c",
+    "Manifest_NonUFSFiles_Win64.txt": "6f6149c7fc2ed4291495db485b77f46e5d2392939a92b385c1cd7dca51d4097c",
+    "Manifest_UFSFiles_Win64.txt": "59146514de4dd3b73d99e09982cc97370f88d3677c2d076945eab6e904b43d8c",
+    "NOTICES.txt": "ba49ae5586f817b36a2772269f71f899cb1f54b5f2720fad951319edd5e140b8",
+    "PlasticFatigue.exe": "4e3bb3622ca29034b8dbaa2e74f3c37752b1dad73cedfe286a9088850c9df17b",
+    "PlasticFatigue/Content/Paks/global.ucas": "7374e5d9d0f2f447d953028cbaff9f8109e12c2fba60434707e4b9380ff848eb",
+    "PlasticFatigue/Content/Paks/global.utoc": "3345f8485b641a395fe7da77a1eb37f928296d808717382a044bbe91ad126c72",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.pak": "b05be1304050098b3e394524059ef39ecf5d26dce4d780028d0408363165acaa",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.ucas": "a8ab3e1475473ae5611d6d2e5386460e3d9bf15fa166f9eb384b45228e1acfdb",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.utoc": "ead19d57b64545f2b17dedb98dda61f94fbbe719423d67320290600b84738342",
+    "PlasticFatigue/Binaries/Win64/PlasticFatigue.exe": "c3e5f6fa78040edbe4fbdc3cad99d42e1bc8942cf1c78b2b8637e06add1b936a",
+    "PlasticFatigue/Binaries/Win64/PlasticFatigue.pdb": "44cb4258530c92f0fd41b001e777833789cc84a5f74c4ce43e7bb7c74b291291",
+    "PlasticFatigue/Binaries/Win64/tbb12.dll": "691983b2655a47533c5b9022881682f8dbcaecd11e8bdb741d265640d672b1a3",
+    "PlasticFatigue/Binaries/Win64/tbbmalloc.dll": "7e4c77616dbb7703dcf75670031fd89eb1a930fa6054991e74f5188e7f6dc240",
+    "PlasticFatigue/Binaries/Win64/DML/x64/DirectML.dll": "1360c25e2ea821a7b7167ccdc3240a8bcb62ed1f49179231466ebf36f06c8072",
+    "PlasticFatigue/Binaries/Win64/D3D12/x64/D3D12Core.dll": "81390fdb18051864a687344b2e90dcebd8221f8a3085bb2de61cc4d5d5cd1f7d",
+    "PlasticFatigue/Binaries/Win64/D3D12/x64/d3d12SDKLayers.dll": "a8cf9479634637ccf504768d130bc92eaa3dba40b7e691235034bee513dad5c4",
+    "Engine/Config/StagedBuild_PlasticFatigue.ini": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "Engine/Plugins/NNE/NNERuntimeORT/Binaries/ThirdParty/Onnxruntime/Win64/onnxruntime.dll": "3732c47fe88117a50c83b125122676d3637b7edc5624631bca7e7fb9ad073b07",
+    "Engine/Extras/GPUDumpViewer/GPUDumpViewer.html": "eb599b5171e99d7c2e35732abf9525baeb39b9c2ac86619522f307c57cc90384",
+    "Engine/Extras/GPUDumpViewer/OpenGPUDumpViewer.bat": "e8f7ef9c88697041bd87902b76e52558979ca866c7450b1da108a94a027f441b",
+    "Engine/Extras/GPUDumpViewer/OpenGPUDumpViewer.sh": "1b222b5d5aad6dd9b5b9f0a1c72d38635149540f2c7a368600ec76c1d304390a",
+    "Engine/Content/Renderer/TessellationTable.bin": "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941",
+    "Engine/Content/SlateDebug/Fonts/LastResort.tps": "0f775fa99d05e21d43d2d06d55982b23dcdccdb512a9a5a07aff674f212c41b8",
+    "Engine/Content/SlateDebug/Fonts/LastResort.ttf": "fff0f8de0b868b964950fe97c9b60f893e9bc85a4f90b3629c5693db058b97b9",
+    "Engine/Content/Slate/Cursor/invisible.cur": "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1",
+    "Engine/Binaries/Win64/EOSSDK-Win64-Shipping.dll": "588bf66d9f1d0360a490fabb1e92a73088facc33d1df4ee17a48a94b632029e1",
+    "Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll": "26113f7ba29a99ca6dbc2382b358c866a68c5fc216ff5f176f0e974b604893c3",
+    "Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll": "bf0fc3902b3bd84da3406370fca75b3c70bb2f1901aa72d51c689a3d7368babe",
+    "Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64/WinPixEventRuntime.dll": "cb8decc98fb12f209d2dc99d46fd113ccabb937bc66ec5c02313a85ae58e434f",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.dll": "2f36797f1bec116df070d932cbccae42fe99ec9bdba9b5b87f406e96e8dc61b2",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.json": "9e55221c225dce4b5448bac7dadb7e39fd216f51354dde02e58f950f4a0dd80b",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_crash_diagnostic.dll": "8a6ddbc3c1bab3dec3b94130e26b17574361cc87383ebc61bcb388c8ac787b19",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_crash_diagnostic.json": "578bde354874789671dee1a96468c965619c9f3ba16cfa65f850e81a80674087",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.dll": "c1fd377d17d7f91b9caada87f3642244aa80ce19fc235b0c4a57de3a9edb353a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.json": "71d4e243a2af74874f4f61378bdfe3753cb01ce5eb9b98400d83612bf882a815",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.dll": "02951b037469f48ca295955dfba8c426830463423b5c08b2fac7df40c4fd7e19",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.json": "6095c28691757e083a8c1bef3c69ca76a8b5017e21acaf55d1bc7e82221a0fbe",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_shader_object.dll": "b919c9fafe9fb3d1694a76c5a5ca070201eaa83fe049432f6add39b9d948dc0a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_shader_object.json": "18ecafc9a65e1b7af8cd0e36dc936026cdb3aed333c4ea5a7c17d6d9465cfaf4",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.dll": "477d729cc827daebb5bbe43989b68cc1871e3d9d0b603e3758af61acd28f0620",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.json": "a1e980a24be9a16a826b00c27d61b85ee0e2e17226dc9c4e8eec031879e5f26a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.dll": "e3efda6fbf877c9f4f1d1d551afc1c889b4892d0af4c4537706a66cc9c2d6315",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.json": "5c464b84457776d92a674de506f7b7a489294583a7d7609f78fcc52bc4406d09",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll": "1808c294fa51ace8a2dd2a746aa04b982ae3bbffa622e4c267d224ad83f8254b",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll": "05bfb55d52c5b90df85d423ba89b2a17161fa51180e3b94eb3ad3b0c1b4ecc14",
+    "Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll": "554105bb9b8610c933e05861938d518289b310665d8316dc6200e2c2ab1dc92b",
+    "Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll": "1045346aa09570d6822ab60846faa05c57064b1de6073828c753a83d678b0013",
+    "Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll": "50302d524870b678f4c28afd18bd8ab01e97ddd3a571cd5db655dc4b944716f5"
+  },
+  "runtime_reports": {
+    "crew-presentation-packaged": {
+      "passed": true,
+      "packaged": true,
+      "binary_sha256": "c3e5f6fa78040edbe4fbdc3cad99d42e1bc8942cf1c78b2b8637e06add1b936a",
+      "artifacts": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\crew-20261119T224915192",
+      "report": {
+        "passed": true,
+        "stage": 7,
+        "detail": "ejection, selection, HUD portrait, moving shin, stop, staffed building evacuation and cooked LODs",
+        "fieldEntity": 25,
+        "modules": 15,
+        "walkingStaff": 5
+      }
+    },
+    "lan-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-19T22:50:18.7046947Z",
+      "started_utc": "2026-11-19T22:49:23.0836984Z",
+      "artifacts": "Evidence/Runs/lan-20261119T224923083",
+      "inner_exe_sha256": "c3e5f6fa78040edbe4fbdc3cad99d42e1bc8942cf1c78b2b8637e06add1b936a",
+      "rendered_processes": 2,
+      "menu_host_join": true,
+      "both_players_build_and_produce": true,
+      "three_layer_movement": true,
+      "foreign_arm_recovery_and_combat": true,
+      "ownership_enforced": true,
+      "reports": [
+        {
+          "passed": true,
+          "player": 0,
+          "tick": 1442,
+          "hash": "17935056597118975665",
+          "stage": 8,
+          "menu_host_join": true,
+          "both_players_build_and_produce": true,
+          "three_layer_movement": true,
+          "foreign_arm_recovery_and_combat": true,
+          "ownership_enforced": true,
+          "accepted": 9,
+          "rejected": 1
+        },
+        {
+          "passed": true,
+          "player": 1,
+          "tick": 1442,
+          "hash": "17935056597118975665",
+          "stage": 8,
+          "menu_host_join": true,
+          "both_players_build_and_produce": true,
+          "three_layer_movement": true,
+          "foreign_arm_recovery_and_combat": true,
+          "ownership_enforced": true,
+          "accepted": 9,
+          "rejected": 1
+        }
+      ],
+      "scope": "Real rendered packaged host and client on TCP loopback; LAN UI implemented, separate-machine LAN/router, internet/EOS, reconnect and 4/8 players remain unqualified"
+    }
+  },
+  "scope": "Qualified package synchronized to same local demo. Saved/private settings preserved. No new EOS or original-game parity qualification."
+}

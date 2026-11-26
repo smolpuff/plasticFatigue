@@ -1,0 +1,31 @@
+{
+  "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+  "evidence": [
+    "DOCUMENTED_MANUAL PDF29-31: utility truck, missile jeep, artillery, aircraft categories/production/no resupply",
+    "VERIFIED_RESOURCE: native costs/HP/workforce/durations and HJLaser, HTBullet, MArtillery, Rocket scalar records"
+  ],
+  "units": {
+    "CHoverJet": "Hangar production; explicit ground/air attack and stationary impact response",
+    "CHoverBomber": "Hangar production; slower flight, explicit ground-only bomb attack",
+    "CMissileCar": "Vehicle Factory production; two-missile ground/air salvo",
+    "CMobileArtillery": "Vehicle Factory production; stop-to-fire, minimum range, 90-degree arc",
+    "CHoverTruck": "Explicit light ground fire and idle-only defense; construction/repair/cargo orders retain priority"
+  },
+  "boundaries": [
+    "No spontaneous targets or utility tasks; explicit orders carry out approach/turn/fire until Stop/replacement/death/visibility loss",
+    "Jobs and player movement override retaliation; projectiles retain launch-time channels",
+    "Combots target conventional ground units; documented Gatling anti-air implemented; other anti-air eligibility unresolved",
+    "Production cancellation/rally and existing hangar repair are reused; no fuel or resupply loops"
+  ],
+  "inferred": [
+    "Projectile-to-chassis bindings, rates/ranges/speeds/turning/contact/crew loss and blast geometry",
+    "Bomber bomb parameter record is missing (registered parameter key 0xbf62deea); chassis offense is a qualified fallback",
+    "Owner identity is the provisional hostility relation; original alliance/availability/tech rules incomplete"
+  ],
+  "tests_prepared": [
+    "Tests/unit_combat_test.cpp",
+    "Tools/test-unit-combat-runtime.ps1"
+  ],
+  "executed_validation": "PASS: editor build, Tools/test-unit-combat.ps1 and Tools/test-unit-combat-runtime.ps1; Evidence/Tests/unit-combat-runtime.json",
+  "original_runtime_comparison": "NOT_RUN"
+}

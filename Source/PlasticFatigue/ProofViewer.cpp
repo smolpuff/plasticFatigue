@@ -1,4 +1,5 @@
 #include "ProofViewer.h"
+#include "Game/NativeGameData.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/InputComponent.h"
@@ -52,6 +53,18 @@ AProofMech::AProofMech()
     Thighs={TL,TR};Shins={SL,SR};
     AddPiece(TEXT("Foot_L"), SL, FVector(-4,0,-143));
     AddPiece(TEXT("Foot_R"), SR, FVector(-4,0,-143));
+    for(int Slot=0;Slot<2;++Slot){
+        auto* Piece=CreateDefaultSubobject<UStaticMeshComponent>(Slot?TEXT("Equipment_L"):TEXT("Equipment_R"));
+        Piece->SetupAttachment(Slot?ForearmL.Get():ForearmR.Get());
+        Piece->SetMobility(EComponentMobility::Movable);
+        Piece->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Piece->SetGenerateOverlapEvents(false);
+        Equipment.Add(Piece);
+        auto* Rotor=CreateDefaultSubobject<UStaticMeshComponent>(Slot?TEXT("Rotor_L"):TEXT("Rotor_R"));
+        Rotor->SetupAttachment(Piece);Rotor->SetRelativeLocation(FVector(105,0,0));
+        Rotor->SetCollisionEnabled(ECollisionEnabled::NoCollision);Rotor->SetMobility(EComponentMobility::Movable);
+        EquipmentRotors.Add(Rotor);
+    }
     ReferenceShield=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ReferenceShield"));ReferenceShield->SetupAttachment(ForearmL);ReferenceShield->SetMobility(EComponentMobility::Movable);ReferenceShield->SetCollisionEnabled(ECollisionEnabled::NoCollision);ReferenceShield->SetCastShadow(false);ReferenceShield->SetVisibility(false);
 
 }
@@ -109,14 +122,82 @@ void AProofMech::SetArtParts(const std::array<uint8_t,4>& Styles)
     RefreshArmMeshes();SetFinish(1);
 }
 void AProofMech::SetReferenceArt(bool Value){if(bReferenceArt==Value)return;bReferenceArt=Value;RefreshArmMeshes();SetFinish(1);}
+namespace {
+struct NamedArm { uint32 Type;const TCHAR* Mesh;bool Shield; };
+const NamedArm* FindNamedArm(uint32 Type){
+    static const NamedArm Arms[]={
+        {FatigueGame::SymbolId("CBasicHandArm"),TEXT("RimTechBasic"),false},
+        {FatigueGame::SymbolId("CArmorFistArm"),TEXT("ArmorFist"),false},
+        {FatigueGame::SymbolId("CEnergyBlasterArm"),TEXT("EnergyBlaster"),false},
+        {FatigueGame::SymbolId("CLaserSwordArm"),TEXT("LaserSword"),false},
+        {FatigueGame::SymbolId("CLongMissileArm"),TEXT("LongMissile"),false},
+        {FatigueGame::SymbolId("CCarpetBombArm"),TEXT("CarpetBomb"),false},
+        {FatigueGame::SymbolId("CGattlingGunArm"),TEXT("GattlingGun"),false},
+        {FatigueGame::SymbolId("CHammerHandArm"),TEXT("HammerHand"),false},
+        {FatigueGame::SymbolId("CBladeFistArm"),TEXT("BladeFist"),false},
+        {FatigueGame::SymbolId("CHomingMissilesArm"),TEXT("HomingMissiles"),false},
+        {FatigueGame::SymbolId("CPlasmaCannonArm"),TEXT("PlasmaCannon"),false},
+        {FatigueGame::SymbolId("CSniperLaserArm"),TEXT("SniperLaser"),false},
+        {FatigueGame::SymbolId("CRotaryBladeArm"),TEXT("ElectroBlade"),false},
+        {FatigueGame::SymbolId("CElectroGripArm"),TEXT("ElectroGrip"),false},
+        {FatigueGame::SymbolId("CPowerFistArm"),TEXT("PowerFist"),false},
+        {FatigueGame::SymbolId("CKatanaSwordArm"),TEXT("Katana"),false},
+        {FatigueGame::SymbolId("CAxeArm"),TEXT("Axe"),false},
+        {FatigueGame::SymbolId("CShieldArm"),TEXT("KShield"),true},
+        {FatigueGame::SymbolId("CEnergyShieldArm"),TEXT("EnergyShield"),true}
+    };
+    for(const auto& Arm:Arms)if(Arm.Type==Type)return &Arm;
+    return nullptr;
+}
+}
+FString AProofMech::EquipmentPath(uint32 Type,uint8 Origin){
+    const auto* Arm=FindNamedArm(Type);
+    if(!Arm)return FString();
+    const TCHAR* Basic[]={TEXT("RimTechBasic"),TEXT("MilAgroBasic"),TEXT("NeuropaBasic")};
+    const TCHAR* Name=Type==FatigueGame::SymbolId("CBasicHandArm") && Origin<3 ? Basic[Origin] : Arm->Mesh;
+    return FString::Printf(TEXT("/Game/Combots/ArmEquipment/%s.%s"),Name,Name);
+}
+FTransform AProofMech::EquipmentMount(uint32 Type,bool Left,uint8 Style){
+    const auto* Arm=FindNamedArm(Type);
+    const bool Shield=Arm && Arm->Shield;
+    return FTransform(FRotator::ZeroRotator,Shield?FVector(12,0,-45):Style==3?FVector(40,0,-135):FVector(33,0,-127),
+        FVector(1,Left?-1:1,1));
+}
+FString AProofMech::EquipmentForearm(bool Left,uint8 Style){
+    const TCHAR* Kits[]={TEXT("RimTech"),TEXT("RimTech"),TEXT("MilAgro"),TEXT("Neuropa")};
+    const TCHAR* Name=Left?TEXT("Forearm_L_Basic"):TEXT("Forearm_R_Basic");
+    return FString::Printf(TEXT("/Game/Combots/%s/%s.%s"),Kits[Style],Name,Name);
+}
+void AProofMech::SetArmEquipment(uint32 Right,uint32 Left,uint8 RightOrigin,uint8 LeftOrigin){
+    const std::array<uint8,2> Origins={RightOrigin,LeftOrigin};
+    if(EquipmentTypes[0]==Right && EquipmentTypes[1]==Left && EquipmentOrigins==Origins)return;
+    EquipmentOrigins=Origins;
+    EquipmentTypes={Right,Left};
+    RefreshArmMeshes();SetFinish(1);
+}
 void AProofMech::RefreshArmMeshes(){
     if(VisualStyles[1]==1&&!ReferenceShield->GetStaticMesh())ReferenceShield->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Combots/RimTech/Shield.Shield")));
-    ReferenceShield->SetVisibility(bReferenceArt&&VisualStyles[1]==1&&ArmL->IsVisible()&&!bLeftDetached);
+    ReferenceShield->SetVisibility(bReferenceArt&&!FindNamedArm(EquipmentTypes[1])&&VisualStyles[1]==1&&ArmL->IsVisible()&&!bLeftDetached);
 
     const TCHAR* Kits[]={TEXT(""),TEXT("RimTech"),TEXT("MilAgro"),TEXT("Neuropa")};
-    for(int I=0;I<2;++I){const uint8 Style=VisualStyles[I];if(!Style)continue;auto* Forearm=I?ForearmL.Get():ForearmR.Get();
-        const FString Name=FString(I?TEXT("Forearm_L"):TEXT("Forearm_R"))+(!bReferenceArt?((RangedPresentation&(1<<I))?TEXT("_Ranged"):TEXT("_Basic")):TEXT(""));
-        const FString Path=FString::Printf(TEXT("/Game/Combots/%s/%s.%s"),Kits[Style],*Name,*Name);Forearm->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*Path));
+    for(int I=0;I<2;++I){
+        const uint8 Style=VisualStyles[I];
+        auto* Forearm=I?ForearmL.Get():ForearmR.Get();
+        const FString Named=EquipmentPath(EquipmentTypes[I],EquipmentOrigins[I]);
+        FString Path;
+        if(!Named.IsEmpty())Path=EquipmentForearm(I!=0,Style?Style:EquipmentOrigins[I]+1);
+        else{
+            FString Name=I?TEXT("Forearm_L"):TEXT("Forearm_R");
+            if(Style&&!bReferenceArt)Name+=(RangedPresentation&(1<<I))?TEXT("_Ranged"):TEXT("_Basic");
+            const FString Folder=Style?FString::Printf(TEXT("/Game/Combots/%s"),Kits[Style]):TEXT("/Game/VisualProof/Mech");
+            Path=FString::Printf(TEXT("%s/%s.%s"),*Folder,*Name,*Name);
+        }
+        Forearm->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*Path));
+        Forearm->EmptyOverrideMaterials();
+        Equipment[I]->SetStaticMesh(Named.IsEmpty()?nullptr:LoadObject<UStaticMesh>(nullptr,*Named));
+        EquipmentRotors[I]->SetStaticMesh(EquipmentTypes[I]==FatigueGame::SymbolId("CRotaryBladeArm")?
+            LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Combots/ArmEquipment/ElectroBladeRotor.ElectroBladeRotor")):nullptr);
+        Equipment[I]->SetRelativeTransform(EquipmentMount(EquipmentTypes[I],I!=0,Style?Style:EquipmentOrigins[I]+1));
     }
 }
 
@@ -198,7 +279,27 @@ void AProofMech::Tick(float Delta)
     Input.AttackStyle=F.AttackStyle;Input.ActiveArm=F.NativeParts?F.ActiveArm:1;Input.FiredArm=F.LastFiredArm;
     if(VisualStyles[2]){const float Knee=VisualStyles[2]==1?255.f:VisualStyles[2]==2?245.f:230.f;Input.UpperLeg=360-Knee;Input.LowerLeg=Knee-50;Input.StanceRoll=12;}
     Input.ShotAge=PoseTime-F.LastShot/30.f;Input.HitAge=PoseTime-F.LastHit/30.f;Input.TorsoStyle=VisualStyles[3];
-    const auto P=CombotMotion::Evaluate(Motion,Input);
+    auto P=CombotMotion::Evaluate(Motion,Input);
+    const float ShockAge=PoseTime-LastElectricHit;
+    if(ShockAge>=0 && ShockAge<.48f){
+        const float Jolt=FMath::Sin(ShockAge*90.f)*(1-ShockAge/.48f);
+        P.Torso.Roll+=7*Jolt;P.Torso.Yaw+=4*Jolt;P.Y+=5*Jolt;
+    }
+    for(int Slot=0;Slot<2;++Slot)if(const auto* Arm=FindNamedArm(EquipmentTypes[Slot])){
+        auto& Limb=P.Arms[Slot];
+        if(EquipmentRotors[Slot]->GetStaticMesh())
+            EquipmentRotors[Slot]->SetRelativeRotation(FRotator(FMath::Fmod(PoseTime*480,360.f),0,0));
+        if(Arm->Shield){
+            Limb.Upper.Pitch+=17;Limb.Upper.Roll+=(Slot?-1.f:1.f)*11;Limb.Lower.Pitch+=12;
+        }else if(F.AttackAge>=0 && F.ActiveArm==Slot){
+            // The axe rises overhead; the sword travels across the target.
+            const float Stroke=FMath::Sin(PI*FMath::Clamp(F.AttackAge/43.f,0.f,1.f));
+            if(EquipmentTypes[Slot]==FatigueGame::SymbolId("CAxeArm"))Limb.Upper.Pitch+=22*Stroke;
+            else if(EquipmentTypes[Slot]==FatigueGame::SymbolId("CKatanaSwordArm")||EquipmentTypes[Slot]==FatigueGame::SymbolId("CLaserSwordArm"))
+                Limb.Upper.Yaw+=(Slot?1.f:-1.f)*25*Stroke;
+            else {Limb.Upper.Pitch+=10*Stroke;Limb.Lower.Pitch-=16*Stroke;}
+        }
+    }
     const auto Rot=[](const CombotMotion::Rotation& V){return FRotator(V.Pitch,V.Yaw,V.Roll);};
     Torso->SetRelativeLocationAndRotation(RestPositions[TEXT("Torso")]+FVector(P.X,P.Y,P.Z),Rot(P.Torso));
     Pelvis->SetRelativeLocationAndRotation(RestPositions[TEXT("Pelvis")]+FVector(0,P.Y,P.Z),Rot(P.Pelvis));
@@ -220,13 +321,13 @@ void AProofMech::PresentTransform(FVector Position,float Yaw,uint64 Tick,float A
 void AProofMech::CombatPose(float Time,float Walk,float Swing,float AimYaw,float Alpha)
 { bCombatPose=true;PoseTime=Time;WalkAmount=Walk;SwingAmount=Swing;AimAngle=AimYaw;PoseAlpha=FMath::Clamp(Alpha,0.f,1.f); }
 
-void AProofMech::SetUninstalledArms(bool Right,bool Left){ArmR->SetVisibility(!Right,true);ArmL->SetVisibility(!Left,true);ReferenceShield->SetVisibility(!Left&&bReferenceArt&&VisualStyles[1]==1&&!bLeftDetached);}
+void AProofMech::SetUninstalledArms(bool Right,bool Left){ArmR->SetVisibility(!Right,true);ArmL->SetVisibility(!Left,true);ReferenceShield->SetVisibility(!Left&&bReferenceArt&&!FindNamedArm(EquipmentTypes[1])&&VisualStyles[1]==1&&!bLeftDetached);}
 void AProofMech::ConcealRecoveredParts(uint8 Mask){
     if(Mask&1){ArmR->SetVisibility(false,true);if(ArmBodies.IsValidIndex(0)&&ArmBodies[0]){ArmBodies[0]->SetSimulatePhysics(false);ArmBodies[0]->SetCollisionEnabled(ECollisionEnabled::NoCollision);}}
     if(Mask&2){ArmL->SetVisibility(false,true);if(ArmBodies.IsValidIndex(1)&&ArmBodies[1]){ArmBodies[1]->SetSimulatePhysics(false);ArmBodies[1]->SetCollisionEnabled(ECollisionEnabled::NoCollision);}}
     Pelvis->SetVisibility(!(Mask&4),true);if((Mask&4)&&LegBody){LegBody->SetSimulatePhysics(false);LegBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
 }
-void AProofMech::BattlePose(const CombatSample::Fighter& F) { BattleState=F;const uint8 Mask=F.NativeParts?uint8((F.Weapons[0].Enabled?1:0)|(F.Weapons[1].Enabled?2:0)):uint8(F.Mode!=2?1:0);if(Mask!=RangedPresentation){RangedPresentation=Mask;RefreshArmMeshes();SetFinish(1);} }
+void AProofMech::BattlePose(const CombatSample::Fighter& F) { BattleState=F;const uint8 Mask=F.NativeParts?uint8((F.Weapons[0].Enabled?1:0)|(F.Weapons[1].Enabled?2:0)):uint8(1);if(Mask!=RangedPresentation){RangedPresentation=Mask;RefreshArmMeshes();SetFinish(1);} }
 
 FBox AProofMech::SelectableBounds() const
 {
@@ -330,34 +431,37 @@ void AProofMech::Restore()
     UE_LOG(LogVisualProof, Display, TEXT("AssemblyRestored"));
 }
 
-void AProofMech::SetFinish(int32 Finish)
+void AProofMech::ApplyPartFinish(UStaticMeshComponent* Piece, uint8 Style, int32 Team, int32 Finish)
 {
     static TMap<FString,TWeakObjectPtr<UMaterialInstanceDynamic>> Shared;
-    for (const auto& Piece : Pieces)
+    for (int32 Slot=0; Slot<Piece->GetNumMaterials(); ++Slot)
     {
-        for (int32 Slot=0; Slot<Piece->GetNumMaterials(); ++Slot)
+        auto* Base=Piece->GetStaticMesh()?Piece->GetStaticMesh()->GetMaterial(Slot):nullptr;
+        if(!Base) continue;
+        const FString Key=Base->GetPathName()+FString::Printf(TEXT("_%d_%d_%d"),Finish,Team,Style);
+        auto* Mat=Shared.FindRef(Key).Get();
+        if(!Mat)
         {
-            auto* Base=Piece->GetStaticMesh()?Piece->GetStaticMesh()->GetMaterial(Slot):nullptr;
-            if(!Base) continue;
-            const uint8 Style=StyleFor(Piece);const FString Key=Base->GetPathName()+FString::Printf(TEXT("_%d_%d_%d"),Finish,Team,Style);
-            auto* Mat=Shared.FindRef(Key).Get();
-            if(!Mat)
-            {
-                Mat=UMaterialInstanceDynamic::Create(Base,GetTransientPackage());
-                Shared.Add(Key,Mat);
-            }
-            if (!Mat) continue;
-            Piece->SetMaterial(Slot,Mat);
-            Mat->SetScalarParameterValue(TEXT("Wear"), Finish==2 ? 0.65f : 0.12f);
-            Mat->SetScalarParameterValue(TEXT("Industrial"), Finish==3 ? 0.7f : 0.f);
-            if(Base->GetName()==TEXT("Paint_Blue")) Mat->SetVectorParameterValue(TEXT("PaintColor"),Style==2?FLinearColor(.40f,.025f,.012f):Style==3?FLinearColor(.24f,.105f,.22f):Style==1?FLinearColor(.10f,.19f,.29f):Team==1&&!Style?FLinearColor(.30f,.025f,.018f):FLinearColor(.023f,.105f,.27f));
-            if(Style==2&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.39f,.36f,.29f));
-            if(Style==3&&(Base->GetName()==TEXT("Paint_Blue")||Base->GetName()==TEXT("Paint_White"))){Mat->SetScalarParameterValue(TEXT("SurfaceMetallic"),.08f);Mat->SetScalarParameterValue(TEXT("SurfaceRoughness"),Base->GetName()==TEXT("Paint_White")?.50f:.34f);Mat->SetScalarParameterValue(TEXT("EdgeWear"),.045f);}
-            if(Style==3&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.18f,.25f,.12f));
-            if(Style==3&&Base->GetName()==TEXT("Optics"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.40f,.045f,.055f));
-            if(Style==1&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.64f,.69f,.70f));
+            Mat=UMaterialInstanceDynamic::Create(Base,GetTransientPackage());
+            Shared.Add(Key,Mat);
         }
+        if (!Mat) continue;
+        Piece->SetMaterial(Slot,Mat);
+        Mat->SetScalarParameterValue(TEXT("Wear"), Finish==2 ? 0.65f : 0.12f);
+        Mat->SetScalarParameterValue(TEXT("Industrial"), Finish==3 ? 0.7f : 0.f);
+        if(Base->GetName()==TEXT("Paint_Blue")) Mat->SetVectorParameterValue(TEXT("PaintColor"),Style==2?FLinearColor(.40f,.025f,.012f):Style==3?FLinearColor(.24f,.105f,.22f):Style==1?FLinearColor(.10f,.19f,.29f):Team==1&&!Style?FLinearColor(.30f,.025f,.018f):FLinearColor(.023f,.105f,.27f));
+        if(Style==2&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.39f,.36f,.29f));
+        if(Style==3&&(Base->GetName()==TEXT("Paint_Blue")||Base->GetName()==TEXT("Paint_White"))){Mat->SetScalarParameterValue(TEXT("SurfaceMetallic"),.08f);Mat->SetScalarParameterValue(TEXT("SurfaceRoughness"),Base->GetName()==TEXT("Paint_White")?.50f:.34f);Mat->SetScalarParameterValue(TEXT("EdgeWear"),.045f);}
+        if(Style==3&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.18f,.25f,.12f));
+        if(Style==3&&Base->GetName()==TEXT("Optics"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.40f,.045f,.055f));
+        if(Style==1&&Base->GetName()==TEXT("Paint_White"))Mat->SetVectorParameterValue(TEXT("PaintColor"),FLinearColor(.64f,.69f,.70f));
     }
+}
+
+void AProofMech::SetFinish(int32 Finish)
+{
+    for (const auto& Piece : Pieces)
+        ApplyPartFinish(Piece, StyleFor(Piece), Team, Finish);
     UE_LOG(LogVisualProof, Display, TEXT("Finish=%d"), Finish);
 }
 

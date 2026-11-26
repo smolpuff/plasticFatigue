@@ -1,0 +1,235 @@
+{
+  "modules": [
+    {
+      "name": "Body",
+      "bounds_error_cm": 9.5367431640625e-07,
+      "slots": [
+        "Suit",
+        "Metal",
+        "Trim",
+        "Warning",
+        "Armor",
+        "Seal"
+      ],
+      "lod_vertices": [
+        4763,
+        2196,
+        936,
+        336
+      ]
+    },
+    {
+      "name": "Head",
+      "bounds_error_cm": 4.76837158203125e-07,
+      "slots": [
+        "Seal",
+        "Trim",
+        "Visor",
+        "Armor",
+        "Metal"
+      ],
+      "lod_vertices": [
+        17296,
+        7213,
+        2842,
+        1099
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "bounds_error_cm": 5.364418029785156e-07,
+      "slots": [
+        "Suit",
+        "Metal",
+        "Seal"
+      ],
+      "lod_vertices": [
+        3728,
+        1576,
+        600,
+        240
+      ]
+    },
+    {
+      "name": "UpperArm_L",
+      "bounds_error_cm": 3.2782554626464844e-07,
+      "slots": [
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        7868,
+        3173,
+        1245,
+        452
+      ]
+    },
+    {
+      "name": "Forearm_L",
+      "bounds_error_cm": 7.152557373046875e-07,
+      "slots": [
+        "Seal",
+        "Visor",
+        "Armor",
+        "Trim"
+      ],
+      "lod_vertices": [
+        4334,
+        1812,
+        713,
+        264
+      ]
+    },
+    {
+      "name": "Hand_L",
+      "bounds_error_cm": 2.384185791015625e-07,
+      "slots": [
+        "Suit",
+        "Seal",
+        "Armor"
+      ],
+      "lod_vertices": [
+        7372,
+        3526,
+        1395,
+        499
+      ]
+    },
+    {
+      "name": "Thigh_L",
+      "bounds_error_cm": 1.1920928955078125e-06,
+      "slots": [
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        6596,
+        2813,
+        1005,
+        370
+      ]
+    },
+    {
+      "name": "Shin_L",
+      "bounds_error_cm": 5.960464477539062e-07,
+      "slots": [
+        "Seal",
+        "Trim",
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        8048,
+        3317,
+        1294,
+        460
+      ]
+    },
+    {
+      "name": "Foot_L",
+      "bounds_error_cm": 4.172325134277344e-07,
+      "slots": [
+        "Seal",
+        "Suit",
+        "Metal"
+      ],
+      "lod_vertices": [
+        2382,
+        1193,
+        503,
+        212
+      ]
+    },
+    {
+      "name": "UpperArm_R",
+      "bounds_error_cm": 4.172325134277344e-07,
+      "slots": [
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        7868,
+        3168,
+        1247,
+        451
+      ]
+    },
+    {
+      "name": "Forearm_R",
+      "bounds_error_cm": 7.152557373046875e-07,
+      "slots": [
+        "Seal",
+        "Visor",
+        "Armor",
+        "Trim"
+      ],
+      "lod_vertices": [
+        4334,
+        1816,
+        714,
+        266
+      ]
+    },
+    {
+      "name": "Hand_R",
+      "bounds_error_cm": 3.5762786865234375e-07,
+      "slots": [
+        "Suit",
+        "Seal",
+        "Armor"
+      ],
+      "lod_vertices": [
+        7372,
+        3525,
+        1392,
+        502
+      ]
+    },
+    {
+      "name": "Thigh_R",
+      "bounds_error_cm": 1.1920928955078125e-06,
+      "slots": [
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        6596,
+        2812,
+        1004,
+        367
+      ]
+    },
+    {
+      "name": "Shin_R",
+      "bounds_error_cm": 5.960464477539062e-07,
+      "slots": [
+        "Seal",
+        "Trim",
+        "Suit",
+        "Armor"
+      ],
+      "lod_vertices": [
+        8048,
+        3318,
+        1293,
+        462
+      ]
+    },
+    {
+      "name": "Foot_R",
+      "bounds_error_cm": 4.172325134277344e-07,
+      "slots": [
+        "Seal",
+        "Suit",
+        "Metal"
+      ],
+      "lod_vertices": [
+        2382,
+        1191,
+        503,
+        213
+      ]
+    }
+  ],
+  "portrait": "/Game/Crew/CrewPortrait.CrewPortrait"
+}

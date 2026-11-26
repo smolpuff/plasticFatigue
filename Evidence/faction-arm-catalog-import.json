@@ -1,0 +1,307 @@
+[
+  {
+    "name": "RimTechBasic",
+    "slots": [
+      "Paint_Blue",
+      "Paint_White"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      957,
+      609,
+      285,
+      126
+    ],
+    "bounds_error_cm": 8.344650268554688e-07
+  },
+  {
+    "name": "MilAgroBasic",
+    "slots": [
+      "MilAgroPaint",
+      "Steel",
+      "Gunmetal"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      1529,
+      778,
+      326,
+      176
+    ],
+    "bounds_error_cm": 8.344650268554688e-07
+  },
+  {
+    "name": "NeuropaBasic",
+    "slots": [
+      "NeuropaShell",
+      "Bone"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      1372,
+      680,
+      304,
+      192
+    ],
+    "bounds_error_cm": 5.960464477539062e-07
+  },
+  {
+    "name": "ArmorFist",
+    "slots": [
+      "Paint_Blue",
+      "Gunmetal",
+      "Paint_White",
+      "Steel"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2596,
+      1470,
+      815,
+      384
+    ],
+    "bounds_error_cm": 9.5367431640625e-07
+  },
+  {
+    "name": "EnergyBlaster",
+    "slots": [
+      "Paint_Blue",
+      "Optics",
+      "Paint_White",
+      "FieldLight",
+      "Gunmetal"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      3826,
+      1800,
+      851,
+      344
+    ],
+    "bounds_error_cm": 3.814697265625e-06
+  },
+  {
+    "name": "LaserSword",
+    "slots": [
+      "Rubber",
+      "Gunmetal",
+      "Steel",
+      "Warning",
+      "Paint_White",
+      "Optics",
+      "FieldLight"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2825,
+      1427,
+      655,
+      266
+    ],
+    "bounds_error_cm": 1.049041748046875e-05
+  },
+  {
+    "name": "LongMissile",
+    "slots": [
+      "Paint_Blue",
+      "Paint_White",
+      "Gunmetal",
+      "Warning",
+      "Steel"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2599,
+      1406,
+      726,
+      278
+    ],
+    "bounds_error_cm": 1.9073486328125e-06
+  },
+  {
+    "name": "CarpetBomb",
+    "slots": [
+      "MilAgroPaint",
+      "Gunmetal",
+      "Steel",
+      "Warning"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      3964,
+      2010,
+      1057,
+      394
+    ],
+    "bounds_error_cm": 1.9073486328125e-06
+  },
+  {
+    "name": "GattlingGun",
+    "slots": [
+      "MilAgroPaint",
+      "Gunmetal",
+      "Steel"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      4567,
+      2488,
+      1147,
+      423
+    ],
+    "bounds_error_cm": 7.62939453125e-06
+  },
+  {
+    "name": "HammerHand",
+    "slots": [
+      "MilAgroPaint",
+      "Steel",
+      "Gunmetal"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2593,
+      1207,
+      631,
+      232
+    ],
+    "bounds_error_cm": 4.76837158203125e-06
+  },
+  {
+    "name": "BladeFist",
+    "slots": [
+      "MilAgroPaint",
+      "Gunmetal",
+      "Steel",
+      "Warning"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      3976,
+      2062,
+      931,
+      344
+    ],
+    "bounds_error_cm": 3.814697265625e-06
+  },
+  {
+    "name": "HomingMissiles",
+    "slots": [
+      "NeuropaShell",
+      "Bone",
+      "Optics",
+      "FieldLight"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      3614,
+      2063,
+      1122,
+      450
+    ],
+    "bounds_error_cm": 2.86102294921875e-06
+  },
+  {
+    "name": "PlasmaCannon",
+    "slots": [
+      "NeuropaShell",
+      "FieldLight",
+      "Bone",
+      "Gunmetal"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2586,
+      1342,
+      686,
+      246
+    ],
+    "bounds_error_cm": 2.384185791015625e-06
+  },
+  {
+    "name": "SniperLaser",
+    "slots": [
+      "NeuropaShell",
+      "Gunmetal",
+      "Bone",
+      "Optics",
+      "FieldLight"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      4510,
+      2488,
+      1161,
+      409
+    ],
+    "bounds_error_cm": 5.7220458984375e-06
+  },
+  {
+    "name": "ElectroBlade",
+    "slots": [
+      "NeuropaShell",
+      "Bone",
+      "Gunmetal",
+      "Optics"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      1439,
+      722,
+      252,
+      164
+    ],
+    "bounds_error_cm": 1.9073486328125e-06
+  },
+  {
+    "name": "ElectroBladeRotor",
+    "slots": [
+      "Steel",
+      "Gunmetal",
+      "FieldLight",
+      "NeuropaShell"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      1595,
+      936,
+      430,
+      170
+    ],
+    "bounds_error_cm": 2.1457672119140625e-06
+  },
+  {
+    "name": "ElectroGrip",
+    "slots": [
+      "NeuropaShell",
+      "Bone",
+      "FieldLight",
+      "Optics"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      3345,
+      1775,
+      822,
+      310
+    ],
+    "bounds_error_cm": 3.337860107421875e-06
+  },
+  {
+    "name": "PowerFist",
+    "slots": [
+      "NeuropaShell",
+      "Bone",
+      "FieldLight",
+      "Optics"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2666,
+      1664,
+      884,
+      384
+    ],
+    "bounds_error_cm": 1.430511474609375e-06
+  }
+]

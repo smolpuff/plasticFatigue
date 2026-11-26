@@ -1,0 +1,263 @@
+{
+  "focused_cpp_checks": {
+    "jet_pack": {
+      "log": "Evidence\\Tests\\jet_pack.log",
+      "sha256": "39c5a83032090a3d72e171fd1e1658994297a87f08ae6416e66a23c57f0bb590"
+    },
+    "hud_layout": {
+      "log": "Evidence\\Tests\\hud_layout.log",
+      "sha256": "bbe7eab0c3357cf3ca093c0a2a8c870d60c4f6b240280f3b967af036d61df45f"
+    },
+    "part_weapons": {
+      "log": "Evidence\\Tests\\part-weapons.log",
+      "sha256": "ef2ba14193edcd65ddf62b3790cb4fbcf53221d7ad03273797c392569b80929b"
+    },
+    "unit_combat": {
+      "log": "Evidence\\Tests\\unit_combat.log",
+      "sha256": "c7d5c0b81e4023443f1ede774c2526e1a9029cbd6d3bbef32e0b7e74e76251b1"
+    },
+    "passive_parts": {
+      "log": "Evidence\\Tests\\passive_parts.log",
+      "sha256": "435aca4bc5febc47732db8046f65920ff4a79d33d463d4a239f3125a3fdf45b6"
+    },
+    "lan_gameplay": {
+      "log": "Evidence\\Tests\\lan_gameplay.log",
+      "sha256": "e49b29ec6b3079e10006441bafeb9d4d6a44a476bb9d985db538481b19e18776"
+    },
+    "layer_world": {
+      "log": "Evidence\\Tests\\layer-world.log",
+      "sha256": "fe32ff8be17b1897b7a1bbb8e9cd419b182a1276ebfa8b6347d75de48d9d3ab5"
+    },
+    "rail_payload": {
+      "log": "Evidence\\Tests\\rail_payload.log",
+      "sha256": "07941a86a40990439db9640fb053eccebf6f54dbfdf2151fce981db0ed48b8d0"
+    },
+    "wall_turret": {
+      "log": "Evidence\\Tests\\wall_turret.log",
+      "sha256": "2d6eae0dfece5c008507704ae7d19ee6840e9740ed03923e2c7688fcb19fb662"
+    },
+    "return_fire": {
+      "log": "Evidence\\Tests\\return_fire.log",
+      "sha256": "5b13246c6c1988ec3169df57a3a4136ef9d04e20a83389d68087e3d46f922283"
+    }
+  },
+  "passed": true,
+  "recorded_utc": "2026-11-17T20:17:28.175023+00:00",
+  "source": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\HUDRefreshCandidate\\Windows",
+  "destination": "C:\\Users\\canad\\dev\\plasticFatigue\\Builds\\CombatHUDCandidate\\Windows",
+  "inner_exe_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+  "copied_files": 49,
+  "preserved_local_files": 36,
+  "file_hashes": {
+    "Manifest_DebugFiles_Win64.txt": "b0b9c9c1a40b419af445ffccb7907090dfc013336e1414cfb9ab314b4e814a6e",
+    "Manifest_NonUFSFiles_Win64.txt": "e42f323ff2e93c5c19c283f44fff1aabddcac360a67066937e8aeedc60885429",
+    "Manifest_UFSFiles_Win64.txt": "3463105be1299a4fafefcf3e8135024bac156401db52b93ffe808ee1517a88c2",
+    "NOTICES.txt": "ba49ae5586f817b36a2772269f71f899cb1f54b5f2720fad951319edd5e140b8",
+    "PlasticFatigue.exe": "4e3bb3622ca29034b8dbaa2e74f3c37752b1dad73cedfe286a9088850c9df17b",
+    "PlasticFatigue/Content/Paks/global.ucas": "7374e5d9d0f2f447d953028cbaff9f8109e12c2fba60434707e4b9380ff848eb",
+    "PlasticFatigue/Content/Paks/global.utoc": "3345f8485b641a395fe7da77a1eb37f928296d808717382a044bbe91ad126c72",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.pak": "78f02b17d8d5186c24a99e0a5347ae41710c5e7372b8b0eec253547a1b57d711",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.ucas": "428129aa2a00f5ff38d2ed1444f7c75f34535917f811a2877588f51356558f3c",
+    "PlasticFatigue/Content/Paks/PlasticFatigue-Windows.utoc": "c7bca77df61c3e1761b3d130190aa057a70bf1fbb14435d6451de26637c3bec6",
+    "PlasticFatigue/Binaries/Win64/PlasticFatigue.exe": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+    "PlasticFatigue/Binaries/Win64/PlasticFatigue.pdb": "346ab6e47f6abb1b3ee194c39970139328c9cbcdfcf0dce518835ba30ad53649",
+    "PlasticFatigue/Binaries/Win64/tbb12.dll": "691983b2655a47533c5b9022881682f8dbcaecd11e8bdb741d265640d672b1a3",
+    "PlasticFatigue/Binaries/Win64/tbbmalloc.dll": "7e4c77616dbb7703dcf75670031fd89eb1a930fa6054991e74f5188e7f6dc240",
+    "PlasticFatigue/Binaries/Win64/DML/x64/DirectML.dll": "1360c25e2ea821a7b7167ccdc3240a8bcb62ed1f49179231466ebf36f06c8072",
+    "PlasticFatigue/Binaries/Win64/D3D12/x64/D3D12Core.dll": "81390fdb18051864a687344b2e90dcebd8221f8a3085bb2de61cc4d5d5cd1f7d",
+    "PlasticFatigue/Binaries/Win64/D3D12/x64/d3d12SDKLayers.dll": "a8cf9479634637ccf504768d130bc92eaa3dba40b7e691235034bee513dad5c4",
+    "Engine/Config/StagedBuild_PlasticFatigue.ini": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "Engine/Plugins/NNE/NNERuntimeORT/Binaries/ThirdParty/Onnxruntime/Win64/onnxruntime.dll": "3732c47fe88117a50c83b125122676d3637b7edc5624631bca7e7fb9ad073b07",
+    "Engine/Extras/GPUDumpViewer/GPUDumpViewer.html": "eb599b5171e99d7c2e35732abf9525baeb39b9c2ac86619522f307c57cc90384",
+    "Engine/Extras/GPUDumpViewer/OpenGPUDumpViewer.bat": "e8f7ef9c88697041bd87902b76e52558979ca866c7450b1da108a94a027f441b",
+    "Engine/Extras/GPUDumpViewer/OpenGPUDumpViewer.sh": "1b222b5d5aad6dd9b5b9f0a1c72d38635149540f2c7a368600ec76c1d304390a",
+    "Engine/Content/Renderer/TessellationTable.bin": "edc4f3b628a139c5e185bbaeca661c95c1f427368d3b92892c5cff36c56dd941",
+    "Engine/Content/SlateDebug/Fonts/LastResort.tps": "0f775fa99d05e21d43d2d06d55982b23dcdccdb512a9a5a07aff674f212c41b8",
+    "Engine/Content/SlateDebug/Fonts/LastResort.ttf": "fff0f8de0b868b964950fe97c9b60f893e9bc85a4f90b3629c5693db058b97b9",
+    "Engine/Content/Slate/Cursor/invisible.cur": "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1",
+    "Engine/Binaries/Win64/EOSSDK-Win64-Shipping.dll": "588bf66d9f1d0360a490fabb1e92a73088facc33d1df4ee17a48a94b632029e1",
+    "Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll": "26113f7ba29a99ca6dbc2382b358c866a68c5fc216ff5f176f0e974b604893c3",
+    "Engine/Binaries/ThirdParty/Windows/XAudio2_9/x64/xaudio2_9redist.dll": "bf0fc3902b3bd84da3406370fca75b3c70bb2f1901aa72d51c689a3d7368babe",
+    "Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64/WinPixEventRuntime.dll": "cb8decc98fb12f209d2dc99d46fd113ccabb937bc66ec5c02313a85ae58e434f",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.dll": "2f36797f1bec116df070d932cbccae42fe99ec9bdba9b5b87f406e96e8dc61b2",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_api_dump.json": "9e55221c225dce4b5448bac7dadb7e39fd216f51354dde02e58f950f4a0dd80b",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_crash_diagnostic.dll": "8a6ddbc3c1bab3dec3b94130e26b17574361cc87383ebc61bcb388c8ac787b19",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_crash_diagnostic.json": "578bde354874789671dee1a96468c965619c9f3ba16cfa65f850e81a80674087",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.dll": "c1fd377d17d7f91b9caada87f3642244aa80ce19fc235b0c4a57de3a9edb353a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_gfxreconstruct.json": "71d4e243a2af74874f4f61378bdfe3753cb01ce5eb9b98400d83612bf882a815",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.dll": "02951b037469f48ca295955dfba8c426830463423b5c08b2fac7df40c4fd7e19",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_profiles.json": "6095c28691757e083a8c1bef3c69ca76a8b5017e21acaf55d1bc7e82221a0fbe",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_shader_object.dll": "b919c9fafe9fb3d1694a76c5a5ca070201eaa83fe049432f6add39b9d948dc0a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_shader_object.json": "18ecafc9a65e1b7af8cd0e36dc936026cdb3aed333c4ea5a7c17d6d9465cfaf4",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.dll": "477d729cc827daebb5bbe43989b68cc1871e3d9d0b603e3758af61acd28f0620",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_synchronization2.json": "a1e980a24be9a16a826b00c27d61b85ee0e2e17226dc9c4e8eec031879e5f26a",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.dll": "e3efda6fbf877c9f4f1d1d551afc1c889b4892d0af4c4537706a66cc9c2d6315",
+    "Engine/Binaries/ThirdParty/Vulkan/Win64/VkLayer_khronos_validation.json": "5c464b84457776d92a674de506f7b7a489294583a7d7609f78fcc52bc4406d09",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbisfile_64.dll": "1808c294fa51ace8a2dd2a746aa04b982ae3bbffa622e4c267d224ad83f8254b",
+    "Engine/Binaries/ThirdParty/Vorbis/Win64/VS2015/libvorbis_64.dll": "05bfb55d52c5b90df85d423ba89b2a17161fa51180e3b94eb3ad3b0c1b4ecc14",
+    "Engine/Binaries/ThirdParty/Ogg/Win64/VS2015/libogg_64.dll": "554105bb9b8610c933e05861938d518289b310665d8316dc6200e2c2ab1dc92b",
+    "Engine/Binaries/ThirdParty/NVIDIA/NVaftermath/Win64/GFSDK_Aftermath_Lib.x64.dll": "1045346aa09570d6822ab60846faa05c57064b1de6073828c753a83d678b0013",
+    "Engine/Binaries/ThirdParty/MsQuic/v220/win64/msquic.dll": "50302d524870b678f4c28afd18bd8ab01e97ddd3a571cd5db655dc4b944716f5"
+  },
+  "runtime_reports": {
+    "mechanical-hud-1920x1080-packaged": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:13:44.8747246Z",
+      "artifacts": "Evidence/Runs/mechanical-hud-20261117T201335431",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "width": 1920,
+      "height": 1080,
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 10,
+        "scope": "actual mouse selection/commands/move/stop/pause/save/load/layers/build controls; no original UI pixel-parity claim"
+      },
+      "scope": "Actual rendered mouse selection, arm commands, move, stop, pause, isolated save/load, layers and construction selection; no native visual parity claim"
+    },
+    "mechanical-hud-1280x720-packaged": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:13:54.3222017Z",
+      "artifacts": "Evidence/Runs/mechanical-hud-20261117T201345232",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "width": 1280,
+      "height": 720,
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 10,
+        "scope": "actual mouse selection/commands/move/stop/pause/save/load/layers/build controls; no original UI pixel-parity claim"
+      },
+      "scope": "Actual rendered mouse selection, arm commands, move, stop, pause, isolated save/load, layers and construction selection; no native visual parity claim"
+    },
+    "gameplay-functions-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:14:17.7793598Z",
+      "artifacts": "Evidence/Runs/gameplay-functions-20261117T201354660",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 9,
+        "wall_construction_input": true,
+        "wall_move_stop_links_and_facing": true,
+        "ai_return_fire_and_player_limb_damage": true,
+        "health_bar_reflects_limb_damage": true,
+        "balance_values_changed": false
+      },
+      "scope": "Actual rendered Unreal project game process; wall build-button/site/RMB input, native simulation, links/movement/facing/save and AI return fire with aggregate health feedback. Not an original-runtime parity test."
+    },
+    "wall-turrets-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:14:31.1862790Z",
+      "artifacts": "Evidence/Runs/wall-turrets-20261117T201418113",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 6,
+        "fixture": "test-only completed walls, actual upgrade and attack controls"
+      },
+      "scope": "Actual rendered Unreal project game process with test-only completed columns; three real turret installation buttons, target restrictions, explicit mouse attack and Stop, projectile damage, mounted meshes and disk state. Not an original-runtime parity test."
+    },
+    "rail-recon-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:14:50.6160641Z",
+      "artifacts": "Evidence/Runs/rail-recon-20261117T201431506",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 6,
+        "fixture": "completed platforms/budget; actual recon and replacement controls"
+      },
+      "scope": "Actual rendered Unreal project game process with test-only completed platforms and budget; real recon turret/area-click controls, pole visibility, enemy interception, explicit replacement-disc controls, rendered structures and disk state. Not an original-runtime parity test."
+    },
+    "rail-payload-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:15:18.0533384Z",
+      "artifacts": "Evidence/Runs/rail-payload-20261117T201450939",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 8,
+        "fixture": "completed platforms/budget/targets; actual common-turret and layer-target controls"
+      },
+      "scope": "Actual rendered Unreal project game process with test-only platforms/budget/targets; common turret installation, target-layer and area-click controls, orbital/tectonic damage, ordered aircraft movement/PDS denial and disk state. Not an original-runtime parity test."
+    },
+    "unit-combat-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:15:35.4445111Z",
+      "artifacts": "Evidence/Runs/unit-combat-20261117T201518367",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 5,
+        "fixture": "completed factories/workforce/budget/target positions; actual production and attack controls"
+      },
+      "scope": "Actual rendered Unreal project game process with test-only factories/workforce/budget/target positions; real aircraft/vehicle production buttons, actual explicit target input, projectile damage, Stop and disk state. Not an original-runtime parity test."
+    },
+    "components-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:16:03.8925081Z",
+      "artifacts": "Evidence/Runs/components-20261117T201535763",
+      "binary_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "packaged": true,
+      "report": {
+        "passed": true,
+        "stage": 26,
+        "fixture": "native parts/inventory/damage/opponents; actual local docking/refit/move/pulse controls"
+      },
+      "scope": "Actual rendered Unreal project game process with test-only native component inventory/targets; actual docking/refit/move/pulse controls, passive repair/speed/sonar, enemy camouflage presentation, advanced ranged-arm hits, explicit Jet Pack surface takeoff/hover/move/landing, surface/orbit travel and gap movement, and disk state. Not an original-runtime parity test."
+    },
+    "lan-runtime": {
+      "passed": true,
+      "recorded_utc": "2026-11-17T20:16:59.7398458Z",
+      "started_utc": "2026-11-17T20:16:04.2076024Z",
+      "artifacts": "Evidence/Runs/lan-20261117T201604207",
+      "inner_exe_sha256": "4239f255f13a9a69e9983159458b9424c0f8cb124d42fa0fa30abfe7c034b45b",
+      "rendered_processes": 2,
+      "menu_host_join": true,
+      "both_players_build_and_produce": true,
+      "three_layer_movement": true,
+      "foreign_arm_recovery_and_combat": true,
+      "ownership_enforced": true,
+      "reports": [
+        {
+          "passed": true,
+          "player": 0,
+          "tick": 1431,
+          "hash": "11972788153075659233",
+          "stage": 8,
+          "menu_host_join": true,
+          "both_players_build_and_produce": true,
+          "three_layer_movement": true,
+          "foreign_arm_recovery_and_combat": true,
+          "ownership_enforced": true,
+          "accepted": 9,
+          "rejected": 1
+        },
+        {
+          "passed": true,
+          "player": 1,
+          "tick": 1431,
+          "hash": "11972788153075659233",
+          "stage": 8,
+          "menu_host_join": true,
+          "both_players_build_and_produce": true,
+          "three_layer_movement": true,
+          "foreign_arm_recovery_and_combat": true,
+          "ownership_enforced": true,
+          "accepted": 9,
+          "rejected": 1
+        }
+      ],
+      "scope": "Real rendered packaged host and client on TCP loopback; LAN UI implemented, separate-machine LAN/router, internet/EOS, reconnect and 4/8 players remain unqualified"
+    }
+  },
+  "scope": "Qualified package synchronized to same local demo. Saved/private settings preserved. No new EOS or original-game parity qualification.",
+  "temporary_staging_archive_removed": true,
+  "temporary_archive_bytes_freed": 1355671661
+}

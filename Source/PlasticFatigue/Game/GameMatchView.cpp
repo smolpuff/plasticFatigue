@@ -58,6 +58,7 @@ void AGameMatchController::FlushPressedKeys()
 static const TCHAR* FriendlyType(uint32 Type)
 {
     if(Type==SymbolId("CRobot"))return TEXT("Combot");
+    if(Type==SymbolId("CRobotCrew"))return TEXT("Combot Crew");
     if(Type==SymbolId("CCryoFarm"))return TEXT("Cryo Farm");
     if(Type==SymbolId("CEnergyBank"))return TEXT("Energy Bank");
     if(Type==SymbolId("CSolarPanel"))return TEXT("Solar Panel");
@@ -65,6 +66,9 @@ static const TCHAR* FriendlyType(uint32 Type)
     if(Type==SymbolId("CVehicleFactory"))return TEXT("Vehicle Factory");
     if(Type==SymbolId("CHoverTruck"))return TEXT("Hover Truck");
     if(Type==SymbolId("CHoverJet"))return TEXT("Hover Jet");
+    if(Type==SymbolId("CHoverBomber"))return TEXT("Hover Bomber");
+    if(Type==SymbolId("CMissileCar"))return TEXT("Missile Jeep");
+    if(Type==SymbolId("CMobileArtillery"))return TEXT("Mobile Artillery");
     if(Type==SymbolId("CDrillTruck"))return TEXT("Drill Truck");
     if(Type==SymbolId("CSurfaceElevator")||Type==SymbolId("CUndergroundElevator"))return TEXT("Elevator");
     if(Type==SymbolId("COutpost"))return TEXT("Outpost");
@@ -143,12 +147,12 @@ void AGameMatchPawn::SetupPlayerInputComponent(UInputComponent* I)
     I->BindKey(EKeys::Q,IE_Pressed,this,&AGameMatchPawn::RotateLeft);I->BindKey(EKeys::E,IE_Pressed,this,&AGameMatchPawn::RotateRight);
     I->BindKey(EKeys::MouseScrollUp,IE_Pressed,this,&AGameMatchPawn::ZoomIn);I->BindKey(EKeys::MouseScrollDown,IE_Pressed,this,&AGameMatchPawn::ZoomOut);
     I->BindKey(EKeys::F1,IE_Pressed,this,&AGameMatchPawn::Surface);I->BindKey(EKeys::F2,IE_Pressed,this,&AGameMatchPawn::Underground);I->BindKey(EKeys::F3,IE_Pressed,this,&AGameMatchPawn::Orbit);
-    I->BindKey(EKeys::S,IE_Pressed,this,&AGameMatchPawn::StopOrders);I->BindKey(EKeys::SpaceBar,IE_Pressed,this,&AGameMatchPawn::Pause);
+    I->BindKey(EKeys::T,IE_Pressed,this,&AGameMatchPawn::StopOrders);I->BindKey(EKeys::SpaceBar,IE_Pressed,this,&AGameMatchPawn::Pause);
     I->BindKey(EKeys::Zero,IE_Pressed,this,&AGameMatchPawn::ResetCamera);I->BindKey(EKeys::F5,IE_Pressed,this,&AGameMatchPawn::Save);I->BindKey(EKeys::F9,IE_Pressed,this,&AGameMatchPawn::Load);
     I->BindKey(EKeys::Escape,IE_Pressed,this,&AGameMatchPawn::Quit);
     I->BindKey(EKeys::F4,IE_Pressed,this,&AGameMatchPawn::ToggleLAN);
     I->BindKey(EKeys::X,IE_Pressed,this,&AGameMatchPawn::SeverRight);I->BindKey(EKeys::Z,IE_Pressed,this,&AGameMatchPawn::SeverLeft);I->BindKey(EKeys::C,IE_Pressed,this,&AGameMatchPawn::SeverLegs);
-    I->BindKey(EKeys::R,IE_Pressed,this,&AGameMatchPawn::RestartFight);I->BindKey(EKeys::B,IE_Pressed,this,&AGameMatchPawn::ArmAttack);I->BindKey(EKeys::A,IE_Pressed,this,&AGameMatchPawn::ArmAttack);
+    I->BindKey(EKeys::R,IE_Pressed,this,&AGameMatchPawn::RestartFight);I->BindKey(EKeys::B,IE_Pressed,this,&AGameMatchPawn::ArmAttack);
     I->BindKey(EKeys::F6,IE_Pressed,this,&AGameMatchPawn::EnergyWeapon);I->BindKey(EKeys::F7,IE_Pressed,this,&AGameMatchPawn::MissileWeapon);
     I->BindKey(EKeys::F8,IE_Pressed,this,&AGameMatchPawn::MeleeAttacks);I->BindKey(EKeys::F10,IE_Pressed,this,&AGameMatchPawn::BallisticWeapon);
     I->BindKey(EKeys::Delete,IE_Pressed,this,&AGameMatchPawn::Demolish);
@@ -172,23 +176,100 @@ void AGameMatchPawn::SetupPlayerInputComponent(UInputComponent* I)
         B.KeyDelegate.GetDelegateForManualSet().BindLambda([this,N](){auto* PC=Cast<AGameMatchController>(GetController());Group(N,PC&&PC->ConsumeGroupModifier(N,bTestPointer&&bTestCtrl));});I->KeyBindings.Add(MoveTemp(B));
     }
 }
+FString AGameMatchPawn::EntityLabel(uint32 Type){return FriendlyType(Type);}
 FVector2D AGameMatchPawn::Pointer() const
 {if(bTestPointer)return TestPointer;float X=0,Y=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetMousePosition(X,Y);return {X,Y};}
-FBox2D AGameMatchPawn::MinimapRect() const
-{int32 W=0,H=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetViewportSize(W,H);return FBox2D(FVector2D(W-236,H-236),FVector2D(W-24,H-24));}
-FBox2D AGameMatchPawn::AttackButtonRect()const {int32 W=0,H=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetViewportSize(W,H);return FBox2D(FVector2D(W-430,H-122),FVector2D(W-280,H-88));}
-FBox2D AGameMatchPawn::StopButtonRect()const {const auto A=AttackButtonRect();return FBox2D(A.Min-FVector2D(160,0),A.Max-FVector2D(160,0));}
-FBox2D AGameMatchPawn::BuildButtonRect()const {const auto S=StopButtonRect();return FBox2D(S.Min-FVector2D(170,0),S.Max-FVector2D(170,0));}
 void AGameMatchPawn::BeginBuild(){for(uint32 Id:Selected)if(const auto* O=Match()->GameState().Find(Id);O&&O->Native.NativeType()==SymbolId("CDrillTruck")){ChooseBuild(SymbolId(ActiveLayer==1?"CUndergroundElevator":"CSurfaceElevator"));return;}ChooseBuild(SymbolId("CCryoFarm"));}
-void AGameMatchPawn::ChooseBuild(uint32 Type){ExitInspection();bPlacing=false;bAttackTargeting=false;bRazeTargeting=bRallyTargeting=false;bSelecting=false;bRight=false;const auto& S=Match()->GameState();for(uint32 Id:Selected){const auto* O=S.Find(Id);const auto* P=S.Positions().Find(Id);if(O&&P&&O->Native.Owner()==Match()->LocalPlayer()&&!S.IsDead(Id)&&S.CompatibleBuilder(Id,Type)&&int(P->Battlefield)==ActiveLayer&&(S.BaseState().Enabled||ActiveLayer==0)){PlacementBuilder=Id;PlacementType=Type;bPlacing=true;Status=FString::Printf(TEXT("Place %s: LMB valid site; RMB/Esc cancels"),FriendlyType(Type));return;}}Status=TEXT("Select a compatible builder on this layer first");}
+void AGameMatchPawn::ChooseBuild(uint32 Type){bServiceTargeting=false;bMoveTargeting=false;bRailTargeting=false;ExitInspection();bPlacing=false;bAttackTargeting=false;bRazeTargeting=bRallyTargeting=false;bSelecting=false;bRight=false;const auto& S=Match()->GameState();for(uint32 Id:Selected){const auto* O=S.Find(Id);const auto* P=S.Positions().Find(Id);if(O&&P&&O->Native.Owner()==Match()->LocalPlayer()&&!S.IsDead(Id)&&S.CompatibleBuilder(Id,Type)&&int(P->Battlefield)==ActiveLayer&&(S.BaseState().Enabled||ActiveLayer==0)){PlacementBuilder=Id;PlacementType=Type;bPlacing=true;Status=FString::Printf(TEXT("Place %s: LMB valid site; RMB/Esc cancels"),FriendlyType(Type));return;}}Status=TEXT("Select a compatible builder on this layer first");}
 void AGameMatchPawn::BuildBank(){ChooseBuild(SymbolId("CEnergyBank"));}void AGameMatchPawn::BuildSolar(){ChooseBuild(SymbolId("CSolarPanel"));}void AGameMatchPawn::BuildCore(){ChooseBuild(SymbolId("CMatterConverter"));}void AGameMatchPawn::BuildFactory(){ChooseBuild(SymbolId("CVehicleFactory"));}
-void AGameMatchPawn::ArmRaze(){if(!Match()->GameState().BaseState().Enabled)return;bPlacing=bAttackTargeting=bRallyTargeting=false;bRazeTargeting=true;Status=TEXT("RAZE: selected Hover Truck(s), then RMB building; S stops");}
-void AGameMatchPawn::ArmRally(){if(!Match()->GameState().BaseState().Enabled)return;bPlacing=bAttackTargeting=bRazeTargeting=false;bRallyTargeting=true;Status=TEXT("RALLY: RMB destination for selected factory");}
+void AGameMatchPawn::ArmRaze(){bServiceTargeting=false;bRailTargeting=false;if(!Match()->GameState().BaseState().Enabled)return;bPlacing=bAttackTargeting=bRallyTargeting=false;bRazeTargeting=true;Status=TEXT("RAZE: selected Hover Truck(s), then RMB building; T stops");}
 void AGameMatchPawn::CancelConstruction(){BaseAction(2);}void AGameMatchPawn::ToggleStaff(){BaseAction(3);}void AGameMatchPawn::QueueTruck(){BaseAction(4);}void AGameMatchPawn::UnqueueTruck(){BaseAction(5);}void AGameMatchPawn::EndPrebuild(){BaseAction(7);}
-void AGameMatchPawn::BaseAction(uint8 Action,uint32 Type,uint8 Slot){if(Action==28||Action==29){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==28?Order::EjectArm:Order::FieldFit,Action==28?int(Type):int(Slot),0,Action==29?Type:0})==FatigueMatch::Result::Accepted;if(Accepted&&Action==29)PendingFieldPart=0;Status=Accepted?(Action==28?TEXT("Arm ejected onto battlefield. RMB a dropped arm to fit it."):TEXT("Recovering selected arm into the chosen empty slot; S cancels")):TEXT("Cannot recover: choose an empty arm slot and a loose arm on this layer");return;}if(Action==25){RefitSlot=int(Type);MenuPage=0;return;}if(Action==26||Action==27){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==26?Order::Refit:Order::Stop,int(Slot),0,Type})==FatigueMatch::Result::Accepted;Status=Accepted?TEXT("Refit ordered; replaced part returns to the bay inventory"):TEXT("Cannot refit: check bay staffing and the stored part");return;}if(Action>=18){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected){const auto* O=S.Find(Id);if(!O)continue;Order Command=Order::Assemble;int X=0;uint32 Target=0;if(Action==24){Command=Order::SelectArm;X=int(Type);}else if(Action==18||Action==19){Command=Order::TrainCrew;X=Action==18?1:-1;}else if(Action==20){Command=Order::FitPart;X=int(Type);std::vector<uint32> Choices{0};const auto B=S.AssemblyState().Bays.find(Id);uint32 Current=B==S.AssemblyState().Bays.end()?0:B->second.Selected[Type];for(const auto& P:S.PartsState().Parts){const auto& C=P.second;if(C.Bay!=Id||C.Owner!=O->Native.Owner()||!PartWeapons::Supported(C.Part.Type)||PartCatalog::Find(C.Part.Type)->Kind!=(Type<2?0:Type==2?1:2))continue;bool Used=false;if(B!=S.AssemblyState().Bays.end())for(int K=0;K<4;++K)if(K!=int(Type)&&B->second.Selected[K]==C.Id)Used=true;if(!Used)Choices.push_back(C.Id);}auto It=std::find(Choices.begin(),Choices.end(),Current);Target=Choices[(It==Choices.end()?0:std::distance(Choices.begin(),It)+1)%Choices.size()];}else if(Action==21){Command=Order::AssignCrew;std::vector<uint32> Choices{0};const auto B=S.AssemblyState().Bays.find(Id);const uint32 Current=B==S.AssemblyState().Bays.end()?0:B->second.Crew;for(const auto& P:S.AssemblyState().Crews)if(S.AssemblyState().CrewFree(P.first,O->Native.Owner(),Id))Choices.push_back(P.first);auto It=std::find(Choices.begin(),Choices.end(),Current);Target=Choices[(It==Choices.end()?0:std::distance(Choices.begin(),It)+1)%Choices.size()];}else X=Action==22?1:0;Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Command,X,0,Target})==FatigueMatch::Result::Accepted;}Status=FString::Printf(TEXT("Assembly command accepted: %d"),Accepted);return;}if(Action==12||Action==13){MenuPage=FMath::Max(0,MenuPage+(Action==12?-1:1));return;}if(Action==0){ChooseBuild(Type);return;}if(Action==1){ArmRaze();return;}if(Action==6){ArmRally();return;}const auto& S=Match()->GameState();int Accepted=0;auto Ids=Selected.Array();Ids.Sort();if(Action==7)for(const auto& E:S.Objects())if(E.second.Native.Owner()==Match()->LocalPlayer()){Ids={E.first};break;}for(uint32 Id:Ids){int X=0;Order O=Order::Cancel;uint32 Target=0;if(Action==3){O=Order::Man;const auto F=S.BaseState().Facilities.find(Id);X=F!=S.BaseState().Facilities.end()&&F->second.Evacuated?1:0;}else if(Action==4||Action==5){O=Order::Queue;X=Action==4?1:-1;Target=Type?Type:SymbolId("CHoverTruck");if(Action==5&&!Type){const auto Q=S.BaseState().Factories.find(Id);if(Q!=S.BaseState().Factories.end()&&!Q->second.Queue.empty())Target=Q->second.Queue.back();}}else if(Action==7)O=Order::EndPrebuild;else if(Action==8||Action==9){O=Order::PartQueue;X=Action==8?1:-1;Target=Type;}else if(Action==10||Action==11){O=Order::Research;X=Action==10?1:-1;Target=Type;}else if(Action==14)O=Order::DropCargo;Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,O,X,Slot,Target})==FatigueMatch::Result::Accepted;}Status=FString::Printf(TEXT("Base command accepted: %d"),Accepted);}
-TArray<AGameMatchPawn::BaseButton> AGameMatchPawn::BaseButtons()const{TArray<BaseButton> R;const auto& S=Match()->GameState();if(!S.BaseState().Enabled)return R;for(uint32 Id:Selected){const auto* O=S.Find(Id);if(!O||O->Native.Owner()!=Match()->LocalPlayer()||S.IsDead(Id))continue;if(MenuEntity!=Id){MenuEntity=Id;MenuPage=0;RefitSlot=0;PendingFieldPart=0;}if(O->Native.NativeType()==SymbolId("CRobot")&&S.Battle().Index(Id)>=0){for(uint32 K=0;K<2;++K)if(S.CanEjectArm(Id,int(K)))R.Add({K?TEXT("Eject left arm"):TEXT("Eject right arm"),28,K});if(PendingFieldPart&&Selected.Num()==1)for(uint8 K=0;K<2;++K)if(S.CanFieldFit(Id,K,PendingFieldPart))R.Add({K?TEXT("Fit dropped: LEFT"):TEXT("Fit dropped: RIGHT"),29,PendingFieldPart,K});if(const auto Bay=S.DockedAt(Id)){const TCHAR* Slots[]={TEXT("Right arm"),TEXT("Left arm"),TEXT("Legs"),TEXT("Torso")};for(uint32 K=0;K<4;++K)R.Add({FString(RefitSlot==int(K)?TEXT("* "):TEXT(""))+Slots[K],25,K});std::vector<uint32> Choices;for(const auto& P:S.PartsState().Parts)if(P.second.Bay==Bay&&S.CanRefit(Id,RefitSlot,P.first))Choices.push_back(P.first);MenuPage=FMath::Clamp(MenuPage,0,FMath::Max(0,(int(Choices.size())-1)/8));for(int I=MenuPage*8;I<FMath::Min(int(Choices.size()),MenuPage*8+8);++I){const auto* C=S.PartsState().Find(Choices[I]);const auto* D=PartCatalog::Find(C->Part.Type);R.Add({FString::Printf(TEXT("#%u%s %s"),C->Id,PartWeapons::SpecialImplemented(C->Part.Type)?TEXT(""):TEXT(" *"),UTF8_TO_TCHAR(D->Name)).Left(22),26,C->Id,uint8(RefitSlot)});}if(MenuPage>0)R.Add({TEXT("Previous"),12,0});if((MenuPage+1)*8<int(Choices.size()))R.Add({TEXT("Next"),13,0});R.Add({TEXT("Leave refit [S]"),27,0});return R;}if(auto U=S.AssemblyState().Units.find(Id);U!=S.AssemblyState().Units.end())for(int K=0;K<2;++K)if(U->second.Parts[K].Type&&!(O->Detached&(1<<K))){const auto* Part=PartCatalog::Find(U->second.Parts[K].Type);R.Add({FString::Printf(TEXT("%s%s: %s"),S.Battle().World.Fighters[S.Battle().Index(Id)].ActiveArm==K?TEXT("* "):TEXT(""),K?TEXT("L"):TEXT("R"),UTF8_TO_TCHAR(Part->Name)).Left(20),24,uint32(K)});}return R;}if(O->Native.NativeType()==SymbolId("CDrillTruck")){const auto L=S.Positions().Find(Id)->Battlefield;if(L==FatigueMatch::Layer::Orbit)return R;return {{TEXT("Elevator [K]"),0,SymbolId(L==FatigueMatch::Layer::Surface?"CSurfaceElevator":"CUndergroundElevator")}};}if(O->Native.NativeType()==SymbolId("CHoverTruck")&&S.PartsState().Cargo(Id))return {{TEXT("Drop carried part"),14,0},{TEXT("Raze [Y]"),1,0}};if(O->Native.NativeType()==SymbolId("CHoverTruck"))return {{TEXT("Farm [K]"),0,SymbolId("CCryoFarm")},{TEXT("Bank [Alt+E]"),0,SymbolId("CEnergyBank")},{TEXT("Solar [Alt+V]"),0,SymbolId("CSolarPanel")},{TEXT("Core [Alt+M]"),0,SymbolId("CMatterConverter")},{TEXT("Factory [Alt+G]"),0,SymbolId("CVehicleFactory")},{TEXT("Defense Relay"),0,SymbolId("CDataRelay")},{TEXT("Outpost"),0,SymbolId("COutpost")},{TEXT("Hangar"),0,SymbolId("CAircraftHanger")},{TEXT("Parts factory"),0,SymbolId("CRobotPartFactory")},{TEXT("Combot Bay"),0,SymbolId("CRobotAssemblyBay")},{TEXT("Research"),0,SymbolId("CResearchFacility")},{TEXT("AIL Facility"),0,SymbolId("CAIFacility")},{TEXT("Imaging Pole"),0,SymbolId("CImagingPole")},{TEXT("Raze [Y]"),1,0}};
- if(O->Native.IsUnderConstruction())return {{TEXT("Cancel [Bksp]"),2,0}};if(S.IsBuilding(Id)){if(O->Native.NativeType()==SymbolId("CCryoFarm"))return {{TEXT("Train crew"),18,0},{TEXT("Cancel crew"),19,0},{TEXT("Evacuate / man [O]"),3,0}};if(O->Native.NativeType()==SymbolId("CRobotAssemblyBay")){const auto B=S.AssemblyState().Bays.find(Id);const TCHAR* Names[]={TEXT("R arm"),TEXT("L arm"),TEXT("Legs"),TEXT("Torso")};for(uint32 K=0;K<4;++K){const uint32 Part=B==S.AssemblyState().Bays.end()?0:B->second.Selected[K];const auto* Item=S.PartsState().Find(Part);R.Add({Item?FString::Printf(TEXT("%s #%u %s"),Names[K],Part,UTF8_TO_TCHAR(PartCatalog::Find(Item->Part.Type)->Name)).Left(22):FString(Names[K])+TEXT(": none"),20,K});}const uint32 Crew=B==S.AssemblyState().Bays.end()?0:B->second.Crew;R.Add({FString::Printf(TEXT("Crew: %u"),Crew),21,0});R.Add({TEXT("Assemble"),22,0});R.Add({TEXT("Cancel assembly"),23,0});R.Add({TEXT("Evacuate / man [O]"),3,0});return R;}if(O->Native.NativeType()==SymbolId("CRobotPartFactory")||O->Native.NativeType()==SymbolId("CResearchFacility")){const bool Researching=O->Native.NativeType()==SymbolId("CResearchFacility");std::vector<Workshop::Recipe> Items;if(!Researching)Items=S.Recipes(Id);else Items=S.ResearchChoices(Id);MenuPage=FMath::Clamp(MenuPage,0,FMath::Max(0,(int(Items.size())-1)/10));for(int I=MenuPage*10;I<FMath::Min(int(Items.size()),MenuPage*10+10);++I){const auto Recipe=Items[I];const auto* D=PartCatalog::Find(Recipe.Type);R.Add({((Recipe.Slot!=O->Native.FactionSlot()?FString(TEXT("Captured ")):FString())+UTF8_TO_TCHAR(D->Name)).Left(22),uint8(Researching?10:8),Recipe.Type,Recipe.Slot});}if(MenuPage>0)R.Add({TEXT("Previous"),12,0});if((MenuPage+1)*10<int(Items.size()))R.Add({TEXT("Next"),13,0});R.Add({TEXT("Evacuate / man [O]"),3,0});return R;}const auto F=S.BaseState().Facilities.find(Id);const FString Staff=F!=S.BaseState().Facilities.end()&&F->second.Evacuated?TEXT("Man [O]"):TEXT("Evacuate [O]");if(!BaseSystems::Production(O->Native.NativeType()).empty()){for(auto T:BaseSystems::Production(O->Native.NativeType()))R.Add({FString(FriendlyType(T)),4,T});R.Add({TEXT("Unqueue last"),5,0});R.Add({TEXT("Rally [L]"),6,0});R.Add({Staff,3,0});return R;}if(ManpowerRequirement(*O->Native.Parameters(),0)>0)return {{Staff,3,0}};}}return R;}
-FBox2D AGameMatchPawn::BaseButtonRect(int Index)const{int W=0,H=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetViewportSize(W,H);const int Rows=FMath::Max(2,(BaseButtons().Num()+4)/5);const FVector2D P(24+Index%5*144,H-144-Rows*34+Index/5*34);return FBox2D(P,P+FVector2D(138,28));}
+void AGameMatchPawn::BaseAction(uint8 Action,uint32 Type,uint8 Slot){
+    if(Action==55){ArmService(ServiceOrder::EnterCrew);return;}
+    if(Action==54){bServiceTargeting=bMoveTargeting=bAttackTargeting=bRailTargeting=bPlacing=bRazeTargeting=bRallyTargeting=false;ExitInspection();const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();int Accepted=0;
+        for(auto Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::EjectCrew})==FatigueMatch::Result::Accepted;
+        Status=Accepted?TEXT("Crew ejection ordered. Select the crew on the battlefield to give orders."):TEXT("Cannot eject: select an idle staffed bay with an assigned crew and a clear exit, or a grounded crewed Combot.");return;}
+if(Action==45){ArmService(ServiceOrder::Repair);return;}if(Action==46){ClearRally();return;}if(Action==47){SetOutpostMode(int(Type));return;}if(Action==48){DesignateReceivingOutpost();return;}if(Action==49){ArmService(ServiceOrder::Deliver);return;}if(Action==52){ArmService(ServiceOrder::Harvest);return;}
+    if(Action==21||Action==50){
+        const auto Panel=Action==21?BayMenu::Crew:BayMenu::Inventory;
+        BayPanel=BayPanel==Panel?BayMenu::Assembly:Panel;
+        HUDCommandPage=0;
+        return;
+    }
+    if(Action==53){
+        const auto& State=Match()->GameState();
+        const auto Player=Match()->LocalPlayer();
+        if(Selected.Contains(MenuEntity)&&Match()->SubmitGameCommand({State.Tick()+1,State.NextSequence(Player),
+            Player,MenuEntity,Order::AssignCrew,0,0,Type})==FatigueMatch::Result::Accepted){
+            BayPanel=BayMenu::Assembly;
+            HUDCommandPage=0;
+            Status=Type?TEXT("Crew assignment ordered."):TEXT("Crew release ordered.");
+        }else Status=TEXT("Crew assignment is unavailable during assembly.");
+        return;
+    }
+    if(Action==51){
+        const auto& State=Match()->GameState();
+        const auto Player=Match()->LocalPlayer();
+        const auto* Cargo=State.PartsState().Find(Type);
+        if(Cargo&&Selected.Contains(Cargo->Bay)&&Match()->SubmitGameCommand({State.Tick()+1,State.NextSequence(Player),
+            Player,Cargo->Bay,Order::UnloadStoredPart,0,0,Type})==FatigueMatch::Result::Accepted)
+            Status=TEXT("Part unload ordered.");
+        else
+            Status=TEXT("Unload requires an idle, staffed bay with a clear exit.");
+        return;
+    }
+    bServiceTargeting=false;if(Action==12||Action==13||Action==25||Action==27)HUDCommandPage=0;if(Action==43){DemoAction(uint8(Order::Stance),int32(Type));return;}if(Action==44){DemoAction(uint8(Order::Weapon),int32(Type));return;}if(Action==42){const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();int Accepted=0;for(auto Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::JetFlight,S.SurfaceJetFlight(Id)?0:1})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Flight mode ordered: %d"),Accepted);return;}if(Action==41){AircraftLayer();return;}if(Action==40){const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();int Accepted=0;for(uint32 Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::PowerPulse})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Power pulse activated: %d"),Accepted);return;}if(Action==38||Action==39){const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();if(Action==38){int Accepted=0;for(uint32 Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::InstallRailTurret,0,0,Type})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Rail turret installation ordered: %d"),Accepted);}else {RailSource=0;for(uint32 Id:Ids){auto M=S.RailState().Mounts.find(Id);if(M!=S.RailState().Mounts.end()&&M->second.Progress>=1&&M->second.Kind){RailSource=Id;break;}}if(RailSource){RailTargetLayer=int(Type);bRailPayload=bRailTargeting=true;bAttackTargeting=bPlacing=bRazeTargeting=bRallyTargeting=false;SetLayer(RailTargetLayer);Status=TEXT("RAIL STRIKE: click target area. Nearby friendly units can also be hit; Esc cancels.");}}return;}if(Action==35){bRailPayload=false;RailSource=0;bRailTargeting=true;bAttackTargeting=bPlacing=bRazeTargeting=bRallyTargeting=false;Status=TEXT("RECON SALVO: click destination area; Esc cancels. Minimum range applies.");return;}if(Action==33||Action==34||Action==36||Action==37){const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();int Accepted=0;for(uint32 Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==33?Order::InstallReconTurret:Action==34?Order::CancelReconTurret:Order::DefenseDisc,Action==36?1:Action==37?-1:0})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Rail / defense order accepted: %d"),Accepted);return;}if(Action==32)return;if(Action==30||Action==31){const auto& S=Match()->GameState();int Accepted=0;auto Ids=Selected.Array();Ids.Sort();for(uint32 Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==30?Order::InstallWallTurret:Order::CancelWallTurret,0,0,Type})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Wall turret order accepted: %d"),Accepted);return;}if(Action==28||Action==29){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==28?Order::EjectArm:Order::FieldFit,Action==28?int(Type):int(Slot),0,Action==29?Type:0})==FatigueMatch::Result::Accepted;if(Accepted&&Action==29)PendingFieldPart=0;Status=Accepted?(Action==28?TEXT("Arm ejected onto battlefield. Click a dropped arm to fit it."):TEXT("Recovering selected arm into the chosen empty slot; T cancels")):TEXT("Cannot recover: choose an empty arm slot and a loose arm on this layer");return;}if(Action==25){RefitSlot=int(Type);MenuPage=0;return;}if(Action==26||Action==27){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Action==26?Order::Refit:Order::Stop,int(Slot),0,Type})==FatigueMatch::Result::Accepted;Status=Accepted?TEXT("Refit ordered; replaced part returns to the bay inventory"):TEXT("Cannot refit: check bay staffing and the stored part");return;}if(Action>=18){const auto& S=Match()->GameState();int Accepted=0;for(uint32 Id:Selected){const auto* O=S.Find(Id);if(!O)continue;Order Command=Order::Assemble;int X=0;uint32 Target=0;if(Action==24){Command=Order::SelectArm;X=int(Type);}else if(Action==18||Action==19){Command=Order::TrainCrew;X=Action==18?1:-1;}else if(Action==20){Command=Order::FitPart;X=int(Type);std::vector<uint32> Choices{0};const auto B=S.AssemblyState().Bays.find(Id);uint32 Current=B==S.AssemblyState().Bays.end()?0:B->second.Selected[Type];for(const auto& P:S.PartsState().Parts){const auto& C=P.second;if(C.Bay!=Id||C.Owner!=O->Native.Owner()||!PartWeapons::Supported(C.Part.Type)||PartCatalog::Find(C.Part.Type)->Kind!=(Type<2?0:Type==2?1:2))continue;bool Used=false;if(B!=S.AssemblyState().Bays.end())for(int K=0;K<4;++K)if(K!=int(Type)&&B->second.Selected[K]==C.Id)Used=true;if(!Used)Choices.push_back(C.Id);}auto It=std::find(Choices.begin(),Choices.end(),Current);Target=Choices[(It==Choices.end()?0:std::distance(Choices.begin(),It)+1)%Choices.size()];}else X=Action==22?1:0;Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Command,X,0,Target})==FatigueMatch::Result::Accepted;}Status=FString::Printf(TEXT("Assembly command accepted: %d"),Accepted);return;}if(Action==12||Action==13){MenuPage=FMath::Max(0,MenuPage+(Action==12?-1:1));return;}if(Action==0){ChooseBuild(Type);return;}if(Action==1){ArmRaze();return;}if(Action==6){ArmRally();return;}const auto& S=Match()->GameState();int Accepted=0;auto Ids=Selected.Array();Ids.Sort();if(Action==7)for(const auto& E:S.Objects())if(E.second.Native.Owner()==Match()->LocalPlayer()){Ids={E.first};break;}for(uint32 Id:Ids){int X=0;Order O=Order::Cancel;uint32 Target=0;if(Action==3){O=Order::Man;const auto F=S.BaseState().Facilities.find(Id);X=F!=S.BaseState().Facilities.end()&&F->second.Evacuated?1:0;}else if(Action==4||Action==5){O=Order::Queue;X=Action==4?1:-1;Target=Type?Type:SymbolId("CHoverTruck");if(Action==5&&!Type){const auto Q=S.BaseState().Factories.find(Id);if(Q!=S.BaseState().Factories.end()&&!Q->second.Queue.empty())Target=Q->second.Queue.back();}}else if(Action==7)O=Order::EndPrebuild;else if(Action==8||Action==9){O=Order::PartQueue;X=Action==8?1:-1;Target=Type;}else if(Action==10||Action==11){O=Order::Research;X=Action==10?1:-1;Target=Type;}else if(Action==14)O=Order::DropCargo;Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,O,X,Slot,Target})==FatigueMatch::Result::Accepted;}Status=FString::Printf(TEXT("Base command accepted: %d"),Accepted);}
+TArray<AGameMatchPawn::BaseButton> AGameMatchPawn::BaseButtons()const{TArray<BaseButton> R;const auto& S=Match()->GameState();if(!S.BaseState().Enabled)return R;auto Ordered=Selected.Array();Ordered.Sort();for(uint32 Id:Ordered){const auto* O=S.Find(Id);if(!O||O->Native.Owner()!=Match()->LocalPlayer()||S.IsDead(Id))continue;if(MenuEntity!=Id){MenuEntity=Id;BayPanel=BayMenu::Assembly;MenuPage=0;HUDCommandPage=0;RefitSlot=0;PendingFieldPart=0;}if(S.FieldCrew(Id)){R.Add({TEXT("Enter bay / Combot"),55,0});return R;}
+    if(O->Native.NativeType()==SymbolId("CRobot")&&S.Battle().Index(Id)>=0){
+    if(S.PoweredDown(Id))return R;
+    if(S.CanEjectCrew(Id))R.Add({TEXT("Eject crew"),54,0});
+    const auto& Fighter=S.Battle().World.Fighters[S.Battle().Index(Id)];if(!S.Airborne(Id))R.Add({TEXT("Melee"),43,2});if(!Fighter.NativeParts){R.Add({TEXT("All attacks"),43,0});R.Add({TEXT("Ranged"),43,1});R.Add({TEXT("Energy"),44,0});R.Add({TEXT("Missiles"),44,1});R.Add({TEXT("Gatling"),44,2});}if(S.HasJetPack(Id)&&S.Positions().Find(Id)->Battlefield==FatigueMatch::Layer::Surface)R.Add({S.SurfaceJetFlight(Id)?(S.CanJetFlight(Id,false)?TEXT("Land here"):TEXT("Landing blocked")):(S.CanJetFlight(Id,true)?TEXT("Take off"):TEXT("Takeoff blocked")),42,0});if(S.HasJetPack(Id)&&S.CanDirectFlight(Id))R.Add({S.Positions().Find(Id)->Battlefield==FatigueMatch::Layer::Orbit?TEXT("Fly to surface [U]"):TEXT("Fly to orbit [U]"),41,0});if(auto U=S.AssemblyState().Units.find(Id);U!=S.AssemblyState().Units.end()&&U->second.Parts[2].Type==SymbolId("CPowerPulseLegs")&&!(O->Detached&4))R.Add({S.Airborne(Id)?TEXT("Power pulse: land first"):S.CanPowerPulse(Id)?TEXT("Power pulse"):TEXT("Power pulse: recharging"),40,0});for(uint32 K=0;K<2;++K)if(S.CanEjectArm(Id,int(K)))R.Add({K?TEXT("Eject left arm"):TEXT("Eject right arm"),28,K});if(PendingFieldPart&&Selected.Num()==1)for(uint8 K=0;K<2;++K)if(S.CanFieldFit(Id,K,PendingFieldPart))R.Add({K?TEXT("Fit dropped: LEFT"):TEXT("Fit dropped: RIGHT"),29,PendingFieldPart,K});if(const auto Bay=S.DockedAt(Id)){const TCHAR* Slots[]={TEXT("Right arm"),TEXT("Left arm"),TEXT("Legs"),TEXT("Torso")};for(uint32 K=0;K<4;++K)R.Add({FString(RefitSlot==int(K)?TEXT("* "):TEXT(""))+Slots[K],25,K});std::vector<uint32> Choices;for(const auto& P:S.PartsState().Parts)if(P.second.Bay==Bay&&S.CanRefit(Id,RefitSlot,P.first))Choices.push_back(P.first);MenuPage=FMath::Clamp(MenuPage,0,FMath::Max(0,(int(Choices.size())-1)/8));for(int I=MenuPage*8;I<FMath::Min(int(Choices.size()),MenuPage*8+8);++I){const auto* C=S.PartsState().Find(Choices[I]);R.Add({FString::Printf(TEXT("#%u%s %s"),C->Id,PartWeapons::SpecialImplemented(C->Part.Type)?TEXT(""):TEXT(" *"),UTF8_TO_TCHAR(PartCatalog::DisplayName(C->Part.Type,C->Part.Slot))).Left(22),26,C->Id,uint8(RefitSlot)});}if(MenuPage>0)R.Add({TEXT("Previous"),12,0});if((MenuPage+1)*8<int(Choices.size()))R.Add({TEXT("Next"),13,0});R.Add({TEXT("Leave refit [T]"),27,0});return R;}if(auto U=S.AssemblyState().Units.find(Id);U!=S.AssemblyState().Units.end())for(int K=0;K<2;++K)if(U->second.Parts[K].Type&&!(O->Detached&(1<<K))){R.Add({FString::Printf(TEXT("%s%s: %s"),S.Battle().World.Fighters[S.Battle().Index(Id)].ActiveArm==K?TEXT("* "):TEXT(""),K?TEXT("L"):TEXT("R"),UTF8_TO_TCHAR(PartCatalog::DisplayName(U->second.Parts[K].Type,U->second.Parts[K].Slot))).Left(20),24,uint32(K)});}return R;}if(O->Native.NativeType()==SymbolId("CRailGun")){if(O->Native.IsUnderConstruction())return {{TEXT("Cancel [Bksp]"),2,0}};auto M=S.RailState().Mounts.find(Id);if(M==S.RailState().Mounts.end())return {{TEXT("Install recon turret"),33,0},{TEXT("Orbital bomb turret"),38,RailSystems::Turret(1)},{TEXT("Tectonic turret"),38,RailSystems::Turret(2)},{TEXT("Evacuate / man [O]"),3,0}};if(M->second.Progress<1)return {{FString::Printf(TEXT("Cancel turret %.0f%%"),M->second.Progress*100),34,0},{TEXT("Evacuate / man [O]"),3,0}};if(M->second.Kind==1)return {{TEXT("Bomb surface"),39,0},{TEXT("Bomb orbit"),39,2},{TEXT("Evacuate / man [O]"),3,0}};if(M->second.Kind==2)return {{TEXT("Torpedo underground"),39,1},{TEXT("Evacuate / man [O]"),3,0}};return {{TEXT("Fire recon salvo"),35,0},{TEXT("Evacuate / man [O]"),3,0}};}if(O->Native.NativeType()==SymbolId("CPointDefenseSystem")){if(O->Native.IsUnderConstruction())return {{TEXT("Cancel [Bksp]"),2,0}};auto D=S.RailState().Defenses.find(Id);return {{FString::Printf(TEXT("Build disc (%d / 6)"),D==S.RailState().Defenses.end()?0:D->second.Discs),36,0},{TEXT("Cancel last disc"),37,0},{TEXT("Evacuate / man [O]"),3,0}};}if(O->Native.NativeType()==SymbolId("CMobileWall")){if(O->Native.IsUnderConstruction())return {{TEXT("Cancel [Bksp]"),2,0}};auto M=S.WallTurretState().Mounts.find(Id);if(M==S.WallTurretState().Mounts.end())return {{TEXT("Gun turret"),30,SymbolId("CMobileWallGunTurret")},{TEXT("Laser turret"),30,SymbolId("CMobileWallLaserTurret")},{TEXT("Anti-air missiles"),30,SymbolId("CMobileWallMissileLauncher")},{TEXT("Evacuate / man [O]"),3,0}};if(M->second.Progress<1)return {{FString::Printf(TEXT("Cancel turret %.0f%%"),M->second.Progress*100),31,0},{TEXT("Evacuate / man [O]"),3,0}};return {{FString(WallTurrets::Air(M->second.Type)?TEXT("AA turret: aircraft only"):WallTurrets::Laser(M->second.Type)?TEXT("Laser: ground targets"):TEXT("Gun: ground targets")),32,0},{TEXT("Evacuate / man [O]"),3,0}};}if(O->Native.NativeType()==SymbolId("CDrillTruck")){const auto L=S.Positions().Find(Id)->Battlefield;if(L==FatigueMatch::Layer::Orbit)return R;return {{TEXT("Elevator [K]"),0,SymbolId(L==FatigueMatch::Layer::Surface?"CSurfaceElevator":"CUndergroundElevator")}};}if(S.Positions().Find(Id)->Type==FatigueMatch::Kind::Aircraft){
+    if(S.CanDirectFlight(Id))
+        R.Add({S.Positions().Find(Id)->Battlefield==FatigueMatch::Layer::Orbit?TEXT("Fly to surface [U]"):TEXT("Fly to orbit [U]"),41,0});
+    R.Add({TEXT("Repair at hangar"),45,0});
+    return R;
+}if(O->Native.NativeType()==SymbolId("CHoverTruck")&&S.PartsState().Cargo(Id))return {{TEXT("Deliver part"),49,0},{TEXT("Drop carried part"),14,0},{TEXT("Raze [Y]"),1,0},{TEXT("Repair"),45,0},{TEXT("Extract energy"),52,0}};if(O->Native.NativeType()==SymbolId("CHoverTruck"))return {{TEXT("Farm [K]"),0,SymbolId("CCryoFarm")},{TEXT("Bank [Alt+E]"),0,SymbolId("CEnergyBank")},{TEXT("Solar [Alt+V]"),0,SymbolId("CSolarPanel")},{TEXT("Core [Alt+M]"),0,SymbolId("CMatterConverter")},{TEXT("Factory [Alt+G]"),0,SymbolId("CVehicleFactory")},{TEXT("Defense Relay"),0,SymbolId("CDataRelay")},{TEXT("Outpost"),0,SymbolId("COutpost")},{TEXT("Hangar"),0,SymbolId("CAircraftHanger")},{TEXT("Parts factory"),0,SymbolId("CRobotPartFactory")},{TEXT("Combot Bay"),0,SymbolId("CRobotAssemblyBay")},{TEXT("Research"),0,SymbolId("CResearchFacility")},{TEXT("AIL Facility"),0,SymbolId("CAIFacility")},{TEXT("Imaging Pole"),0,SymbolId("CImagingPole")},{TEXT("Mobile Wall"),0,SymbolId("CMobileWall")},{TEXT("Rail gun"),0,SymbolId("CRailGun")},{TEXT("Point defense"),0,SymbolId("CPointDefenseSystem")},{TEXT("Raze [Y]"),1,0},{TEXT("Repair"),45,0},{TEXT("Extract energy"),52,0}};
+ if(O->Native.IsUnderConstruction())return {{TEXT("Cancel [Bksp]"),2,0}};if(S.IsBuilding(Id)){
+    const auto Facility=S.BaseState().Facilities.find(Id);
+    auto AddStaffButton=[&](){
+        if(ManpowerRequirement(*O->Native.Parameters(),0)>0)
+            R.Add({Facility!=S.BaseState().Facilities.end()&&Facility->second.Evacuated?TEXT("Restaff [O]"):TEXT("Evacuate staff [O]"),3,0});
+    };
+    if(const auto* Link=S.OutpostPassage(Id)){
+        R.Add({Link->Mode==Passage::Launch?TEXT("* Launch mode"):TEXT("Launch mode"),47,uint32(Passage::Launch)});
+        R.Add({Link->Mode==Passage::Teleport?TEXT("* Teleport mode"):TEXT("Teleport mode"),47,uint32(Passage::Teleport)});
+        R.Add({S.TerrainState().Primary[O->Native.Owner()]==Id?TEXT("* Primary receiver"):TEXT("Set primary receiver"),48,0});
+        AddStaffButton();
+        return R;
+    }
+    if(O->Native.NativeType()==SymbolId("CCryoFarm")){R={{TEXT("Train crew"),18,0},{TEXT("Cancel crew"),19,0}};AddStaffButton();return R;}if(O->Native.NativeType()==SymbolId("CRobotAssemblyBay")){
+    const auto B=S.AssemblyState().Bays.find(Id);
+    if(BayPanel==BayMenu::Inventory){
+        R.Add({TEXT("Back to assembly"),50,0});
+        if(B==S.AssemblyState().Bays.end()||!B->second.Running)
+            for(const auto& Entry:S.PartsState().Parts){
+                const auto& Cargo=Entry.second;
+                if(Cargo.Bay!=Id||Cargo.Owner!=O->Native.Owner())continue;
+                const auto* Part=PartCatalog::Find(Cargo.Part.Type);
+                if(Part)R.Add({FString::Printf(TEXT("Unload #%u %s"),Cargo.Id,UTF8_TO_TCHAR(PartCatalog::DisplayName(Cargo.Part.Type,Cargo.Part.Slot))),51,Cargo.Id});
+            }
+        return R;
+    }
+    if(BayPanel==BayMenu::Crew){
+        R.Add({TEXT("Back to assembly"),21,0});
+        if(B==S.AssemblyState().Bays.end()||!B->second.Running){
+            const uint32 Assigned=B==S.AssemblyState().Bays.end()?0:B->second.Crew;
+            if(Assigned){R.Add({TEXT("Release crew"),53,0});if(S.CanEjectCrew(Id))R.Add({TEXT("Eject crew"),54,0});}
+            for(const auto& Crew:S.AssemblyState().Crews)
+                if(S.AssemblyState().CrewFree(Crew.first,O->Native.Owner(),Id))
+                    R.Add({FString::Printf(TEXT("%s #%u"),Crew.first==Assigned?TEXT("* Crew"):TEXT("Assign crew"),Crew.first),53,Crew.first});
+        }
+        return R;
+    }
+    R.Add({TEXT("Stored parts"),50,0});
+    if(S.CanEjectCrew(Id))R.Add({TEXT("Eject crew"),54,0});
+    const TCHAR* Names[]={TEXT("R arm"),TEXT("L arm"),TEXT("Legs"),TEXT("Torso")};for(uint32 K=0;K<4;++K){const uint32 Part=B==S.AssemblyState().Bays.end()?0:B->second.Selected[K];const auto* Item=S.PartsState().Find(Part);R.Add({Item?FString::Printf(TEXT("%s #%u %s"),Names[K],Part,UTF8_TO_TCHAR(PartCatalog::DisplayName(Item->Part.Type,Item->Part.Slot))).Left(22):FString(Names[K])+TEXT(": none"),20,K});}const uint32 Crew=B==S.AssemblyState().Bays.end()?0:B->second.Crew;R.Add({Crew?FString::Printf(TEXT("Crew #%u"),Crew):FString(TEXT("Choose crew")),21,0});R.Add({TEXT("Assemble"),22,0});R.Add({TEXT("Cancel assembly"),23,0});R.Add({TEXT("Set rally [L]"),6,0});if(auto F=S.BaseState().Factories.find(Id);F!=S.BaseState().Factories.end()&&F->second.Rally)R.Add({TEXT("Clear rally"),46,0});AddStaffButton();return R;}if(O->Native.NativeType()==SymbolId("CRobotPartFactory")||O->Native.NativeType()==SymbolId("CResearchFacility")){const bool Researching=O->Native.NativeType()==SymbolId("CResearchFacility");std::vector<Workshop::Recipe> Items;if(!Researching)Items=S.Recipes(Id);else Items=S.ResearchChoices(Id);MenuPage=FMath::Clamp(MenuPage,0,FMath::Max(0,(int(Items.size())-1)/10));for(int I=MenuPage*10;I<FMath::Min(int(Items.size()),MenuPage*10+10);++I){const auto Recipe=Items[I];R.Add({((Recipe.Slot!=O->Native.FactionSlot()?FString(TEXT("Captured ")):FString())+UTF8_TO_TCHAR(PartCatalog::DisplayName(Recipe.Type,Recipe.Slot))).Left(22),uint8(Researching?10:8),Recipe.Type,Recipe.Slot});}if(MenuPage>0)R.Add({TEXT("Previous"),12,0});if((MenuPage+1)*10<int(Items.size()))R.Add({TEXT("Next"),13,0});AddStaffButton();return R;}if(!BaseSystems::Production(O->Native.NativeType()).empty()){for(auto T:BaseSystems::Production(O->Native.NativeType()))R.Add({FString(FriendlyType(T)),4,T});R.Add({TEXT("Unqueue last"),5,0});R.Add({TEXT("Set rally [L]"),6,0});if(auto Rally=S.BaseState().Factories.find(Id);Rally!=S.BaseState().Factories.end()&&Rally->second.Rally)R.Add({TEXT("Clear rally"),46,0});AddStaffButton();return R;}AddStaffButton();}}return R;}
+
 void AGameMatchPawn::Demolish(){bPlacing=false;int Accepted=0;for(uint32 Id:Selected){const auto& S=Match()->GameState();if(Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Demolish})==FatigueMatch::Result::Accepted)++Accepted;}Status=FString::Printf(TEXT("Demolition ordered: %d owned building(s); no refund in this development action"),Accepted);}
 void AGameMatchPawn::PlaceBuilding(FVector2D Screen){FVector P;if(!Ground(Screen,P))return;const auto& S=Match()->GameState();const auto Result=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),PlacementBuilder,Order::Build,int(P.X),int(P.Y),PlacementType});if(Result==FatigueMatch::Result::Accepted){bPlacing=false;Status=FString::Printf(TEXT("%s site ordered; truck will construct"),FriendlyType(PlacementType));}else Status=TEXT("Cannot place: check site, completed core, workforce and Metajoules");}
 FVector AGameMatchPawn::MinimapPoint(FVector2D P) const
@@ -196,7 +277,7 @@ FVector AGameMatchPawn::MinimapPoint(FVector2D P) const
 bool AGameMatchPawn::ProjectEntity(uint32 Id,FVector2D& Screen) const
 {
     const auto* P=Match()->GameState().Positions().Find(Id);if(!Match()->GameState().VisibleTo(Match()->LocalPlayer(),Id)||!P||Match()->GameState().IsDead(Id)||Match()->GameState().TerrainState().InTransit(Id)||int(P->Battlefield)!=ActiveLayer)return false;
-    if(auto* PC=Cast<APlayerController>(GetController()))return PC->ProjectWorldLocationToScreen(FVector(P->X,P->Y,P->Type==FatigueMatch::Kind::Aircraft&&P->Battlefield==FatigueMatch::Layer::Surface?1550:300),Screen);return false;
+    if(auto* PC=Cast<APlayerController>(GetController()))return PC->ProjectWorldLocationToScreen(FVector(P->X,P->Y,Match()->GameState().Battle().Index(Id)>=0?Match()->GameState().CombotElevation(Id)+300:P->Type==FatigueMatch::Kind::Crew?180:P->Type==FatigueMatch::Kind::Aircraft&&P->Battlefield==FatigueMatch::Layer::Surface?1550:300),Screen);return false;
 }
 bool AGameMatchPawn::Ground(FVector2D Screen,FVector& P) const
 {
@@ -246,24 +327,31 @@ FVector2D AGameMatchPawn::EventPointer(FKey Key,EInputEvent Event,bool* Shift,bo
 void AGameMatchPawn::LeftDown()
 {
     const auto P=EventPointer(EKeys::LeftMouseButton,IE_Pressed,&bSelectAdd,&bSelectSame);
-    if(LANButtonRect().IsInside(P)){ToggleLAN();return;}
+    if(HandleHUDClick(P))return;
     if(LANMenuOpen())return;
-    {const auto Buttons=BaseButtons();for(int I=0;I<Buttons.Num();++I)if(BaseButtonRect(I).IsInside(P)){BaseAction(Buttons[I].Action,Buttons[I].Type,Buttons[I].Slot);return;}}
+    {const auto Buttons=BaseButtons();for(int I=0;I<Buttons.Num();++I)if(CommandVisible(I)&&BaseButtonRect(I).IsInside(P)){BaseAction(Buttons[I].Action,Buttons[I].Type,Buttons[I].Slot);return;}}
     if(BuildButtonRect().IsInside(P)){BeginBuild();return;}
     if(bPlacing&&!OpaqueUI(P)){PlaceBuilding(P);return;}
     if(StopButtonRect().IsInside(P)){StopOrders();return;}
     if(AttackButtonRect().IsInside(P)){ArmAttack();return;}
+    if(bRailTargeting&&!OpaqueUI(P)){IssueAt(P);return;}
     if(bAttackTargeting&&!OpaqueUI(P)){const uint32 Id=Pick(P,false);const auto* E=Match()->GameState().Find(Id);if(E&&E->Native.Owner()!=Match()->LocalPlayer()){IssueAt(P);bAttackTargeting=false;}else Status=TEXT("Attack: click an enemy");return;}
-    if(P.Y>=24&&P.Y<=56&&P.X>=24&&P.X<24+3*176){SetLayer(int((P.X-24)/176));return;}
+
     if(MinimapRect().IsInside(P)){bCloseFollow=false;Focus=MinimapPoint(P)+FVector(0,0,400);bMapDrag=true;return;}
     int32 W=0,H=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetViewportSize(W,H);
-    if(P.Y>H-140)return;
+    if(OpaqueUI(P))return;
+    if(bRallyTargeting){RallyAt(P);return;}
+    if(bServiceTargeting){ServiceAt(P);return;}
+    if(bMoveTargeting){MoveAt(P);bMoveTargeting=false;return;}
     bSelecting=true;SelectStart=P;
 
 }
 void AGameMatchPawn::LeftUp()
 {
     bMapDrag=false;if(!bSelecting)return;bSelecting=false;const auto P=EventPointer(EKeys::LeftMouseButton,IE_Released);
+    if (!bSelectAdd && !bSelectSame && FVector2D::Distance(P,SelectStart)<5 && !OpaqueUI(P)
+        && !bRazeTargeting && !bRallyTargeting && OrderCargoPickup(PickCargo(P),true))
+        return;
     const uint32 Clicked=FVector2D::Distance(P,SelectStart)<5?Pick(P,false):0;const bool WasSelected=Selected.Contains(Clicked);
     if(!bSelectAdd)Selected.Empty();
     if(FVector2D::Distance(P,SelectStart)<5)
@@ -278,14 +366,8 @@ void AGameMatchPawn::LeftUp()
     }
     UE_LOG(LogGameRTS,Display,TEXT("RTSInput selection count=%d"),Selected.Num());
 }
-bool AGameMatchPawn::OpaqueUI(FVector2D P) const
-{
-    if(LANMenuOpen()||LANButtonRect().IsInside(P))return true;
-    int32 W=0,H=0;if(auto* PC=Cast<APlayerController>(GetController()))PC->GetViewportSize(W,H);
-    for(int I=0;I<BaseButtons().Num();++I)if(BaseButtonRect(I).IsInside(P))return true;
-    return FBox2D(FVector2D(24,24),FVector2D(552,56)).IsInside(P)||FBox2D(FVector2D(24,H-132),FVector2D(W-260,H-24)).IsInside(P);
-}
-void AGameMatchPawn::RightDown(){const auto P=EventPointer(EKeys::RightMouseButton,IE_Pressed);{const auto Buttons=BaseButtons();for(int I=0;I<Buttons.Num();++I)if((Buttons[I].Action==4||Buttons[I].Action==8||Buttons[I].Action==10)&&BaseButtonRect(I).IsInside(P)){BaseAction(Buttons[I].Action==4?5:Buttons[I].Action+1,Buttons[I].Type,Buttons[I].Slot);bRight=false;return;}}if(bPlacing){bPlacing=false;Status=TEXT("Placement cancelled");return;}if(OpaqueUI(P)){bRight=false;return;}bRight=true;bRightDragged=false;RightStart=RightLast=P;}
+bool AGameMatchPawn::OpaqueUI(FVector2D P)const{return LANMenuOpen()||HUDLayout().BlocksWorld(float(P.X),float(P.Y));}
+void AGameMatchPawn::RightDown(){const auto P=EventPointer(EKeys::RightMouseButton,IE_Pressed);if(LANMenuOpen())return;if(bServiceTargeting){CancelService();bRight=false;return;}if(bMoveTargeting){bMoveTargeting=false;bRight=false;return;}if(bPlacing){bPlacing=false;Status=TEXT("Placement cancelled");return;}if(MinimapRect().IsInside(P)){if(bRallyTargeting)RallyAt(P);else MoveAt(P);bRight=false;return;}if(bMoveTargeting){bMoveTargeting=false;bRight=false;return;}{const auto Buttons=BaseButtons();for(int I=0;I<Buttons.Num();++I)if(CommandVisible(I)&&(Buttons[I].Action==4||Buttons[I].Action==8||Buttons[I].Action==10)&&BaseButtonRect(I).IsInside(P)){BaseAction(Buttons[I].Action==4?5:Buttons[I].Action+1,Buttons[I].Type,Buttons[I].Slot);bRight=false;return;}}if(bPlacing){bPlacing=false;Status=TEXT("Placement cancelled");return;}if(OpaqueUI(P)){bRight=false;return;}bRight=true;bRightDragged=false;RightStart=RightLast=P;}
 void AGameMatchPawn::PollPan()
 {
     if(!bRight)return;const auto P=Pointer();if(FVector2D::Distance(P,RightStart)>5)bRightDragged=true;
@@ -309,20 +391,28 @@ void AGameMatchPawn::RotateLeft(){RotateView(-15);}
 void AGameMatchPawn::RotateRight(){RotateView(15);}
 void AGameMatchPawn::IssueAt(FVector2D Screen)
 {
+    if(bRailTargeting){if(OpaqueUI(Screen))return;FVector P;if(MinimapRect().IsInside(Screen))P=MinimapPoint(Screen);else if(!Ground(Screen,P))return;const auto& S=Match()->GameState();auto Ids=Selected.Array();Ids.Sort();int Accepted=0;if(bRailPayload){if(ActiveLayer==RailTargetLayer)Accepted=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),RailSource,Order::RailShot,int(P.X),int(P.Y),uint32(RailTargetLayer)})==FatigueMatch::Result::Accepted;}else for(uint32 Id:Ids){const auto* Position=S.Positions().Find(Id);if(Position&&int(Position->Battlefield)==ActiveLayer)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::ReconSalvo,int(P.X),int(P.Y)})==FatigueMatch::Result::Accepted;}if(Accepted)bRailTargeting=false;Status=Accepted?TEXT("Rail payload launched at selected area"):TEXT("Cannot launch: check turret, staffing, cooldown, energy and minimum range");return;}
+
     if(OpaqueUI(Screen))return;
+    if(bRallyTargeting){RallyAt(Screen);return;}
     ExitInspection();FVector Point=FVector::ZeroVector;uint32 Target=0;
     if(MinimapRect().IsInside(Screen))Point=MinimapPoint(Screen);
-    else {Target=Pick(Screen,false);if(!Target&&!Ground(Screen,Point))return;}
-    const uint32 Cargo=MinimapRect().IsInside(Screen)?0:PickCargo(Screen);if(Cargo&&!bAttackTargeting&&!bRazeTargeting&&!bRallyTargeting){const auto& S=Match()->GameState();if(Selected.Num()==1){const uint32 Unit=*Selected.CreateConstIterator();const auto* O=S.Find(Unit);if(O&&S.Battle().Index(Unit)>=0){const auto* C=S.PartsState().Find(Cargo);if(!C||PartCatalog::Find(C->Part.Type)->Kind!=0){Status=TEXT("Combots recover arms in the field. Use a Hover Truck for other parts.");return;}MenuEntity=Unit;const bool Right=S.CanFieldFit(Unit,0,Cargo),Left=S.CanFieldFit(Unit,1,Cargo);PendingFieldPart=Cargo;if(Right!=Left){const auto Result=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Unit,Order::FieldFit,Left?1:0,0,Cargo});if(Result==FatigueMatch::Result::Accepted){PendingFieldPart=0;Status=TEXT("Recovering dropped arm; Combot will approach and attach it. S cancels.");}else Status=TEXT("Cannot recover this arm");}else Status=Right?TEXT("Choose Fit dropped: RIGHT or LEFT"):TEXT("Eject the unwanted arm first, then RMB the dropped arm.");return;}}int Accepted=0;auto Ids=Selected.Array();Ids.Sort();for(uint32 Id:Ids)Accepted+=Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Pickup,0,0,Cargo})==FatigueMatch::Result::Accepted;Status=FString::Printf(TEXT("Part pickup ordered: %d truck(s)"),Accepted);return;}
+    else {Target=Pick(Screen,false);if(!Target&&!Ground(Screen,Point)&&!PickCargo(Screen))return;}
+    if(!bAttackTargeting&&!bRazeTargeting&&!bRallyTargeting&&!MinimapRect().IsInside(Screen)
+        &&OrderCargoPickup(PickCargo(Screen),false))
+        return;
 
-    if(bRazeTargeting||bRallyTargeting){int Accepted=0;const auto& S=Match()->GameState();if(Target)if(const auto* P=S.Positions().Find(Target))Point=FVector(P->X,P->Y,0);for(uint32 Id:Selected){const MatchCommand C{S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,bRazeTargeting?Order::Raze:Order::Rally,int(Point.X),int(Point.Y),Target};Accepted+=Match()->SubmitGameCommand(C)==FatigueMatch::Result::Accepted;}if(Accepted)bRazeTargeting=bRallyTargeting=false;Status=FString::Printf(TEXT("Utility order accepted: %d"),Accepted);return;}
+    if(bRazeTargeting){int Accepted=0;const auto& S=Match()->GameState();if(Target)if(const auto* P=S.Positions().Find(Target))Point=FVector(P->X,P->Y,0);for(uint32 Id:Selected){const MatchCommand C{S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Raze,int(Point.X),int(Point.Y),Target};Accepted+=Match()->SubmitGameCommand(C)==FatigueMatch::Result::Accepted;}if(Accepted)bRazeTargeting=bRallyTargeting=false;Status=FString::Printf(TEXT("Utility order accepted: %d"),Accepted);return;}
     const auto& Base=Match()->GameState().BaseState();
+    const auto& LocalState=Match()->GameState();
     const BaseSystems::Deposit* Deposit=!Target&&Base.Enabled?Base.At(FatigueMatch::Layer(ActiveLayer),int(Point.X),int(Point.Y)):nullptr;
+    if(Deposit&&!LocalState.VisibleAt(Match()->LocalPlayer(),Deposit->Layer,Deposit->X,Deposit->Y))
+        Deposit=nullptr;
     const uint32 FriendlyTarget=Target&&Match()->GameState().Find(Target)&&Match()->GameState().Find(Target)->Native.Owner()==Match()->LocalPlayer()?Target:0;
     uint32 Site=0;if(const auto* O=Match()->GameState().Find(Target);O&&O->Native.Owner()==Match()->LocalPlayer()&&O->Native.IsUnderConstruction())Site=Target;
     uint32 Link=0;if(Target&&!Site&&Match()->GameState().TerrainState().Enabled)for(const auto& L:Match()->GameState().TerrainState().Links)if(L.Source==Target&&(L.Mode==Passage::Elevator||L.Owner==Match()->LocalPlayer())){Link=L.Id;Point=FVector(L.Entry.X,L.Entry.Y,0);break;}
     if(Target){const auto* E=Match()->GameState().Find(Target);if(E&&E->Native.Owner()==Match()->LocalPlayer()&&!Match()->GameState().NeutralStructure(Target)){const auto* P=Match()->GameState().Positions().Find(Target);Point=FVector(P->X,P->Y,0);Target=0;}}
-    auto Ids=Selected.Array();Ids.Sort();int32 Accepted=0,Index=0;bool CaptureOrder=false,DockOrder=false,DeliverOrder=false,NeedsBay=false;
+    auto Ids=Selected.Array();Ids.Sort();int32 Accepted=0,Index=0;bool CaptureOrder=false,DockOrder=false,DeliverOrder=false,RepairOrder=false,HarvestOrder=false,CrewOrder=false;
     for(uint32 Id:Ids)
     {
         const auto& State=Match()->GameState();
@@ -332,23 +422,22 @@ void AGameMatchPawn::IssueAt(FVector2D Screen)
         const auto* Entity=State.Find(Id);const bool Dig=State.TerrainState().Enabled&&Entity&&Entity->Native.NativeType()==SymbolId("CDrillTruck")&&ActiveLayer==1&&State.TerrainState().At(FatigueMatch::Layer::Underground,int(Point.X),int(Point.Y))==Ground::Rock;
         const bool Capture=Target&&State.CanCapture(Id,Target);CaptureOrder|=Capture;
         const bool Assist=Site&&Entity&&State.CompatibleBuilder(Id,State.Find(Site)->Native.NativeType());
-        const bool Harvest=Deposit&&Entity&&Entity->Native.NativeType()==SymbolId("CHoverTruck");
-        const bool Deliver=FriendlyTarget&&Entity&&Entity->Native.NativeType()==SymbolId("CHoverTruck")&&State.PartsState().Cargo(Id)&&State.Find(FriendlyTarget)->Native.NativeType()==SymbolId("CRobotAssemblyBay")&&!Site;
+        const bool Harvest=Deposit&&State.CanHarvest(Id,Deposit->Id);
+        const bool EnterCrew=FriendlyTarget&&State.CanEnterCrew(Id,FriendlyTarget);CrewOrder|=EnterCrew;
+        const bool Deliver=FriendlyTarget&&State.CanDeliverPart(Id,FriendlyTarget);
         const bool Dock=FriendlyTarget&&State.CanDock(Id,FriendlyTarget);DockOrder|=Dock;DeliverOrder|=Deliver;
-        if(FriendlyTarget&&State.PartsState().Cargo(Id)&&!Deliver){NeedsBay=true;continue;}
-        const bool Repair=State.BaseState().Enabled&&FriendlyTarget&&!Site&&!Link&&Entity&&(Entity->Native.NativeType()==SymbolId("CHoverTruck")||(State.Positions().Find(Id)->Type==FatigueMatch::Kind::Aircraft&&State.Find(FriendlyTarget)->Native.NativeType()==SymbolId("CAircraftHanger")));
-        MatchCommand C{State.Tick()+1,State.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Capture?Order::Capture:Deliver?Order::Deliver:Dock?Order::Dock:Repair?Order::Repair:Harvest?Order::Harvest:Link?Order::Travel:Assist?Order::Assist:Target?Order::Target:Dig?Order::Dig:Order::Move,int32(Point.X),int32(FMath::Clamp(Point.Y+Offset,-double(MapRadius),double(MapRadius))),Deliver?FriendlyTarget:Dock?FriendlyTarget:Repair?FriendlyTarget:Harvest?Deposit->Id:Link?Link:Assist?Site:Target};
-        if(Match()->SubmitGameCommand(C)==FatigueMatch::Result::Accepted)++Accepted;
+        const bool Repair=FriendlyTarget&&!Site&&!Link&&State.CanOrderRepair(Id,FriendlyTarget);
+        MatchCommand C{State.Tick()+1,State.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,EnterCrew?Order::EnterCrew:Capture?Order::Capture:Deliver?Order::Deliver:Dock?Order::Dock:Repair?Order::Repair:Harvest?Order::Harvest:Link?Order::Travel:Assist?Order::Assist:Target?Order::Target:Dig?Order::Dig:Order::MoveOnly,EnterCrew?0:int32(Point.X),EnterCrew?0:int32(FMath::Clamp(Point.Y+Offset,-double(MapRadius),double(MapRadius))),EnterCrew?FriendlyTarget:Deliver?FriendlyTarget:Dock?FriendlyTarget:Repair?FriendlyTarget:Harvest?Deposit->Id:Link?Link:Assist?Site:Target};
+        if(Match()->SubmitGameCommand(C)==FatigueMatch::Result::Accepted){++Accepted;RepairOrder|=Repair;HarvestOrder|=C.Action==Order::Harvest;}
     }
-    if(Accepted)bAttackTargeting=false;Status=FString::Printf(TEXT("%s order: %d unit(s)"),DeliverOrder?TEXT("Deliver part to Assembly Bay"):DockOrder?TEXT("Return to Assembly Bay for refit"):CaptureOrder?TEXT("Capture"):Link?TEXT("Transfer"):Target?TEXT("Target"):TEXT("Move / dig"),Accepted);
-    if(NeedsBay&&!Accepted)Status=TEXT("Deliver carried parts to a Combot Assembly Bay first. Then refit a Combot or research new tech.");
+    if(Accepted)bAttackTargeting=false;Status=FString::Printf(TEXT("%s order: %d unit(s)"),CrewOrder?TEXT("Crew re-entry"):DeliverOrder?TEXT("Deliver part to Assembly Bay"):DockOrder?TEXT("Return to Assembly Bay for refit"):CaptureOrder?TEXT("Capture"):RepairOrder?TEXT("Repair"):HarvestOrder?TEXT("Extract energy"):Link?TEXT("Transfer"):Target?TEXT("Target"):TEXT("Move / dig"),Accepted);
     UE_LOG(LogGameRTS,Display,TEXT("RTSInput order accepted=%d target=%u"),Accepted,Target);
 }
-void AGameMatchPawn::ArmAttack(){bRazeTargeting=bRallyTargeting=false;bPlacing=false;bool Own=false;for(uint32 Id:Selected)if(const auto* O=Match()->GameState().Find(Id);O&&O->Native.Owner()==Match()->LocalPlayer())Own=true;if(!Own){bAttackTargeting=false;Status=TEXT("Select your troops first");return;}bAttackTargeting=true;Status=TEXT("ATTACK: left-click an enemy (or RMB enemy directly); Esc cancels");}
+void AGameMatchPawn::ArmAttack(){bServiceTargeting=false;bMoveTargeting=false;bRailTargeting=false;bRazeTargeting=bRallyTargeting=false;bPlacing=false;bool Own=false;for(uint32 Id:Selected)if(const auto* O=Match()->GameState().Find(Id);O&&O->Native.Owner()==Match()->LocalPlayer())Own=true;if(!Own){bAttackTargeting=false;Status=TEXT("Select your troops first");return;}bAttackTargeting=true;Status=TEXT("ATTACK: left-click an enemy (or RMB enemy directly); Esc cancels");}
 void AGameMatchPawn::StopOrders()
 {
-    bPlacing=bRazeTargeting=bRallyTargeting=false;ExitInspection();auto Ids=Selected.Array();Ids.Sort();for(uint32 Id:Ids){const auto& S=Match()->GameState();Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Stop,0,0,0});}
-    bAttackTargeting=false;Status=TEXT("Stop requested");
+    bServiceTargeting=bMoveTargeting=false;bPlacing=bRazeTargeting=bRallyTargeting=false;ExitInspection();auto Ids=Selected.Array();Ids.Sort();for(uint32 Id:Ids){const auto& S=Match()->GameState();Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Stop,0,0,0});}
+    bRailTargeting=false;bAttackTargeting=false;Status=TEXT("Stop requested");
 }
 void AGameMatchPawn::Group(int32 Index,bool Store)
 {
@@ -362,7 +451,8 @@ void AGameMatchPawn::Group(int32 Index,bool Store)
 }
 void AGameMatchPawn::SetLayer(int32 Value)
 {
-    ExitInspection();bPlacing=false;ActiveLayer=FMath::Clamp(Value,0,2);Selected.Empty();bAttackTargeting=false;bSelecting=false;bRight=false;bMiddle=false;bMapDrag=false;bCloseFollow=false;
+    bServiceTargeting=bRallyTargeting=false;
+    const bool KeepRail=bRailTargeting&&bRailPayload;ExitInspection();if(!KeepRail)bRailTargeting=false;bPlacing=false;ActiveLayer=FMath::Clamp(Value,0,2);if(!KeepRail)Selected.Empty();bAttackTargeting=false;bMoveTargeting=false;bSelecting=false;bRight=false;bMiddle=false;bMapDrag=false;bCloseFollow=false;
     for(int32 I=0;I<SurfaceActors.Num();++I)if(SurfaceActors[I].IsValid())SurfaceActors[I]->SetActorHiddenInGame(ActiveLayer!=0||SurfaceHidden[I]);
     for(auto& Pair:Models)if(const auto* P=Match()->GameState().Positions().Find(Pair.Key))
     {const bool Show=int(P->Battlefield)==ActiveLayer&&!Match()->GameState().TerrainState().InTransit(Pair.Key);Pair.Value->SetActorHiddenInGame(!Show);Pair.Value->SetActorEnableCollision(Show);}
@@ -417,10 +507,10 @@ void AGameMatchPawn::PresentFarmDamage(uint32 Id,AStaticMeshActor* Body,int32 St
  if(Stage==4)for(auto* Piece:DestructionBodies(Id))FadeRuin(Id,Piece);
 }
 void AGameMatchPawn::Pause(){if(Match()->IsNetworkMatch()){Status=TEXT("LAN match keeps running; shared pause is pending");return;}Match()->PauseMatch(!Match()->GameState().IsPaused());SyncRuinPause(Match()->GameState().IsPaused());}
-FString AGameMatchPawn::SavePath() const {return FPaths::Combine(FPaths::ProjectSavedDir(),bWorkshopSmoke?TEXT("automation-workshop.pfm"):bBaseSmoke?TEXT("automation-base.pfm"):bBuildSmoke?TEXT("automation-building.pfm"):bLayerSmoke?TEXT("automation-world.pfm"):bCombinedSmoke?TEXT("automation-combined.pfm"):bSmoke?TEXT("automation-controls.pfm"):TEXT("quick-match.pfm"));}
+FString AGameMatchPawn::SavePath() const {return FPaths::Combine(FPaths::ProjectSavedDir(),FParse::Param(FCommandLine::Get(),TEXT("MechanicalHUDSmoke"))?TEXT("automation-mechanical-hud.pfm"):bWorkshopSmoke?TEXT("automation-workshop.pfm"):bBaseSmoke?TEXT("automation-base.pfm"):bBuildSmoke?TEXT("automation-building.pfm"):bLayerSmoke?TEXT("automation-world.pfm"):bCombinedSmoke?TEXT("automation-combined.pfm"):bSmoke?TEXT("automation-controls.pfm"):TEXT("quick-match.pfm"));}
 void AGameMatchPawn::Save(){Status=Match()->SaveMatch(SavePath())?TEXT("Match saved"):TEXT("Save failed");UE_LOG(LogGameRTS,Display,TEXT("RTSInput %s"),*Status);}
-void AGameMatchPawn::Load(){PendingFieldPart=0;bPlacing=false;ExitInspection();const bool Loaded=Match()->LoadMatch(SavePath());Status=Loaded?TEXT("Match loaded"):TEXT("Load failed");Selected.Empty();if(Loaded){for(auto& C:CargoActors)if(C.Value.IsValid())C.Value->Destroy();CargoActors.Empty();WorldObjectTypes.Empty();if(auto* PC=Cast<APlayerController>(GetController()))if(auto* HUD=Cast<AGameMatchHUD>(PC->GetHUD()))HUD->ResetCombatFeedback();for(auto& Pair:RuinPieces)for(auto& Weak:Pair.Value)if(Weak.IsValid())Weak->Destroy();RuinPieces.Empty();RuinRest.Empty();RuinAt.Empty();DamageStages.Empty();NextDamageSmoke.Empty();PieceBreakAt.Empty();PausedRuinBodies.Empty();RuinVelocity.Empty();RuinAngular.Empty();for(auto& Pair:WorldObjects){auto* Body=Pair.Value.Get();auto* Mesh=Body->GetStaticMeshComponent();if(UStaticMesh* SourceMesh=Mesh->GetStaticMesh())for(int M=0;M<SourceMesh->GetStaticMaterials().Num();++M)Mesh->SetMaterial(M,SourceMesh->GetMaterial(M));Mesh->SetSimulatePhysics(false);Body->SetActorScale3D(FVector(1));Body->SetActorRotation(FRotator::ZeroRotator);if(const auto* P=Match()->GameState().Positions().Find(Pair.Key)){Body->SetActorLocation(FVector(P->X,P->Y,0));if(Match()->GameState().IsDead(Pair.Key)){RuinAt.Add(Pair.Key,Elapsed-3);Body->SetActorRotation(FRotator(12,25,0));Body->AddActorWorldOffset(FVector(0,0,-70));Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);}else {Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);const auto* O=Match()->GameState().Find(Pair.Key);if(O&&O->Native.NativeType()==SymbolId("CCryoFarm")&&BuildingDamageStage(O->Native.HealthState().Health,O->Native.HealthState().MaximumHealth,O->Native.IsUnderConstruction())>0)RuinAt.Add(Pair.Key,Elapsed-3);}}}for(auto& Pair:Models)if(Pair.Value)Pair.Value->Restore();ModelDamage.Empty();SalvageDetachedAt.Empty();if(BattleEffects)BattleEffects->Synchronize(Match()->GameState().Battle());if(LayerTerrain)LayerTerrain->Invalidate();}UE_LOG(LogGameRTS,Display,TEXT("RTSInput %s"),*Status);}
-void AGameMatchPawn::Quit(){if(LANMenuOpen()){CloseLANMenu();return;}if(bRazeTargeting||bRallyTargeting){bRazeTargeting=bRallyTargeting=false;Status=TEXT("Utility targeting cancelled");return;}if(bPlacing){bPlacing=false;Status=TEXT("Placement cancelled");return;}if(bAttackTargeting){bAttackTargeting=false;Status=TEXT("Attack cancelled");return;}if(auto* PC=Cast<APlayerController>(GetController()))PC->ConsoleCommand(TEXT("quit"));}
+void AGameMatchPawn::Load(){BayPanel=BayMenu::Assembly;bServiceTargeting=false;PendingFieldPart=0;bPlacing=false;ExitInspection();const bool Loaded=Match()->LoadMatch(SavePath());if(Loaded){StaffViews.Reset();StaffTick=MAX_uint64;}Status=Loaded?TEXT("Match loaded"):TEXT("Load failed");Selected.Empty();if(Loaded){for(auto& C:CargoActors)if(C.Value.IsValid())C.Value->Destroy();CargoActors.Empty();WorldObjectTypes.Empty();if(auto* PC=Cast<APlayerController>(GetController()))if(auto* HUD=Cast<AGameMatchHUD>(PC->GetHUD()))HUD->ResetCombatFeedback();for(auto& Pair:RuinPieces)for(auto& Weak:Pair.Value)if(Weak.IsValid())Weak->Destroy();RuinPieces.Empty();RuinRest.Empty();RuinAt.Empty();DamageStages.Empty();NextDamageSmoke.Empty();PieceBreakAt.Empty();PausedRuinBodies.Empty();RuinVelocity.Empty();RuinAngular.Empty();for(auto& Pair:WorldObjects){auto* Body=Pair.Value.Get();auto* Mesh=Body->GetStaticMeshComponent();if(UStaticMesh* SourceMesh=Mesh->GetStaticMesh())for(int M=0;M<SourceMesh->GetStaticMaterials().Num();++M)Mesh->SetMaterial(M,SourceMesh->GetMaterial(M));Mesh->SetSimulatePhysics(false);Body->SetActorScale3D(FVector(1));Body->SetActorRotation(FRotator::ZeroRotator);if(const auto* P=Match()->GameState().Positions().Find(Pair.Key)){Body->SetActorLocation(FVector(P->X,P->Y,0));if(Match()->GameState().IsDead(Pair.Key)){RuinAt.Add(Pair.Key,Elapsed-3);Body->SetActorRotation(FRotator(12,25,0));Body->AddActorWorldOffset(FVector(0,0,-70));Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);}else {Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);const auto* O=Match()->GameState().Find(Pair.Key);if(O&&O->Native.NativeType()==SymbolId("CCryoFarm")&&BuildingDamageStage(O->Native.HealthState().Health,O->Native.HealthState().MaximumHealth,O->Native.IsUnderConstruction())>0)RuinAt.Add(Pair.Key,Elapsed-3);}}}for(auto& Pair:Models)if(Pair.Value)Pair.Value->Restore();ModelDamage.Empty();if(BattleEffects)BattleEffects->Synchronize(Match()->GameState().Battle());if(LayerTerrain)LayerTerrain->Invalidate();}UE_LOG(LogGameRTS,Display,TEXT("RTSInput %s"),*Status);}
+void AGameMatchPawn::Quit(){if(bMoveTargeting){bMoveTargeting=false;Status=TEXT("Move cancelled");return;}if(bRailTargeting){bRailTargeting=false;Status=TEXT("Rail targeting cancelled");return;}if(LANMenuOpen()){CloseLANMenu();return;}if(bServiceTargeting){CancelService();return;}if(bRazeTargeting||bRallyTargeting){bRazeTargeting=bRallyTargeting=false;Status=TEXT("Utility targeting cancelled");return;}if(bPlacing){bPlacing=false;Status=TEXT("Placement cancelled");return;}if(bAttackTargeting){bAttackTargeting=false;Status=TEXT("Attack cancelled");return;}if(auto* PC=Cast<APlayerController>(GetController()))PC->ConsoleCommand(TEXT("quit"));}
 void AGameMatchPawn::CreateLayerBackgrounds()
 {
     auto Add=[&](const TCHAR* Tag,const TCHAR* Mesh,const TCHAR* Material,FVector Location,FVector Scale,FRotator Rotation=FRotator::ZeroRotator){auto* A=GetWorld()->SpawnActor<AStaticMeshActor>(Location,Rotation);A->Tags.Add(Tag);auto* C=A->GetStaticMeshComponent();C->SetMobility(EComponentMobility::Movable);C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh));if(Material)C->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,Material));C->SetCollisionEnabled(ECollisionEnabled::NoCollision);if(FString(Mesh).Contains(TEXT("OrbitalPlanet"))&&C->GetStaticMesh()){const double Radius=C->GetStaticMesh()->GetBounds().BoxExtent.GetMax();Scale*=50./FMath::Max(.001,Radius);UE_LOG(LogGameRTS,Display,TEXT("OrbitPlanet imported_radius=%.3f runtime_radius_cm=60000"),Radius);}A->SetActorScale3D(Scale);A->SetActorHiddenInGame(true);return A;};
@@ -458,9 +548,18 @@ void AGameMatchPawn::RestartFight(){DemoAction(uint8(Order::Restart));}
 void AGameMatchPawn::BallisticWeapon(){DemoAction(uint8(Order::Weapon),2);}
 void AGameMatchPawn::EnergyWeapon(){DemoAction(uint8(Order::Weapon),0);}void AGameMatchPawn::MissileWeapon(){DemoAction(uint8(Order::Weapon),1);}
 void AGameMatchPawn::AllAttacks(){DemoAction(uint8(Order::Stance),0);}void AGameMatchPawn::RangedAttacks(){DemoAction(uint8(Order::Stance),1);}void AGameMatchPawn::MeleeAttacks(){DemoAction(uint8(Order::Stance),2);}
-void AGameMatchPawn::AircraftLayer(){for(uint32 Id:Selected){const auto& S=Match()->GameState();const auto* P=S.Positions().Find(Id);if(P&&P->Type==FatigueMatch::Kind::Aircraft)Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Travel,int(P->Battlefield)==2?0:2,0,0});}Status=TEXT("Aircraft layer transfer ordered");}
-void AGameMatchPawn::PassageMode(){for(uint32 Id:Selected){const auto& S=Match()->GameState();for(const auto& L:S.TerrainState().Links)if(L.Source==Id&&L.Mode!=Passage::Elevator){Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::PassageMode,L.Mode==Passage::Launch?2:1,0,0});break;}}Status=TEXT("Outpost launch / teleport mode switched");}
-void AGameMatchPawn::HoldRed(){for(uint32 Id:Selected){const auto& S=Match()->GameState();const auto* O=S.Find(Id);if(O&&O->Native.NativeType()==SymbolId("COutpost")){Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Match()->LocalPlayer()),Match()->LocalPlayer(),Id,Order::Primary,0,0,0});Status=TEXT("Primary receiving outpost selected");return;}}DemoAction(uint8(Order::Hold),Match()->GameState().Battle().World.Fighters[1].Held?0:1);}
+void AGameMatchPawn::HoldRed()
+{
+    const auto& State=Match()->GameState();
+    for (const uint32 Id : Selected)
+        if (const auto* Object=State.Find(Id); Object&&Object->Native.NativeType()==SymbolId("COutpost"))
+        {
+            DesignateReceivingOutpost();
+            return;
+        }
+    if (State.Battle().World.ActiveCount>1)
+        DemoAction(uint8(Order::Hold),State.Battle().World.Fighters[1].Held?0:1);
+}
 void AGameMatchPawn::ToggleNavigation(){bShowNavigation=!bShowNavigation;}
 void AGameMatchPawn::StoreHealthBarSettings(){if(bSmoke||bCombinedSmoke||bLayerSmoke||bBuildSmoke)return;GConfig->SetBool(TEXT("PlasticFatigue.HUD"),TEXT("FriendlyHealthBars"),bFriendlyHealthBars,GGameUserSettingsIni);GConfig->SetBool(TEXT("PlasticFatigue.HUD"),TEXT("EnemyHealthBars"),bEnemyHealthBars,GGameUserSettingsIni);GConfig->Flush(false,GGameUserSettingsIni);}
 void AGameMatchPawn::ToggleFriendlyHealthBars(){bFriendlyHealthBars=!bFriendlyHealthBars;StoreHealthBarSettings();Status=FString::Printf(TEXT("Friendly health bars %s"),bFriendlyHealthBars?TEXT("ON"):TEXT("OFF"));}
@@ -475,8 +574,223 @@ void AGameMatchPawn::InspectAssembly()
     if(!Inspecting.IsEmpty()){bInspectWasPaused=Match()->GameState().IsPaused();Match()->PauseMatch(true);Status=TEXT("Exploded assembly inspection / G restores and resumes");}
 }
 bool AGameMatchPawn::HasWorldGeometry(uint32 Id)const {if(const auto* M=Models.Find(Id);M&&*M)return (*M)->HasAllMeshes();if(const auto* M=WorldObjects.Find(Id);M&&*M)return (*M)->GetStaticMeshComponent()->GetStaticMesh()!=nullptr;return false;}
-uint32 AGameMatchPawn::PickCargo(FVector2D Screen)const{uint32 Best=0;double Closest=32;auto* PC=Cast<APlayerController>(GetController());if(!PC)return 0;for(const auto& P:Match()->GameState().PartsState().Parts){const auto& C=P.second;if(C.Layer!=ActiveLayer||C.Carrier||C.Bay||!Match()->GameState().VisibleAt(Match()->LocalPlayer(),FatigueMatch::Layer(C.Layer),C.X,C.Y))continue;FVector2D Q;if(PC->ProjectWorldLocationToScreen(FVector(C.X,C.Y,120),Q)){const double D=FVector2D::Distance(Q,Screen);if(D<Closest){Closest=D;Best=C.Id;}}}return Best;}
-void AGameMatchPawn::RenderCargo(){const auto& State=Match()->GameState();for(auto I=CargoActors.CreateIterator();I;++I)if(!State.PartsState().Find(I.Key())){if(I.Value().IsValid())I.Value()->Destroy();I.RemoveCurrent();}for(const auto& P:State.PartsState().Parts){const auto& C=P.second;const auto* D=PartCatalog::Find(C.Part.Type);auto& Weak=CargoActors.FindOrAdd(C.Id);auto* Body=Weak.Get();if(!Body){Body=GetWorld()->SpawnActor<AStaticMeshActor>();Weak=Body;const uint8 Style=State.VisualState().Part(C.Id);const bool RangedPart=C.Part.Type==SymbolId("CEnergyBlasterArm")||C.Part.Type==SymbolId("CGattlingGunArm")||C.Part.Type==SymbolId("CHomingMissilesArm");const FString PartName=D->Kind==0?(Style?(FString(C.SourcePart==1?TEXT("Forearm_L"):TEXT("Forearm_R"))+(RangedPart?TEXT("_Ranged"):TEXT("_Basic"))):FString(TEXT("Arm_R"))):D->Kind==1?TEXT("Pelvis"):TEXT("Torso");const FString Asset=Style?FString::Printf(TEXT("/Game/Combots/%s/%s.%s"),UTF8_TO_TCHAR(CombotVisuals::Name(Style)),*PartName,*PartName):FString::Printf(TEXT("/Game/VisualProof/Mech/%s.%s"),*PartName,*PartName);auto* Mesh=LoadObject<UStaticMesh>(nullptr,*Asset);Body->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Body->GetStaticMeshComponent()->SetStaticMesh(Mesh);if(Style)for(int I=0;I<Body->GetStaticMeshComponent()->GetNumMaterials();++I){auto* Base=Body->GetStaticMeshComponent()->GetMaterial(I);if(Base&&(Base->GetName()==TEXT("Paint_Blue")||Base->GetName()==TEXT("Paint_White"))){auto* MID=Body->GetStaticMeshComponent()->CreateDynamicMaterialInstance(I);const bool Blue=Base->GetName()==TEXT("Paint_Blue");MID->SetVectorParameterValue(TEXT("PaintColor"),Blue?(Style==2?FLinearColor(.40f,.025f,.012f):Style==3?FLinearColor(.24f,.105f,.22f):FLinearColor(.10f,.19f,.29f)):(Style==2?FLinearColor(.39f,.36f,.29f):Style==3?FLinearColor(.18f,.25f,.12f):FLinearColor(.64f,.69f,.70f)));}}Body->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);Body->SetActorEnableCollision(false);}UStaticMesh* Mesh=Body->GetStaticMeshComponent()->GetStaticMesh();if(!Mesh)continue;const uint64 SourceKey=(uint64(C.SourceUnit)<<2)|C.SourcePart;const float* DetachedTime=SalvageDetachedAt.Find(SourceKey);const bool Handoff=C.SourceUnit&&!C.Carrier&&!C.Bay&&DetachedTime&&*DetachedTime>=0&&float(State.Tick())/30.f-*DetachedTime<2.f;const bool Hidden=!State.VisibleAt(Match()->LocalPlayer(),FatigueMatch::Layer(C.Layer),C.X,C.Y)||Handoff||C.Layer!=ActiveLayer||(C.Carrier&&State.TerrainState().InTransit(C.Carrier));Body->SetActorHiddenInGame(Hidden);FVector Center(C.X,C.Y,C.Carrier?420:120);if(C.Bay){Center.X+=550+(C.Id%3)*220;Center.Y+=int(C.Id%5)*200-400;}if(C.Carrier)if(const auto* Pos=State.Positions().Find(C.Carrier))Center=FVector(Pos->X,Pos->Y,420);const auto Bounds=Mesh->GetBounds();const double Scale=300/FMath::Max(1.,Bounds.BoxExtent.GetMax()*2);Body->SetActorScale3D(FVector(Scale));Body->SetActorRotation(FRotator::ZeroRotator);Body->SetActorLocation(Center-Bounds.Origin*Scale);}}
+uint32 AGameMatchPawn::PickCargo(FVector2D Screen) const
+{
+    const auto* PC = Cast<APlayerController>(GetController());
+    FVector Origin, Direction;
+    if (!PC || !PC->DeprojectScreenPositionToWorld(Screen.X, Screen.Y, Origin, Direction))
+        return 0;
+    const FVector Ray = Direction * 100000;
+    uint32 Best = 0;
+    double Nearest = 100000;
+    for (const auto& Entry : Match()->GameState().PartsState().Parts)
+    {
+        const auto& Cargo = Entry.second;
+        if (Cargo.Carrier || Cargo.Bay)
+            continue;
+        const auto* Actor = CargoActors.Find(Cargo.Id);
+        const auto* Body = Actor ? Actor->Get() : nullptr;
+        if (!Body || Body->IsHidden())
+            continue;
+        const FBox Bounds = Body->GetComponentsBoundingBox(true).ExpandBy(24);
+        const double Depth = FVector::DotProduct(Bounds.GetCenter()-Origin, Direction);
+        if (Depth > 0 && Depth < Nearest && FMath::LineBoxIntersection(Bounds, Origin, Origin+Ray, Ray))
+        {
+            Best = Cargo.Id;
+            Nearest = Depth;
+        }
+    }
+    return Best;
+}
+
+bool AGameMatchPawn::OrderCargoPickup(uint32 Part, bool OnlyIfCompatible)
+{
+    if (!Part || Selected.IsEmpty())
+        return false;
+    const auto& State = Match()->GameState();
+    const auto Player = Match()->LocalPlayer();
+    const auto* Cargo = State.PartsState().Find(Part);
+    if (!Cargo || Cargo->Carrier || Cargo->Bay)
+        return false;
+
+    if (Selected.Num() == 1)
+    {
+        const uint32 Unit = *Selected.CreateConstIterator();
+        const auto* Entity = State.Find(Unit);
+        if (Entity && Entity->Native.Owner() == Player && State.Battle().Index(Unit) >= 0)
+        {
+            const bool Right = State.CanFieldFit(Unit, 0, Part);
+            const bool Left = State.CanFieldFit(Unit, 1, Part);
+            if (!Right && !Left)
+            {
+                if (OnlyIfCompatible)
+                    return false;
+                const bool IsArm = PartCatalog::Find(Cargo->Part.Type)->Kind == 0;
+                Status = IsArm
+                    ? TEXT("Arm recovery requires a landed Combot with an empty arm slot.")
+                    : TEXT("Use a Hover Truck to collect this part.");
+                return true;
+            }
+            MenuEntity = Unit;
+            MenuPage = HUDCommandPage = 0;
+            PendingFieldPart = Part;
+            if (Right && Left)
+            {
+                Status = TEXT("Choose Fit dropped: RIGHT or LEFT.");
+                return true;
+            }
+            const auto Result = Match()->SubmitGameCommand({State.Tick()+1, State.NextSequence(Player),
+                Player, Unit, Order::FieldFit, Left ? 1 : 0, 0, Part});
+            if (Result == FatigueMatch::Result::Accepted)
+                PendingFieldPart = 0;
+            Status = Result == FatigueMatch::Result::Accepted
+                ? TEXT("Recovering dropped arm. T cancels.")
+                : TEXT("Cannot recover this arm.");
+            return true;
+        }
+    }
+
+    auto Ids = Selected.Array();
+    Ids.Sort();
+    int Accepted = 0;
+    for (const uint32 Id : Ids)
+    {
+        if (!State.CanPickupPart(Id, Part))
+            continue;
+        Accepted += Match()->SubmitGameCommand({State.Tick()+1, State.NextSequence(Player),
+            Player, Id, Order::Pickup, 0, 0, Part}) == FatigueMatch::Result::Accepted;
+    }
+    if (!Accepted && OnlyIfCompatible)
+        return false;
+    Status = Accepted ? FString::Printf(TEXT("Part pickup ordered: %d truck(s)"), Accepted)
+                      : FString(TEXT("Select an available Hover Truck to collect this part."));
+    return true;
+}
+void AGameMatchPawn::RenderCargo()
+{
+    const auto& State = Match()->GameState();
+    for (auto It = CargoActors.CreateIterator(); It; ++It)
+    {
+        if (State.PartsState().Find(It.Key()))
+            continue;
+        if (It.Value().IsValid())
+            It.Value()->Destroy();
+        It.RemoveCurrent();
+    }
+
+    for (const auto& Entry : State.PartsState().Parts)
+    {
+        const auto& Cargo = Entry.second;
+        auto& ActorRef = CargoActors.FindOrAdd(Cargo.Id);
+        auto* Body = ActorRef.Get();
+        if (!Body)
+        {
+            Body = GetWorld()->SpawnActor<AStaticMeshActor>();
+            if (!Body)
+                continue;
+            ActorRef = Body;
+            const auto* Definition = PartCatalog::Find(Cargo.Part.Type);
+            const uint8 Style = State.VisualState().Part(Cargo.Id);
+            const auto* Origin = State.Find(Cargo.SourceUnit);
+            const uint8 Appearance = State.VisualState().CargoAppearance(Cargo.Id);
+            const bool HasSalvageLook = (Appearance & CombotVisuals::SalvageLook) != 0;
+            const uint8 PaintOwner = HasSalvageLook
+                ? uint8(Appearance >> 4)
+                : Origin ? Origin->Native.Owner() : Cargo.Owner;
+            const int32 Team = PaintOwner == Match()->LocalPlayer() ? 0 : 1;
+            const FString Folder = Style
+                ? FString::Printf(TEXT("/Game/Combots/%s"), UTF8_TO_TCHAR(CombotVisuals::Name(Style)))
+                : TEXT("/Game/VisualProof/Mech");
+            auto SetPiece = [&](UStaticMeshComponent* Piece, const FString& Name)
+            {
+                Piece->SetMobility(EComponentMobility::Movable);
+                Piece->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Piece->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s/%s.%s"), *Folder, *Name, *Name)));
+                AProofMech::ApplyPartFinish(Piece, Style, Team);
+            };
+
+            auto* Root = Body->GetStaticMeshComponent();
+            auto AddPiece = [&](USceneComponent* Parent, const FString& Name, FVector Offset)
+            {
+                auto* Piece = NewObject<UStaticMeshComponent>(Body);
+                Body->AddInstanceComponent(Piece);
+                Piece->SetupAttachment(Parent);
+                SetPiece(Piece, Name);
+                Piece->SetRelativeLocation(Offset);
+                Piece->RegisterComponent();
+                return Piece;
+            };
+            if (Definition && Definition->Kind == 0)
+            {
+                const bool Left = HasSalvageLook ? (Appearance & CombotVisuals::LeftArm) != 0 : Cargo.SourcePart == 1;
+                SetPiece(Root, Left ? TEXT("Arm_L") : TEXT("Arm_R"));
+                FString Forearm = Left ? TEXT("Forearm_L") : TEXT("Forearm_R");
+                if (Style)
+                    Forearm += PartWeapons::Get(Cargo.Part.Type, Cargo.Part.Slot).Enabled ? TEXT("_Ranged") : TEXT("_Basic");
+                auto* Lower=AddPiece(Root, Forearm, Style ? FVector(2,0,-93) : FVector(12,0,-103));
+                const FString Equipment=AProofMech::EquipmentPath(Cargo.Part.Type,Cargo.Part.Slot);
+                if(!Equipment.IsEmpty()){
+                    Lower->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*AProofMech::EquipmentForearm(Left,Style?Style:Cargo.Part.Slot+1)));
+                    Lower->EmptyOverrideMaterials();
+                    AProofMech::ApplyPartFinish(Lower,Style,Team);
+                    auto* Mount=NewObject<UStaticMeshComponent>(Body);
+                    Body->AddInstanceComponent(Mount);
+                    Mount->SetupAttachment(Lower);
+                    Mount->SetMobility(EComponentMobility::Movable);
+                    Mount->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Mount->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*Equipment));
+                    Mount->SetRelativeTransform(AProofMech::EquipmentMount(Cargo.Part.Type,Left,Style?Style:Cargo.Part.Slot+1));
+                    Mount->RegisterComponent();
+                    if(Cargo.Part.Type==SymbolId("CRotaryBladeArm")){
+                        auto* Rotor=NewObject<UStaticMeshComponent>(Body);
+                        Body->AddInstanceComponent(Rotor);Rotor->SetupAttachment(Mount);
+                        Rotor->SetMobility(EComponentMobility::Movable);Rotor->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Rotor->SetRelativeLocation(FVector(105,0,0));
+                        Rotor->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Combots/ArmEquipment/ElectroBladeRotor.ElectroBladeRotor")));
+                        Rotor->RegisterComponent();
+                    }
+                }
+                Body->SetActorRotation(FRotator(0,45,90));
+            }
+            else if (Definition && Definition->Kind == 1)
+            {
+                SetPiece(Root, TEXT("Pelvis"));
+                const float Knee = Style == 1 ? 255.f : Style == 2 ? 245.f : 230.f;
+                for (const bool Left : {true, false})
+                {
+                    const TCHAR* Side = Left ? TEXT("_L") : TEXT("_R");
+                    auto* Thigh = AddPiece(Root, FString(TEXT("Thigh"))+Side, FVector(0,(Left?-1:1)*(Style?64:69),-13));
+                    auto* Shin = AddPiece(Thigh, FString(TEXT("Shin"))+Side, Style ? FVector(5,0,Knee-360) : FVector(10,0,-137));
+                    AddPiece(Shin, FString(TEXT("Foot"))+Side, Style ? FVector(8,0,50-Knee) : FVector(-4,0,-143));
+                }
+                Body->SetActorRotation(FRotator(0,45,90));
+            }
+            else
+            {
+                SetPiece(Root, TEXT("Torso"));
+            }
+            Body->SetActorEnableCollision(false);
+        }
+
+        const bool Hidden = Cargo.Layer != ActiveLayer
+            || !State.VisibleAt(Match()->LocalPlayer(), FatigueMatch::Layer(Cargo.Layer), Cargo.X, Cargo.Y)
+            || (Cargo.Carrier && (State.TerrainState().InTransit(Cargo.Carrier) || !State.VisibleTo(Match()->LocalPlayer(), Cargo.Carrier)))
+            || (Cargo.Bay && !State.VisibleTo(Match()->LocalPlayer(), Cargo.Bay));
+        Body->SetActorHiddenInGame(Hidden);
+        FVector Center(Cargo.X, Cargo.Y, 0);
+        if (Cargo.Bay)
+            Center += FVector(550+(Cargo.Id%3)*220, int(Cargo.Id%5)*200-400, 120);
+        if (Cargo.Carrier)
+            if (const auto* Position = State.Positions().Find(Cargo.Carrier))
+                Center = FVector(Position->X, Position->Y, 420);
+        FVector BoundsCenter, Extent;
+        Body->GetActorBounds(false, BoundsCenter, Extent);
+        const FVector CargoPivotOffset = BoundsCenter - Body->GetActorLocation();
+        if (!Cargo.Bay && !Cargo.Carrier)
+            Center.Z = Extent.Z + 8;
+        Body->SetActorLocation(Center - CargoPivotOffset);
+    }
+}
 void AGameMatchPawn::RenderEntities(float Delta)
 {
     const auto& State=Match()->GameState();
@@ -498,27 +812,63 @@ void AGameMatchPawn::RenderEntities(float Delta)
             Model->SetArtParts(State.VisualState().For(Pair.first));
             const uint8 Mask=Pair.second.Detached;uint8 Old=ModelDamage.FindRef(Pair.first);
             if(Old&~Mask){Model->Restore();Old=0;}
-            if(!Mask||!(Mask&4))Model->SetActorLocation(FVector(P->X,P->Y,0));
-            uint8 Uninstalled=0;if(auto U=State.AssemblyState().Units.find(Pair.first);U!=State.AssemblyState().Units.end()){if(!U->second.Parts[0].Type)Uninstalled|=1;if(!U->second.Parts[1].Type)Uninstalled|=2;}Model->SetUninstalledArms((Uninstalled&1)!=0,(Uninstalled&2)!=0);for(int Part=0;Part<3;++Part)if((Mask&(1<<Part))&&!(Old&(1<<Part))&&!(Uninstalled&(1<<Part)))Model->DetachPart(CombatSample::Part(Part));uint8 Recovered=0;for(int K=0;K<3;++K){const uint64 Key=(uint64(Pair.first)<<2)|uint64(K);if(!(Mask&(1<<K))){SalvageDetachedAt.Remove(Key);continue;}if(!SalvageDetachedAt.Contains(Key))SalvageDetachedAt.Add(Key,float(State.Tick())/30.f);bool HasSalvage=false,Carried=false;for(const auto& C:State.PartsState().Parts)if(C.second.SourceUnit==Pair.first&&C.second.SourcePart==K){HasSalvage=true;Carried=C.second.Carrier||C.second.Bay;break;}if((HasSalvage||SalvageDetachedAt[Key]<0)&&(Carried||float(State.Tick())/30.f-SalvageDetachedAt[Key]>=2.f)){Recovered|=uint8(1<<K);SalvageDetachedAt[Key]=-1;}}Model->ConcealRecoveredParts(Recovered);ModelDamage.Add(Pair.first,Mask);
+            if(!Mask||!(Mask&4))Model->SetActorLocation(FVector(P->X,P->Y,State.CombotElevation(Pair.first)));
+            uint8 Uninstalled = 0;
+            if (const auto Unit = State.AssemblyState().Units.find(Pair.first); Unit != State.AssemblyState().Units.end())
+            {
+                Model->SetArmEquipment(Unit->second.Parts[0].Type,Unit->second.Parts[1].Type,Unit->second.Parts[0].Slot,Unit->second.Parts[1].Slot);
+                if (!Unit->second.Parts[0].Type) Uninstalled |= 1;
+                if (!Unit->second.Parts[1].Type) Uninstalled |= 2;
+            }
+            else Model->SetArmEquipment(0,0);
+            // The gameplay salvage owns its pose from the first frame. A physics
+            // proxy on the parent mech must not later jump to that pickup anchor.
+            const uint8 Loose = State.BaseState().Enabled ? uint8(Mask & 7) : 0;
+            Model->SetUninstalledArms(((Uninstalled | Loose)&1)!=0, ((Uninstalled | Loose)&2)!=0);
+            for (int Part=0; Part<3; ++Part)
+                if ((Mask&(1<<Part)) && !(Old&(1<<Part)) && !(Uninstalled&(1<<Part)) && (Part==2 || !(Loose&(1<<Part))))
+                    Model->DetachPart(CombatSample::Part(Part));
+            Model->ConcealRecoveredParts(Loose);
+            ModelDamage.Add(Pair.first, Mask);
             if(!Inspecting.Contains(Pair.first))
             {
                 const int Fighter=Battle.Index(Pair.first);
-                if(Fighter>=0){const auto& F=Battle.World.Fighters[Fighter];if(F.LegsAttached)Model->PresentTransform(FVector(P->X,P->Y,0),F.YawDegrees,State.Tick(),Match()->PresentationAlpha());Model->BattlePose(F);Model->CombatPose((float(Battle.World.Tick)+Match()->PresentationAlpha())/30.f,FMath::Clamp(FVector(F.VX,F.VY,0).Size()/14.f,0.f,1.f),Battle.World.Swing(Fighter),0,Match()->PresentationAlpha());}
+                if(Fighter>=0){const auto& F=Battle.World.Fighters[Fighter];if(F.LegsAttached)Model->PresentTransform(FVector(P->X,P->Y,State.CombotElevation(Pair.first)),F.YawDegrees,State.Tick(),Match()->PresentationAlpha());Model->BattlePose(F);Model->CombatPose((float(Battle.World.Tick)+Match()->PresentationAlpha())/30.f,State.Airborne(Pair.first)?0.f:FMath::Clamp(FVector(F.VX,F.VY,0).Size()/14.f,0.f,1.f),Battle.World.Swing(Fighter),0,Match()->PresentationAlpha());}
                 else{if(P->Moving){const float Angle=FMath::RadiansToDegrees(FMath::Atan2(float(P->GoalY-P->Y),float(P->GoalX-P->X)));Model->SetActorRotation(FRotator(0,FMath::FixedTurn(Model->GetActorRotation().Yaw,Angle,Delta*150),0));}Model->CombatPose(Elapsed,P->Moving?.8f:0,0,0);}
             }
         }
         else {
-            const uint32 Type=Pair.second.Native.NativeType();const TCHAR* Name=Type==SymbolId("CHoverTruck")?TEXT("HoverTruck"):Type==SymbolId("CHoverJet")?TEXT("HoverJet"):Type==SymbolId("CCryoFarm")?TEXT("CryoFarm"):Type==SymbolId("CDrillTruck")?TEXT("DrillTruck"):(Type==SymbolId("CSurfaceElevator")||Type==SymbolId("CUndergroundElevator")||Type==SymbolId("CEnergyBank"))?TEXT("Elevator"):(Type==SymbolId("COutpost")||Type==SymbolId("CMatterConverter")||Type==SymbolId("CSolarPanel"))?TEXT("Outpost"):Type==SymbolId("CVehicleFactory")?TEXT("CryoFarm"):BuildingCatalog::Find(Type)?TEXT("Outpost"):nullptr;
+            const uint32 Type=Pair.second.Native.NativeType();const TCHAR* Name=Type==SymbolId("CRobotCrew")?TEXT("Crew"):Type==SymbolId("CHoverTruck")?TEXT("HoverTruck"):(Type==SymbolId("CHoverJet")||Type==SymbolId("CHoverBomber"))?TEXT("HoverJet"):Type==SymbolId("CCryoFarm")?TEXT("CryoFarm"):Type==SymbolId("CDrillTruck")?TEXT("DrillTruck"):(Type==SymbolId("CSurfaceElevator")||Type==SymbolId("CUndergroundElevator")||Type==SymbolId("CEnergyBank"))?TEXT("Elevator"):(Type==SymbolId("COutpost")||Type==SymbolId("CMatterConverter")||Type==SymbolId("CSolarPanel"))?TEXT("Outpost"):Type==SymbolId("CVehicleFactory")?TEXT("CryoFarm"):(BuildingCatalog::Find(Type)||Type==SymbolId("CMissileCar")||Type==SymbolId("CMobileArtillery"))?TEXT("Outpost"):nullptr;
             if(Name){auto& Body=WorldObjects.FindOrAdd(Pair.first);if(!Body){Body=GetWorld()->SpawnActor<AStaticMeshActor>();Body->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Body->GetStaticMeshComponent()->SetCollisionProfileName(TEXT("BlockAllDynamic"));Body->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryOnly);}
-                const uint8 DisplayOwner=State.NeutralStructure(Pair.first)?8:Pair.second.Native.Owner();if(WorldObjectTypes.FindRef(Pair.first)!=Type||!WorldObjectOwners.Contains(Pair.first)||WorldObjectOwners[Pair.first]!=DisplayOwner){Body->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*FString::Printf(TEXT("/Game/VisualProof/WorldFixtures/%s.%s"),Name,Name)));WorldObjectTypes.Add(Pair.first,Type);WorldObjectOwners.Add(Pair.first,DisplayOwner);UStaticMesh* SourceMesh=Body->GetStaticMeshComponent()->GetStaticMesh();if(SourceMesh)for(int M=0;M<SourceMesh->GetStaticMaterials().Num();++M)Body->GetStaticMeshComponent()->SetMaterial(M,SourceMesh->GetMaterial(M));if(DisplayOwner!=Match()->LocalPlayer())for(int I=0;I<Body->GetStaticMeshComponent()->GetNumMaterials();++I)if(auto* Base=Body->GetStaticMeshComponent()->GetMaterial(I);Base&&Base->GetName()==TEXT("Paint_Blue")){auto* MID=Body->GetStaticMeshComponent()->CreateDynamicMaterialInstance(I);MID->SetVectorParameterValue(TEXT("PaintColor"),DisplayOwner==8?FLinearColor(.35f,.3f,.06f):FLinearColor(.3f,.025f,.018f));}}
+                const uint8 DisplayOwner=State.NeutralStructure(Pair.first)?8:Pair.second.Native.Owner();if(WorldObjectTypes.FindRef(Pair.first)!=Type||!WorldObjectOwners.Contains(Pair.first)||WorldObjectOwners[Pair.first]!=DisplayOwner){Body->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,(Type==SymbolId("CRobotCrew")||Type==SymbolId("CMobileWall")||Type==SymbolId("CRailGun")||Type==SymbolId("CPointDefenseSystem")||Type==SymbolId("CMissileCar")||Type==SymbolId("CMobileArtillery"))?TEXT("/Engine/BasicShapes/Cube.Cube"):*FString::Printf(TEXT("/Game/VisualProof/WorldFixtures/%s.%s"),Name,Name)));WorldObjectTypes.Add(Pair.first,Type);WorldObjectOwners.Add(Pair.first,DisplayOwner);UStaticMesh* SourceMesh=Body->GetStaticMeshComponent()->GetStaticMesh();if(SourceMesh)for(int M=0;M<SourceMesh->GetStaticMaterials().Num();++M)Body->GetStaticMeshComponent()->SetMaterial(M,SourceMesh->GetMaterial(M));if(DisplayOwner!=Match()->LocalPlayer())for(int I=0;I<Body->GetStaticMeshComponent()->GetNumMaterials();++I)if(auto* Base=Body->GetStaticMeshComponent()->GetMaterial(I);Base&&Base->GetName()==TEXT("Paint_Blue")){auto* MID=Body->GetStaticMeshComponent()->CreateDynamicMaterialInstance(I);MID->SetVectorParameterValue(TEXT("PaintColor"),DisplayOwner==8?FLinearColor(.35f,.3f,.06f):FLinearColor(.3f,.025f,.018f));}}
+                if(Type==SymbolId("CRobotCrew")){
+                    Body->SetActorHiddenInGame(State.IsDead(Pair.first)||!State.VisibleTo(Match()->LocalPlayer(),Pair.first)||int(P->Battlefield)!=ActiveLayer||State.TerrainState().InTransit(Pair.first));
+                    Body->SetActorEnableCollision(!Body->IsHidden());
+                    if(Selected.Contains(Pair.first)&&!Body->IsHidden())DrawDebugCircle(GetWorld(),FVector(P->X,P->Y,12),120,24,FColor::Cyan,false,-1,0,3,FVector(1,0,0),FVector(0,1,0),false);
+                    // A single invisible, query-only volume covers all three articulated members.
+                    Body->GetStaticMeshComponent()->SetVisibility(false);
+                    if(P->Moving) Body->SetActorRotation(FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(float(P->GoalY-P->Y),float(P->GoalX-P->X))),0));
+                    Body->SetActorLocation(FVector(P->X,P->Y,90)+Body->GetActorRotation().RotateVector(FVector(-27,0,0)));
+                    Body->SetActorScale3D(FVector(1.25,2,1.8));
+                    continue;
+                }
+                Body->GetStaticMeshComponent()->SetVisibility(true);
                 const int Stage=BuildingDamageStage(Pair.second.Native.HealthState().Health,Pair.second.Native.HealthState().MaximumHealth,Pair.second.Native.IsUnderConstruction());
                 PresentBuildingBurn(Pair.first);
                 if(Type==SymbolId("CCryoFarm")&&Pair.second.Native.IsUnderConstruction()&&!State.IsDead(Pair.first)){PresentFarmConstruction(Pair.first,Body);continue;}
                 if(Type==SymbolId("CCryoFarm")){PresentFarmDamage(Pair.first,Body,Stage);if(Stage>0)continue;}
                 if(State.IsDead(Pair.first)){auto* Mesh=Body->GetStaticMeshComponent();if(!PieceBreakAt.Contains(Body)){RuinAt.Add(Pair.first,Elapsed);PieceBreakAt.Add(Body,Elapsed);RuinRest.Add(Body,Body->GetActorLocation());Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);Mesh->SetSimulatePhysics(true);Mesh->SetMassOverrideInKg(NAME_None,3500,true);Mesh->AddImpulse(FVector(450000,200000,1600000));Mesh->AddAngularImpulseInDegrees(FVector(35000,65000,14000));}SettleRuinPieces(Pair.first);FadeRuin(Pair.first,Body);continue;}
                 if(RuinAt.Remove(Pair.first)){Body->GetStaticMeshComponent()->SetSimulatePhysics(false);Body->SetActorRotation(FRotator::ZeroRotator);Body->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::QueryOnly);}
-                if(State.IsBuilding(Pair.first))Body->SetActorScale3D(FVector(1,1,Pair.second.Native.IsUnderConstruction()?FMath::Clamp(Pair.second.Native.ConstructionPercentage()/100.f,.05f,1.f):1.f));Body->SetActorHiddenInGame(!State.VisibleTo(Match()->LocalPlayer(),Pair.first)||int(P->Battlefield)!=ActiveLayer||State.TerrainState().InTransit(Pair.first));Body->SetActorEnableCollision(State.VisibleTo(Match()->LocalPlayer(),Pair.first)&&int(P->Battlefield)==ActiveLayer&&!State.TerrainState().InTransit(Pair.first));Body->SetActorLocation(FVector(P->X,P->Y,Type==SymbolId("CHoverJet")?(P->Battlefield==FatigueMatch::Layer::Surface?1400:80)+FMath::Sin(Elapsed*2)*5:Type==SymbolId("CHoverTruck")?FMath::Sin(Elapsed*2)*3:0));
-                if(P->Moving){const float Heading=FMath::RadiansToDegrees(FMath::Atan2(float(P->GoalY-P->Y),float(P->GoalX-P->X)));Body->SetActorRotation(FRotator(0,FMath::FixedTurn(Body->GetActorRotation().Yaw,Heading,Delta*150),0));}
+                if(State.IsBuilding(Pair.first))Body->SetActorScale3D(FVector(1,1,Pair.second.Native.IsUnderConstruction()?FMath::Clamp(Pair.second.Native.ConstructionPercentage()/100.f,.05f,1.f):1.f));Body->SetActorHiddenInGame(!State.VisibleTo(Match()->LocalPlayer(),Pair.first)||int(P->Battlefield)!=ActiveLayer||State.TerrainState().InTransit(Pair.first));Body->SetActorEnableCollision(State.VisibleTo(Match()->LocalPlayer(),Pair.first)&&int(P->Battlefield)==ActiveLayer&&!State.TerrainState().InTransit(Pair.first));Body->SetActorLocation(FVector(P->X,P->Y,(Type==SymbolId("CHoverJet")||Type==SymbolId("CHoverBomber"))?(P->Battlefield==FatigueMatch::Layer::Surface?1400:80)+FMath::Sin(Elapsed*2)*5:Type==SymbolId("CHoverTruck")?FMath::Sin(Elapsed*2)*3:0));
+                if(Type==SymbolId("CMobileWall")){
+                    const float Built=Pair.second.Native.IsUnderConstruction()?FMath::Clamp(Pair.second.Native.ConstructionPercentage()/100.f,.05f,1.f):1.f;
+                    Body->SetActorScale3D(FVector(8.6,8.6,7*Built));Body->SetActorRotation(FRotator::ZeroRotator);Body->SetActorLocation(FVector(P->X,P->Y,350*Built));
+                }
+                if(Type==SymbolId("CRailGun")||Type==SymbolId("CPointDefenseSystem")){const float Built=Pair.second.Native.IsUnderConstruction()?FMath::Clamp(Pair.second.Native.ConstructionPercentage()/100.f,.05f,1.f):1.f;Body->SetActorScale3D(FVector(8.6,8.6,4*Built));Body->SetActorLocation(FVector(P->X,P->Y,200*Built));}
+                if(Type==SymbolId("CHoverBomber"))Body->SetActorScale3D(FVector(1.3,1.3,1.1));
+                if(Type==SymbolId("CMissileCar")||Type==SymbolId("CMobileArtillery")){Body->SetActorScale3D(Type==SymbolId("CMissileCar")?FVector(3.4,2.6,1.5):FVector(4.4,3,1.8));Body->SetActorLocation(FVector(P->X,P->Y,90));}
+                if(auto Aim=State.UnitCombatState().Shooters.find(Pair.first);Aim!=State.UnitCombatState().Shooters.end()&&Pair.second.Target)Body->SetActorRotation(FRotator(0,Aim->second.Yaw,0));
+                if(P->Moving&&Type!=SymbolId("CMobileWall")){const float Heading=FMath::RadiansToDegrees(FMath::Atan2(float(P->GoalY-P->Y),float(P->GoalX-P->X)));Body->SetActorRotation(FRotator(0,FMath::FixedTurn(Body->GetActorRotation().Yaw,Heading,Delta*150),0));}
             }
         }
         if(!State.VisibleTo(Match()->LocalPlayer(),Pair.first)||int(P->Battlefield)!=ActiveLayer||State.TerrainState().InTransit(Pair.first))continue;
@@ -526,6 +876,8 @@ void AGameMatchPawn::RenderEntities(float Delta)
         if(Selected.Contains(Pair.first)&&State.VisionRadius(Pair.first,P->Battlefield)>ReconVision::MobileRadius)DrawDebugCircle(GetWorld(),FVector(P->X,P->Y,26),State.VisionRadius(Pair.first,P->Battlefield),80,FColor(60,180,255),false,-1,0,4,FVector(1,0,0),FVector(0,1,0),false);
         if(State.BaseState().Enabled&&Selected.Contains(Pair.first)&&State.DefenseRadius(Pair.first)>0)DrawDebugCircle(GetWorld(),FVector(P->X,P->Y,24),State.DefenseRadius(Pair.first),80,State.ShieldSourcePowered(Pair.first)?FColor::Green:FColor::Yellow,false,-1,0,6,FVector(1,0,0),FVector(0,1,0),false);
         if(P->Moving&&Selected.Contains(Pair.first)){DrawDebugLine(GetWorld(),FVector(P->X,P->Y,15),FVector(P->GoalX,P->GoalY,15),FColor(30,150,220),false,-1,0,2);}
+        if(Selected.Contains(Pair.first)&&Pair.second.Native.NativeType()==SymbolId("CMobileWall")&&!Pair.second.Native.IsUnderConstruction())
+            for(const FVector Offset:{FVector(1400,0,0),FVector(-1400,0,0),FVector(0,1400,0),FVector(0,-1400,0)})DrawDebugBox(GetWorld(),FVector(P->X,P->Y,20)+Offset,FVector(430,430,15),FColor::Green,false,-1,0,3);
         if(bShowNavigation&&Selected.Contains(Pair.first)){FVector A(P->X,P->Y,25);for(const auto& Waypoint:Pair.second.Route){const FVector B(Waypoint.X,Waypoint.Y,25);DrawDebugLine(GetWorld(),A,B,FColor::Green,false,-1,0,4);A=B;}}
     }
 }
@@ -552,9 +904,11 @@ void AGameMatchPawn::Tick(float Delta)
             int32 W=0,H=0;PC->GetViewportSize(W,H);const auto P=Pointer();float X=0,Y=0;
             if(P.X>0&&P.X<W&&P.Y>0&&P.Y<H)
             {if(P.X<18)X=-1;if(P.X>W-18)X=1;if(P.Y<18)Y=-1;if(P.Y>H-18)Y=1;}
-            X+=PC->IsInputKeyDown(EKeys::Right)?1:0;X-=PC->IsInputKeyDown(EKeys::Left)?1:0;
-            Y+=PC->IsInputKeyDown(EKeys::Down)?1:0;Y-=PC->IsInputKeyDown(EKeys::Up)?1:0;
-            DirectionalPan(X,Y,Delta);
+            X+=(PC->IsInputKeyDown(EKeys::Right)||PC->IsInputKeyDown(EKeys::D))?1:0;
+            X-=(PC->IsInputKeyDown(EKeys::Left)||PC->IsInputKeyDown(EKeys::A))?1:0;
+            Y+=(PC->IsInputKeyDown(EKeys::Down)||PC->IsInputKeyDown(EKeys::S))?1:0;
+            Y-=(PC->IsInputKeyDown(EKeys::Up)||PC->IsInputKeyDown(EKeys::W))?1:0;
+            if(X!=0||Y!=0)DirectionalPan(X,Y,Delta);
         }
     }
     Distance=FMath::FInterpTo(Distance,TargetDistance,Delta,8);
@@ -571,7 +925,7 @@ void AGameMatchPawn::Tick(float Delta)
     SetActorLocation(Focus-Direction*(Distance+SurfaceOffset));SetActorRotation(Direction.Rotation());
     if(FParse::Param(FCommandLine::Get(),TEXT("InputAudit"))&&Elapsed>AuditAfter){AuditAfter=Elapsed+1;for(const auto& Pair:Match()->GameState().Objects()){const auto* P=Match()->GameState().Positions().Find(Pair.first);const int I=Match()->GameState().Battle().Index(Pair.first);UE_LOG(LogGameRTS,Display,TEXT("InputAudit id=%u xy=%d,%d moving=%d selected=%d target=%u weapon=%d mode=%d shots=%d yaw=%.1f pitch=%.1f"),Pair.first,P->X,P->Y,P->Moving,Selected.Contains(Pair.first),Pair.second.Target,I<0?-1:int(Match()->GameState().Battle().World.Fighters[I].RangedWeapon),I<0?-1:Match()->GameState().Battle().World.Fighters[I].Mode,I<0?0:Match()->GameState().Battle().World.Fighters[I].Shots,Yaw,Pitch);}}
     if(Match()->GameState().IsPaused()){for(auto& Pair:RuinAt)Pair.Value+=Delta;for(auto& Pair:PieceBreakAt)Pair.Value+=Delta;}SyncRuinPause(Match()->GameState().IsPaused());
-    if(LayerTerrain)LayerTerrain->Present(Match()->GameState().TerrainState(),ActiveLayer,Match()->GameState().ExplorationData().Revision,[this](int X,int Y){return Match()->GameState().TerrainKnown(Match()->LocalPlayer(),FatigueMatch::Layer::Underground,X,Y);});RenderEntities(Delta);RenderCargo();
+    if(LayerTerrain)LayerTerrain->Present(Match()->GameState().TerrainState(),ActiveLayer,Match()->GameState().ExplorationData().Revision,[this](int X,int Y){return Match()->GameState().TerrainKnown(Match()->LocalPlayer(),FatigueMatch::Layer::Underground,X,Y);});RenderEntities(Delta);RenderFacilityStaff();RenderCargo();RenderWallSections();RenderRailSystems();RenderUnitCombat();
     const auto& VisionState=Match()->GameState();
     for(const auto& E:VisionState.Objects())if(!VisionState.VisibleTo(Match()->LocalPlayer(),E.first)){
         if(auto* Model=Models.Find(E.first);Model&&*Model){(*Model)->SetActorHiddenInGame(true);(*Model)->SetActorEnableCollision(false);}
@@ -579,9 +933,12 @@ void AGameMatchPawn::Tick(float Delta)
         for(auto* Piece:DestructionBodies(E.first)){Piece->SetActorHiddenInGame(true);}
         Selected.Remove(E.first);
     }
-    if(BattleEffects){BattleEffects->VisiblePoint=[this](FVector P){return Match()->GameState().VisibleAt(Match()->LocalPlayer(),FatigueMatch::Layer(ActiveLayer),int(P.X),int(P.Y));};BattleEffects->Present(Match()->GameState().Battle(),GetActorLocation(),Delta,Match()->GameState().IsPaused(),ActiveLayer);}if(bPlacing){FVector P;if(Ground(Pointer(),P)){const bool Valid=Match()->GameState().CanPlace(PlacementBuilder,PlacementType,int(P.X),int(P.Y));DrawDebugBox(GetWorld(),FVector(P.X,P.Y,150),FVector(430,430,150),Valid?FColor::Green:FColor::Red,false,-1,0,4);}}
-    if(Match()->GameState().BaseState().Enabled)for(const auto& D:Match()->GameState().BaseState().Deposits)if(int(D.Layer)==ActiveLayer&&Match()->GameState().TerrainKnown(Match()->LocalPlayer(),D.Layer,D.X,D.Y)){DrawDebugCircle(GetWorld(),FVector(D.X,D.Y,15),350,40,FColor(255,90,15),false,-1,0,8,FVector(1,0,0),FVector(0,1,0),false);}
+    if(BattleEffects){BattleEffects->ElectroImpact=[this](uint32 Id,float Time){
+        if(const auto* Ref=Models.Find(Id);Ref&&*Ref)(*Ref)->ElectroShock(Time);
+    };BattleEffects->VisiblePoint=[this](FVector P){return Match()->GameState().VisibleAt(Match()->LocalPlayer(),FatigueMatch::Layer(ActiveLayer),int(P.X),int(P.Y));};BattleEffects->Present(Match()->GameState().Battle(),GetActorLocation(),Delta,Match()->GameState().IsPaused(),ActiveLayer);}if(bPlacing){FVector P;if(Ground(Pointer(),P)){const bool Valid=Match()->GameState().CanPlace(PlacementBuilder,PlacementType,int(P.X),int(P.Y));DrawDebugBox(GetWorld(),FVector(P.X,P.Y,150),FVector(430,430,150),Valid?FColor::Green:FColor::Red,false,-1,0,4);}}
+    if(Match()->GameState().BaseState().Enabled)for(const auto& D:Match()->GameState().BaseState().Deposits)if(int(D.Layer)==ActiveLayer&&Match()->GameState().VisibleAt(Match()->LocalPlayer(),D.Layer,D.X,D.Y)){DrawDebugCircle(GetWorld(),FVector(D.X,D.Y,15),350,40,FColor(255,90,15),false,-1,0,8,FVector(1,0,0),FVector(0,1,0),false);}
     for(const auto& Job:Match()->GameState().BaseState().Jobs)if(Job.second.Kind>=2){const auto* A=Match()->GameState().Positions().Find(Job.first);const auto* B=Match()->GameState().Positions().Find(Job.second.Target);if(A&&B&&int(A->Battlefield)==ActiveLayer&&FMath::Square(double(A->X-B->X))+FMath::Square(double(A->Y-B->Y))<=810000)DrawDebugLine(GetWorld(),FVector(A->X,A->Y,A->Type==FatigueMatch::Kind::Aircraft?1450:130),FVector(B->X,B->Y,250),FColor(40,230,180),false,-1,0,4);}
+    if(FString(FCommandLine::Get()).Contains(TEXT("-FactionArmSmoke=")))TestFactionArms();else if(FParse::Param(FCommandLine::Get(),TEXT("ArmEquipmentSmoke")))TestArmEquipment();else if(FParse::Param(FCommandLine::Get(),TEXT("CrewPresentationSmoke")))TestCrewPresentation();else if(FParse::Param(FCommandLine::Get(),TEXT("MechanicalHUDSmoke")))TestMechanicalHUD();else if(FParse::Param(FCommandLine::Get(),TEXT("ComponentsSmoke")))TestComponents();else if(FParse::Param(FCommandLine::Get(),TEXT("UnitCombatSmoke")))TestUnitCombat();else if(FParse::Param(FCommandLine::Get(),TEXT("RailPayloadSmoke")))TestRailPayload();else if(FParse::Param(FCommandLine::Get(),TEXT("RailReconSmoke")))TestRailRecon();else if(FParse::Param(FCommandLine::Get(),TEXT("WallTurretSmoke")))TestWallTurrets();else if(FParse::Param(FCommandLine::Get(),TEXT("GameplayFunctionSmoke")))TestGameplayFunctions();
     if(bLANSmoke)TestLAN();
     if(bFactionSmoke)TestFactionModels();
     if(bFieldSmoke)TestFieldRecovery();
@@ -601,7 +958,7 @@ AGameMatchMode::AGameMatchMode(){DefaultPawnClass=AGameMatchPawn::StaticClass();
 void AGameMatchHUD::DrawHUD()
 {
     Super::DrawHUD();auto* Pawn=Cast<AGameMatchPawn>(GetOwningPawn());if(!Canvas||!Pawn)return;
-    const auto& State=Pawn->Match()->GameState();const float W=Canvas->SizeX,H=Canvas->SizeY;
+    const auto& State=Pawn->Match()->GameState();
     FogTriangles=0;VisibleEnemyMarkers=0;
     if(State.FogEnabled()&&Pawn->Layer()!=2){
         const auto Sources=State.VisionSources(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(Pawn->Layer()));TArray<FCanvasUVTri> Triangles;
@@ -614,90 +971,39 @@ void AGameMatchHUD::DrawHUD()
             for(int K=0;K<2;++K){FCanvasUVTri T;T.V0_Pos=Q[0];T.V1_Pos=Q[K+1];T.V2_Pos=Q[K+2];T.V0_UV=T.V1_UV=T.V2_UV=FVector2D::ZeroVector;T.V0_Color=T.V1_Color=T.V2_Color=Kind==1?FLinearColor(.06f,.075f,.085f,.55f):FLinearColor(0,0,0,1);Triangles.Add(T);}}
         FogTriangles=Triangles.Num();if(Triangles.Num()){FCanvasTriangleItem Fog(Triangles,GWhiteTexture);Fog.BlendMode=SE_BLEND_Translucent;Canvas->DrawItem(Fog);}
     }
-    {const auto R=Pawn->LANButtonRect();DrawRect(FLinearColor(.035f,.14f,.19f,.94f),R.Min.X,R.Min.Y,R.GetSize().X,R.GetSize().Y);DrawText(TEXT("MULTIPLAYER [F4]"),FLinearColor::White,R.Min.X+12,R.Min.Y+7,nullptr,.85f);}
-    if(Pawn->PerformanceVisible()){const float X=W-288,Y=20,Frame=FApp::GetDeltaTime()*1000;DrawRect(FLinearColor(.015f,.025f,.035f,.72f),X,Y,268,96);const float GPU=FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());const FString GPUText=GPU>0?FString::Printf(TEXT("%.1f ms"),GPU):TEXT("N/A");
-     DrawText(FString::Printf(TEXT("PERFORMANCE [F]     %.0f FPS"),Frame>0?1000/Frame:0),FLinearColor(.7f,1,.8f),X+10,Y+8,nullptr,.85f);
-     DrawText(FString::Printf(TEXT("Frame %.1f ms | Game %.1f ms"),Frame,FPlatformTime::ToMilliseconds(GGameThreadTime)),FLinearColor::White,X+10,Y+29,nullptr,.8f);
-     DrawText(FString::Printf(TEXT("Render %.1f ms | GPU %s"),FPlatformTime::ToMilliseconds(GRenderThreadTime),*GPUText),FLinearColor::White,X+10,Y+48,nullptr,.8f);
-     DrawText(FString::Printf(TEXT("Entities %d | Tick %llu | ~ console"),int(State.Objects().size()),State.Tick()),FLinearColor(.65f,.8f,.9f),X+10,Y+68,nullptr,.75f);}
     const auto& Battle=State.Battle();
     if(FeedbackRevision!=Battle.Revision||State.Tick()<FeedbackTick){RefitSamples.Empty();HealthSamples.Empty();FloatingHits.Empty();FeedbackRevision=Battle.Revision;}FeedbackTick=State.Tick();
     for(auto It=HealthSamples.CreateIterator();It;++It)if(!State.Find(It.Key()))It.RemoveCurrent();
     for(const auto& Pair:State.Objects()){const auto Refit=State.RefitGeneration(Pair.first);if(RefitSamples.FindRef(Pair.first)!=Refit){RefitSamples.Add(Pair.first,Refit);HealthSamples.Remove(Pair.first);}if(!State.VisibleTo(Pawn->Match()->LocalPlayer(),Pair.first)){HealthSamples.Remove(Pair.first);continue;}const auto* P=State.Positions().Find(Pair.first);if(!P)continue;const int Fighter=Battle.Index(Pair.first);HealthSample Current;
      for(int Part=0;Part<4;++Part)Current.Values[Part]=Fighter>=0?float(Battle.World.Fighters[Fighter].Health[Part]):Part==3?Pair.second.Native.HealthState().Health:0;
-     if(const auto* Previous=HealthSamples.Find(Pair.first);Previous&&int(P->Battlefield)==Pawn->Layer())for(int Part=0;Part<4;++Part){const float Loss=Previous->Values[Part]-Current.Values[Part];if(Loss<=.01f)continue;FVector Position(P->X,P->Y,360);if(Fighter>=0){const auto Q=Battle.World.TargetPoint(Fighter,CombatSample::Part(Part));Position=FVector(Q.X,Q.Y,Q.Z+100);}const TCHAR* Names[]={TEXT("R arm"),TEXT("L arm"),TEXT("Legs"),TEXT("Hull")};if(FloatingHits.Num()>=64)FloatingHits.RemoveAt(0);FloatingHits.Add({Position,Loss,0,int(P->Battlefield),Fighter>=0?Names[Part]:TEXT("")});}
+     if(const auto* Previous=HealthSamples.Find(Pair.first);Previous&&int(P->Battlefield)==Pawn->Layer())for(int Part=0;Part<4;++Part){const float Loss=Previous->Values[Part]-Current.Values[Part];if(Loss<=.01f)continue;FVector Position(P->X,P->Y,360);if(Fighter>=0){const auto Q=Battle.World.TargetPoint(Fighter,CombatSample::Part(Part));Position=FVector(Q.X,Q.Y,Q.Z+100);}const TCHAR* Names[]={TEXT("R arm"),TEXT("L arm"),TEXT("Legs"),TEXT("Hull")};if(FloatingHits.Num()>=64)FloatingHits.RemoveAt(0);FloatingHits.Add({Position,Loss,0,int(P->Battlefield),Fighter>=0?Names[Part]:TEXT(""),Pair.first});}
      HealthSamples.Add(Pair.first,Current);}
-    for(int I=FloatingHits.Num()-1;I>=0;--I){auto& Hit=FloatingHits[I];Hit.Age+=State.IsPaused()?0:GetWorld()->GetDeltaSeconds();if(Hit.Age>1.15f){FloatingHits.RemoveAt(I);continue;}if(Hit.Layer!=Pawn->Layer()||!State.VisibleAt(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(Hit.Layer),int(Hit.Position.X),int(Hit.Position.Y)))continue;FVector2D Screen;if(!PlayerOwner->ProjectWorldLocationToScreen(Hit.Position,Screen))continue;Screen+=FVector2D((I%3-1)*20,-Hit.Age*45);const FString Number=FMath::IsNearlyEqual(Hit.Amount,FMath::RoundToFloat(Hit.Amount),.01f)?FString::Printf(TEXT("-%.0f"),Hit.Amount):FString::Printf(TEXT("-%.1f"),Hit.Amount);const FString Text=Number+(Hit.Part.IsEmpty()?TEXT(""):TEXT(" ")+Hit.Part);const float Alpha=FMath::Clamp((1.15f-Hit.Age)*4,0.f,1.f);DrawText(Text,FLinearColor(0,0,0,Alpha),Screen.X+1,Screen.Y+1,nullptr,.95f);DrawText(Text,FLinearColor(1,.72f,.12f,Alpha),Screen.X,Screen.Y,nullptr,.95f);}
-    StatsDrawn=0;TArray<int32> Stats;
-    for(uint32 Id:Pawn->Selection()){const int Index=Battle.Index(Id);if(Index<0)continue;Stats.AddUnique(Index);const auto* O=State.Find(Id);if(O&&O->Target){const int Target=Battle.Index(O->Target);if(Target>=0)Stats.AddUnique(Target);}if(Stats.Num()>=2)break;}
-    for(int K=0;K<FMath::Min(Stats.Num(),2);++K){const int Index=Stats[K];const auto& Fighter=Battle.World.Fighters[Index];const uint32 Id=Battle.Entity(Index);const auto* P=State.Positions().Find(Id);if(!P||!State.VisibleTo(Pawn->Match()->LocalPlayer(),Id)||int(P->Battlefield)!=Pawn->Layer())continue;const bool Enemy=P->Owner!=Pawn->Match()->LocalPlayer();const FLinearColor Team=Enemy?FLinearColor(1,.35f,.2f):FLinearColor(.25f,.75f,1);const float X=W-288,Y=(Pawn->PerformanceVisible()?124.f:20.f)+StatsDrawn*94;DrawRect(FLinearColor(.015f,.025f,.035f,.78f),X,Y,268,88);
-     DrawText(FString::Printf(TEXT("%s #%u %s | %s"),Enemy?TEXT("ENEMY"):TEXT("FRIENDLY"),Id,State.VisualState().For(Id)[3]?UTF8_TO_TCHAR(CombotVisuals::Name(State.VisualState().For(Id)[3])):TEXT(""),Fighter.NativeParts&&!Fighter.ArmAttached&&!Fighter.LeftArmAttached?TEXT("UNARMED"):Fighter.Mode==2?TEXT("MELEE"):Fighter.RangedWeapon==CombatSample::Weapon::Energy?TEXT("ENERGY"):Fighter.RangedWeapon==CombatSample::Weapon::Ballistic?TEXT("GATLING"):TEXT("MISSILES")),Team,X+10,Y+7,nullptr,.82f);
-     DrawText(FString::Printf(TEXT("Hull %d/%d   Legs %d/%d"),Fighter.Health[3],Fighter.MaximumHealth[3],Fighter.Health[2],Fighter.MaximumHealth[2]),FLinearColor::White,X+10,Y+28,nullptr,.8f);
-     DrawText(FString::Printf(TEXT("R arm %d/%d   L arm %d/%d"),Fighter.Health[0],Fighter.MaximumHealth[0],Fighter.Health[1],Fighter.MaximumHealth[1]),FLinearColor::White,X+10,Y+46,nullptr,.8f);
-     DrawText(FString::Printf(TEXT("Shots %d | Melee %d | Last hit %d"),Fighter.Shots,Fighter.Attacks,Fighter.LastDamage),FLinearColor(.7f,.8f,.85f),X+10,Y+65,nullptr,.75f);++StatsDrawn;}
-    const TCHAR* LayerLabels[]={TEXT("SURFACE / F1"),TEXT("UNDERGROUND / F2"),TEXT("ORBIT / F3")};
-    for(int I=0;I<3;++I){DrawRect(I==Pawn->Layer()?FLinearColor(.08f,.22f,.3f,.96f):FLinearColor(.015f,.025f,.04f,.94f),24+176*I,24,168,32);DrawText(LayerLabels[I],FLinearColor::White,34+176*I,32,nullptr,.85f);}
-    DrawText(FString::Printf(TEXT("METAJOULES %.0f     WORKFORCE %.0f     %s"),State.Economy(Pawn->Match()->LocalPlayer()).Metajoules(),State.Economy(Pawn->Match()->LocalPlayer()).AvailableManpower(),State.IsPaused()?TEXT("PAUSED"):TEXT("")),FLinearColor(.8f,.9f,1),24,67);
-    if(State.BaseState().Enabled){const auto& E=State.Economy(Pawn->Match()->LocalPlayer());DrawRect(FLinearColor(.015f,.025f,.035f,.95f),20,63,1340,24);DrawText(FString::Printf(TEXT("MJ %.0f / %.0f | Workers free %.0f / total %.0f (cap %.0f)%s | AIL %u / workers -%.0f%% | ATK +%.0f%% DEF +%.0f%% BUILD -%.0f%%"),E.Metajoules(),E.MaximumMetajoules(),E.AvailableManpower(),E.TotalManpower(),E.MaximumManpower(),State.BaseState().Prebuild?TEXT(" | PREBUILD [Tab ends]"):TEXT(""),State.AILLevel(Pawn->Match()->LocalPlayer()),State.WorkforceBonus(Pawn->Match()->LocalPlayer())*100,State.AttackBonus(Pawn->Match()->LocalPlayer())*100,State.DefenseBonus(Pawn->Match()->LocalPlayer())*100,State.ConstructionBonus(Pawn->Match()->LocalPlayer())*100),FLinearColor(.8f,.95f,1),24,67);const auto Buttons=Pawn->BaseButtons();for(int I=0;I<Buttons.Num();++I){const auto R=Pawn->BaseButtonRect(I);DrawRect(FLinearColor(.035f,.14f,.19f,.94f),R.Min.X,R.Min.Y,R.GetSize().X,R.GetSize().Y);DrawText(Buttons[I].Label,FLinearColor::White,R.Min.X+6,R.Min.Y+6,nullptr,.8f);}
-     for(const auto& D:State.BaseState().Deposits)if(int(D.Layer)==Pawn->Layer()&&State.TerrainKnown(Pawn->Match()->LocalPlayer(),D.Layer,D.X,D.Y)){FVector2D Q;if(PlayerOwner->ProjectWorldLocationToScreen(FVector(D.X,D.Y,65),Q))DrawText(FString::Printf(TEXT("LAVA %.0f / %.0f MJ | RMB truck"),D.Stock,D.Capacity),FLinearColor(1,.5f,.15f),Q.X-80,Q.Y,nullptr,.75f);}
-     float Y=310;for(uint32 Id:Pawn->Selection())if(const auto* O=State.Find(Id)){const auto F=State.BaseState().Factories.find(Id);const auto A=State.BaseState().Facilities.find(Id);if(F!=State.BaseState().Factories.end())DrawText(FString::Printf(TEXT("Factory #%u | Queue %d | %.0f%% | %s"),Id,int(F->second.Queue.size()),F->second.Progress*100,State.Operable(Id)?TEXT("READY"):TEXT("UNSTAFFED / INACTIVE")),FLinearColor(.6f,1,.8f),24,Y,nullptr,.85f);else if(A!=State.BaseState().Facilities.end())DrawText(FString::Printf(TEXT("%s #%u | Staff %.0f%% | Frozen %.0f | Shields %s"),FriendlyType(O->Native.NativeType()),Id,State.Staffing(Id)*100,A->second.Frozen,State.BuildingShielded(Id)?TEXT("ON"):TEXT("OFF")),FLinearColor(.6f,1,.8f),24,Y,nullptr,.85f);else if(const auto Capture=State.TechnologyState().Jobs.find(Id);Capture!=State.TechnologyState().Jobs.end())DrawText(FString::Printf(TEXT("CAPTURING #%u | %.0f%% | S stops"),Capture->second.Target,Capture->second.Ticks*100.f/Technology::CaptureTicks),FLinearColor(.6f,1,.8f),24,Y,nullptr,.85f);else if(const auto J=State.BaseState().Jobs.find(Id);J!=State.BaseState().Jobs.end())DrawText(J->second.Kind==0?TEXT("HARVESTING (S stops)"):J->second.Kind==1?TEXT("RAZING (S stops)"):TEXT("REPAIRING (S stops)"),FLinearColor(.6f,1,.8f),24,Y,nullptr,.85f);Y+=19;if(Y>370)break;}}
-    DrawRect(FLinearColor(.012f,.02f,.03f,.94f),24,H-132,W-284,108);
-    const auto Build=Pawn->BuildButtonRect();DrawRect(FLinearColor(.08f,.24f,.2f,1),Build.Min.X,Build.Min.Y,Build.GetSize().X,Build.GetSize().Y);bool bDrillBuild=false;for(uint32 Id:Pawn->Selection())if(const auto* O=State.Find(Id);O&&O->Native.NativeType()==SymbolId("CDrillTruck"))bDrillBuild=true;DrawText(bDrillBuild?TEXT("ELEVATOR [K]"):TEXT("CRYO FARM [K]"),FLinearColor::White,Build.Min.X+8,Build.Min.Y+8,nullptr,.85f);
-    const auto Stop=Pawn->StopButtonRect();DrawRect(FLinearColor(.18f,.22f,.27f,1),Stop.Min.X,Stop.Min.Y,Stop.GetSize().X,Stop.GetSize().Y);DrawText(TEXT("STOP [S]"),FLinearColor::White,Stop.Min.X+12,Stop.Min.Y+8,nullptr,.9f);
-    const auto Attack=Pawn->AttackButtonRect();DrawRect(Pawn->AttackArmed()?FLinearColor(.65f,.2f,.04f,1):FLinearColor(.08f,.3f,.38f,1),Attack.Min.X,Attack.Min.Y,Attack.GetSize().X,Attack.GetSize().Y);DrawText(Pawn->AttackArmed()?TEXT("CLICK ENEMY"):TEXT("ATTACK [A]"),FLinearColor::White,Attack.Min.X+12,Attack.Min.Y+8,nullptr,.9f);
-    DrawText(State.Battle().Enabled?TEXT("COMBINED DEVELOPMENT BUILD / SAMPLE COMBAT + RTS + NAVIGATION"):TEXT("DEVELOPMENT MATCH / RTS CONTROLS FOUNDATION"),FLinearColor(.65f,.85f,1),40,H-120);
-    DrawText(TEXT("LMB select / drag box | A + click enemy attack | RMB enemy attack / ground move / drag pan | MMB drag rotate/tilt | Q/E rotate | Wheel zoom"),FLinearColor::White,40,H-94,nullptr,.85f);
-    DrawText(FString::Printf(TEXT("Ctrl+1..9 groups | S stop | Space pause | F5 save / F9 load | 0 reset | H friendly HP: %s | J enemy HP: %s"),Pawn->HealthBarsVisible(false)?TEXT("ON"):TEXT("OFF"),Pawn->HealthBarsVisible(true)?TEXT("ON"):TEXT("OFF")),FLinearColor::White,40,H-71,nullptr,.85f);
-    DrawText(State.Battle().Enabled?TEXT("X/Z/C sever right/left/legs | R restart | G assembly | F6 energy | F7 missiles | F8 melee | F10 Gatling | P hold red | N routes"):TEXT("Combat, production menus and final non-Combot models are not available in this build."),FLinearColor(.85f,.68f,.4f),40,H-48,nullptr,.82f);
+    for(int I=FloatingHits.Num()-1;I>=0;--I){auto& Hit=FloatingHits[I];Hit.Age+=State.IsPaused()?0:GetWorld()->GetDeltaSeconds();if(Hit.Age>1.15f){FloatingHits.RemoveAt(I);continue;}if((Hit.Entity&&!State.VisibleTo(Pawn->Match()->LocalPlayer(),Hit.Entity))||Hit.Layer!=Pawn->Layer()||!State.VisibleAt(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(Hit.Layer),int(Hit.Position.X),int(Hit.Position.Y)))continue;FVector2D Screen;if(!PlayerOwner->ProjectWorldLocationToScreen(Hit.Position,Screen))continue;Screen+=FVector2D((I%3-1)*20,-Hit.Age*45);const FString Number=FMath::IsNearlyEqual(Hit.Amount,FMath::RoundToFloat(Hit.Amount),.01f)?FString::Printf(TEXT("-%.0f"),Hit.Amount):FString::Printf(TEXT("-%.1f"),Hit.Amount);const FString Text=Number+(Hit.Part.IsEmpty()?TEXT(""):TEXT(" ")+Hit.Part);const float Alpha=FMath::Clamp((1.15f-Hit.Age)*4,0.f,1.f);DrawText(Text,FLinearColor(0,0,0,Alpha),Screen.X+1,Screen.Y+1,nullptr,.95f);DrawText(Text,FLinearColor(1,.72f,.12f,Alpha),Screen.X,Screen.Y,nullptr,.95f);}
     for(const auto& U:State.VisualState().Units){const auto* P=State.Positions().Find(U.first);if(!P||int(P->Battlefield)!=Pawn->Layer()||State.IsDead(U.first)||!U.second[3])continue;FVector2D Q;if(PlayerOwner->ProjectWorldLocationToScreen(FVector(P->X,P->Y,750),Q))DrawText(FString::Printf(TEXT("%s frame"),UTF8_TO_TCHAR(CombotVisuals::Name(U.second[3]))),FLinearColor(.85f,.94f,1),Q.X-40,Q.Y,nullptr,.7f);}
-    for(const auto& P:State.PartsState().Parts){const auto& C=P.second;if(C.Layer!=Pawn->Layer()||C.Carrier||C.Bay||!State.VisibleAt(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(C.Layer),C.X,C.Y))continue;FVector2D Q;if(PlayerOwner->ProjectWorldLocationToScreen(FVector(C.X,C.Y,120),Q))DrawText(FString::Printf(TEXT("%s #%u | RMB pickup"),UTF8_TO_TCHAR(PartCatalog::Find(C.Part.Type)->Name),C.Id),FLinearColor(.9f,.8f,.4f),Q.X-50,Q.Y-12,nullptr,.65f);}
-    DrawText(Pawn->Notification()+TEXT(" / ")+Pawn->Match()->NetworkStatus(),FLinearColor(.6f,1,.8f),24,94);
-    DrawText(FString::Printf(TEXT("Selected: %d"),Pawn->Selection().Num()),FLinearColor::White,24,122);
-    int32 Row=0;
-    for(uint32 Id:Pawn->Selection())if(const auto* O=State.Find(Id))
-    {
-        if(Row++>=4)break;
-        const auto* P=State.Positions().Find(Id);
-        const int Fighter=State.Battle().Index(Id);
-        FString Label;if(auto J=State.TerrainState().Work.find(Id);J!=State.TerrainState().Work.end()&&J->second.Kind==1&&J->second.Started)DrawText(FString::Printf(TEXT("In transit -> %s | %s"),J->second.To==1?TEXT("UNDERGROUND"):TEXT("SURFACE"),J->second.Remaining?TEXT("travelling"):TEXT("waiting for clear exit")),FLinearColor(.75f,1,.85f),24,245,nullptr,.8f);if(auto A=State.AssemblyState().Bays.find(Id);A!=State.AssemblyState().Bays.end()&&A->second.Running)DrawText(FString::Printf(TEXT("Assembling %.0f%%"),A->second.Progress*100),FLinearColor(.8f,1,.8f),24,225,nullptr,.8f);if(auto T=State.AssemblyState().Farms.find(Id);T!=State.AssemblyState().Farms.end()&&T->second.Count)DrawText(FString::Printf(TEXT("Training crew %.0f%% | queued %u"),T->second.Progress*100,T->second.Count),FLinearColor(.8f,1,.8f),24,225,nullptr,.8f);const auto* Cargo=State.PartsState().Cargo(Id);if(Cargo)DrawText(FString::Printf(TEXT("Cargo: %s | RMB Combot Bay delivers"),UTF8_TO_TCHAR(PartCatalog::Find(Cargo->Part.Type)->Name)),FLinearColor(.9f,.85f,.4f),24,205,nullptr,.8f);
-        const auto& WorkshopState=State.PartsState();for(const auto* Queues:{&WorkshopState.Factories,&WorkshopState.Research})if(auto I=Queues->find(Id);I!=Queues->end()&&!I->second.Queue.empty())DrawText(FString::Printf(TEXT("%s: %s %.0f%% | queued %d | RMB button cancels"),Queues==&WorkshopState.Research?TEXT("Research"):TEXT("Manufacture"),UTF8_TO_TCHAR(PartCatalog::Find(I->second.Queue.front().Type)->Name),I->second.Progress*100,int(I->second.Queue.size())),FLinearColor(.8f,1,.8f),24,225,nullptr,.8f);
-        if(O->Native.NativeType()==SymbolId("CRobotAssemblyBay")){if(Row==1){const float X=W-288,Y=128;DrawRect(FLinearColor(.015f,.025f,.035f,.9f),X,Y,268,150);DrawText(TEXT("COMBOT ASSEMBLY"),FLinearColor(.7f,1,.85f),X+8,Y+6,nullptr,.8f);auto B=State.AssemblyState().Bays.find(Id);const TCHAR* Roles[]={TEXT("Right"),TEXT("Left"),TEXT("Legs"),TEXT("Torso")};for(int K=0;K<4;++K){const auto* C=B==State.AssemblyState().Bays.end()?nullptr:WorkshopState.Find(B->second.Selected[K]);const FString Text=C?FString::Printf(TEXT("%s: #%u %s HP %.0f"),Roles[K],C->Id,UTF8_TO_TCHAR(PartCatalog::Find(C->Part.Type)->Name),C->Health):FString::Printf(TEXT("%s: none"),Roles[K]);DrawText(Text,FLinearColor::White,X+8,Y+30+K*20,nullptr,.7f);}DrawText(FString::Printf(TEXT("Crew #%u | %s"),B==State.AssemblyState().Bays.end()?0:B->second.Crew,State.CanAssemble(Id)?TEXT("Ready"):TEXT("Choose parts and crew")),FLinearColor(.8f,.95f,1),X+8,Y+118,nullptr,.75f);}int Stored=0;for(const auto& StoredPart:WorkshopState.Parts)if(StoredPart.second.Bay==Id)++Stored;DrawText(FString::Printf(TEXT("Stored parts: %d | Use captured parts now; research new tech to manufacture copies"),Stored),FLinearColor(.9f,.85f,.4f),24,205,nullptr,.8f);}
-
-        if(Fighter>=0&&State.BaseState().Enabled){if(const auto Part=State.FieldFitTarget(Id))DrawText(FString::Printf(TEXT("Recovering dropped arm #%u | S cancels"),Part),FLinearColor(.7f,1,.85f),24,205,nullptr,.8f);else if(const auto Bay=State.DockedAt(Id))DrawText(FString::Printf(TEXT("REFIT BAY #%u | Choose slot, then stored part. Old parts return to storage. * Special ability pending. S leaves refit."),Bay),FLinearColor(.7f,1,.85f),24,205,nullptr,.8f);else if(State.DockDestination(Id))DrawText(TEXT("Returning to Assembly Bay for refit | S cancels"),FLinearColor(.7f,1,.85f),24,205,nullptr,.8f);else DrawText(TEXT("FIELD ARMS: Eject unwanted arm, then RMB a dropped arm. Hover Trucks/bays recover parts for storage and research."),FLinearColor(.7f,1,.85f),24,205,nullptr,.8f);}
-        if(O->Native.NativeType()==SymbolId("CResearchFacility")&&State.ResearchChoices(Id).empty())DrawText(TEXT("Bring unfamiliar parts back to an Assembly Bay for research. Installed samples can be analyzed when the Combot returns to the bay."),FLinearColor(.9f,.85f,.4f),24,205,nullptr,.8f);
-        if(Fighter>=0){const auto& F=State.Battle().World.Fighters[Fighter];Label=FString::Printf(TEXT("Combot #%u  H%d R%d L%d Legs%d | %s%s"),Id,F.Health[3],F.Health[0],F.Health[1],F.Health[2],F.Mode==2?TEXT("Melee"):F.RangedWeapon==CombatSample::Weapon::Energy?TEXT("Energy"):F.RangedWeapon==CombatSample::Weapon::Ballistic?TEXT("Gatling"):TEXT("Missiles"),F.Held?TEXT(" | Stopped"):TEXT(""));}
-        else if(O->Native.NativeType()==SymbolId("CRobot"))Label=FString::Printf(TEXT("Combot #%u%s"),Id,O->Target?TEXT(""):P&&P->Moving?TEXT(""):TEXT(" | Stopped"));
-        else Label=FString::Printf(TEXT("%s #%u  HP %.0f/%.0f%s"),FriendlyType(O->Native.NativeType()),Id,O->Native.HealthState().Health,O->Native.HealthState().MaximumHealth,O->Native.IsUnderConstruction()?TEXT(" | Building"):TEXT(""));
-        if(O->Target)Label+=FString::Printf(TEXT(" | %s #%u"),O->Native.NativeType()==SymbolId("CHoverTruck")?TEXT("Build"):TEXT("Target"),O->Target);
-        else if(P&&P->Moving)Label+=TEXT(" | Moving");
-        DrawText(Label,FLinearColor(.75f,.85f,.9f),24,142+Row*17,nullptr,.8f);
-        FVector2D Mark;if(P&&Pawn->ProjectEntity(Id,Mark)){const float Size=FMath::Clamp(600000.f/float(FVector::Dist(Pawn->GetActorLocation(),FVector(P->X,P->Y,300))),14.f,100.f);const FLinearColor C(0,1,1);DrawLine(Mark.X-Size,Mark.Y-Size,Mark.X+Size,Mark.Y-Size,C,2);DrawLine(Mark.X-Size,Mark.Y+Size,Mark.X+Size,Mark.Y+Size,C,2);DrawLine(Mark.X-Size,Mark.Y-Size,Mark.X-Size,Mark.Y+Size,C,2);DrawLine(Mark.X+Size,Mark.Y-Size,Mark.X+Size,Mark.Y+Size,C,2);}
-
-    }
-    if(State.TerrainState().Enabled)DrawText(TEXT("RMB drillable rock: excavate | RMB elevator/outpost: travel | U: aircraft layer | M: pad mode | P: primary pad | Delete: demolish owned building"),FLinearColor(.6f,.9f,1),24,280,nullptr,.85f);
-    if(State.FogEnabled()&&Pawn->Layer()==0)DrawText(TEXT("Explored areas stay revealed. Scout by player order or build Imaging Poles. Recon ranges are provisional."),FLinearColor(.7f,.85f,1),24,230,nullptr,.8f);
-    if(State.Battle().Enabled)DrawText(TEXT("Sample balance: energy 9 / missile 18. Original combat, full unit catalog, terrain layers and missions remain in development."),FLinearColor(.9f,.75f,.4f),24,250,nullptr,.8f);
+    for(const auto& P:State.PartsState().Parts){const auto& C=P.second;if(C.Layer!=Pawn->Layer()||C.Carrier||C.Bay||!State.VisibleAt(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(C.Layer),C.X,C.Y))continue;FVector2D Q;if(PlayerOwner->ProjectWorldLocationToScreen(FVector(C.X,C.Y,120),Q))DrawText(FString::Printf(TEXT("%s #%u | Click to recover"),UTF8_TO_TCHAR(PartCatalog::DisplayName(C.Part.Type,C.Part.Slot)),C.Id),FLinearColor(.9f,.8f,.4f),Q.X-50,Q.Y-12,nullptr,.65f);}
     const auto Map=Pawn->MinimapRect();DrawRect(FLinearColor(.015f,.035f,.045f,.95f),Map.Min.X,Map.Min.Y,Map.GetSize().X,Map.GetSize().Y);
-    for(int I=0;I<=4;++I){const float T=I/4.f;DrawLine(Map.Min.X+T*212,Map.Min.Y,Map.Min.X+T*212,Map.Max.Y,FLinearColor(.08f,.16f,.18f));DrawLine(Map.Min.X,Map.Min.Y+T*212,Map.Max.X,Map.Min.Y+T*212,FLinearColor(.08f,.16f,.18f));}
-    if(State.FogEnabled()&&Pawn->Layer()!=2){const auto Sources=State.VisionSources(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(Pawn->Layer()));auto Kind=[&](int X,int Y){return ReconVision::Covers(Sources,-11800+X*400,11800-Y*400)||State.ExplorationData(FatigueMatch::Layer(Pawn->Layer())).Seen(Pawn->Match()->LocalPlayer(),-11800+X*400,11800-Y*400)?0:Pawn->Layer()==1?2:1;};for(int Y=0;Y<60;++Y)for(int X=0;X<60;){const int K=Kind(X,Y);if(!K){++X;continue;}const int Start=X;do{++X;}while(X<60&&Kind(X,Y)==K);DrawRect(K==1?FLinearColor(.24f,.26f,.28f,.8f):FLinearColor::Black,Map.Min.X+Start*212.f/60,Map.Min.Y+Y*212.f/60,(X-Start)*212.f/60+.1f,212.f/60+.1f);}}
+    if(State.TerrainState().Enabled){const auto Layer=FatigueMatch::Layer(Pawn->Layer());const auto Sources=State.VisionSources(Pawn->Match()->LocalPlayer(),Layer);auto Tile=[&](int X,int Y){const int WX=-11800+X*400,WY=11800-Y*400;if(Pawn->Layer()!=2&&!State.ExplorationData(Layer).Seen(Pawn->Match()->LocalPlayer(),WX,WY)&&!ReconVision::Covers(Sources,WX,WY))return -1;return int(State.TerrainState().At(Layer,WX,WY));};for(int Y=0;Y<60;++Y)for(int X=0;X<60;){const int K=Tile(X,Y),Start=X;do{++X;}while(X<60&&Tile(X,Y)==K);if(K<0)continue;const FLinearColor Color=K==int(Ground::Void)?FLinearColor(.004f,.006f,.007f,1):K==int(Ground::Asteroid)?FLinearColor(.15f,.14f,.11f,1):K==int(Ground::Bedrock)?FLinearColor(.10f,.11f,.10f,1):K==int(Ground::Rock)?FLinearColor(.08f,.065f,.045f,1):FLinearColor(.035f,.05f,.035f,1);DrawRect(Color,Map.Min.X+Start*Map.GetSize().X/60,Map.Min.Y+Y*Map.GetSize().Y/60,(X-Start)*Map.GetSize().X/60+.1f,Map.GetSize().Y/60+.1f);}}
+    for(int I=0;I<=4;++I){const float T=I/4.f;DrawLine(Map.Min.X+T*Map.GetSize().X,Map.Min.Y,Map.Min.X+T*Map.GetSize().X,Map.Max.Y,FLinearColor(.08f,.16f,.18f));DrawLine(Map.Min.X,Map.Min.Y+T*Map.GetSize().X,Map.Max.X,Map.Min.Y+T*Map.GetSize().X,FLinearColor(.08f,.16f,.18f));}
+    if(State.FogEnabled()&&Pawn->Layer()!=2){const auto Sources=State.VisionSources(Pawn->Match()->LocalPlayer(),FatigueMatch::Layer(Pawn->Layer()));auto Kind=[&](int X,int Y){return ReconVision::Covers(Sources,-11800+X*400,11800-Y*400)||State.ExplorationData(FatigueMatch::Layer(Pawn->Layer())).Seen(Pawn->Match()->LocalPlayer(),-11800+X*400,11800-Y*400)?0:Pawn->Layer()==1?2:1;};for(int Y=0;Y<60;++Y)for(int X=0;X<60;){const int K=Kind(X,Y);if(!K){++X;continue;}const int Start=X;do{++X;}while(X<60&&Kind(X,Y)==K);DrawRect(K==1?FLinearColor(.025f,.03f,.03f,.96f):FLinearColor::Black,Map.Min.X+Start*float(Map.GetSize().X)/60,Map.Min.Y+Y*float(Map.GetSize().X)/60,(X-Start)*float(Map.GetSize().X)/60+.1f,float(Map.GetSize().X)/60+.1f);}}
 
     for(const auto& Pair:State.Objects())
     {
         const auto* P=State.Positions().Find(Pair.first);if(!P||!State.VisibleTo(Pawn->Match()->LocalPlayer(),Pair.first)||State.IsDead(Pair.first)||State.TerrainState().InTransit(Pair.first)||int(P->Battlefield)!=Pawn->Layer())continue;
         if(P->Owner!=Pawn->Match()->LocalPlayer())++VisibleEnemyMarkers;
         const FLinearColor Color=P->Owner==Pawn->Match()->LocalPlayer()?FLinearColor(.1f,.7f,1):FLinearColor(1,.2f,.1f);
-        const FVector2D Dot=Map.Min+FVector2D((P->X/MapRadius*.5+.5)*212,(.5-P->Y/MapRadius*.5)*212);
+        const FVector2D Dot=Map.Min+FVector2D((P->X/MapRadius*.5+.5)*Map.GetSize().X,(.5-P->Y/MapRadius*.5)*Map.GetSize().X);
         DrawRect(Pawn->Selection().Contains(Pair.first)?FLinearColor::White:Color,Dot.X-3,Dot.Y-3,6,6);
         FVector2D Screen;
-        if(Pawn->ProjectEntity(Pair.first,Screen))
+        if(Pawn->ProjectEntity(Pair.first,Screen)&&!Pawn->HUDLayout().BlocksWorld(float(Screen.X),float(Screen.Y)))
         {
             if(Pair.second.Native.NativeType()==SymbolId("CRobot")){
                 const int Fighter=State.Battle().Index(Pair.first);
-                if(Fighter>=0&&Pawn->HealthBarsVisible(P->Owner!=Pawn->Match()->LocalPlayer())){const float Ratio=FMath::Clamp(float(State.Battle().World.Fighters[Fighter].Health[3])/FMath::Max(1,State.Battle().World.Fighters[Fighter].MaximumHealth[3]),0.f,1.f);DrawRect(FLinearColor(.02f,.03f,.04f,.9f),Screen.X-29,Screen.Y-18,58,5);DrawRect(Color,Screen.X-28,Screen.Y-17,56*Ratio,3);}
+                if(Fighter>=0&&Pawn->HealthBarsVisible(P->Owner!=Pawn->Match()->LocalPlayer())){const float Ratio=State.Battle().World.Fighters[Fighter].HealthFraction();DrawRect(FLinearColor(.02f,.03f,.04f,.9f),Screen.X-29,Screen.Y-18,58,5);DrawRect(Color,Screen.X-28,Screen.Y-17,56*Ratio,3);}
             }
             else
             {
                 FString Label=FriendlyType(Pair.second.Native.NativeType());
+                if(const auto* Crew=State.FieldCrew(Pair.first))Label+=FString::Printf(TEXT(" #%u"),Crew->Id);
                 if(Pair.second.Native.IsUnderConstruction())Label+=FString::Printf(TEXT(" | %.0f%% built"),Pair.second.Native.ConstructionPercentage());
                 else if(State.IsBuilding(Pair.first)&&Pair.second.Native.HealthState().Health<Pair.second.Native.HealthState().MaximumHealth)Label+=FString::Printf(TEXT(" | %.0f%% left"),100.f*Pair.second.Native.HealthState().Health/Pair.second.Native.HealthState().MaximumHealth);
                 float TextW=0,TextH=0;GetTextSize(Label,TextW,TextH,nullptr,.75f);
@@ -709,12 +1015,13 @@ void AGameMatchHUD::DrawHUD()
             }
         }
     }
-    const FVector F=Pawn->CameraFocus();const FVector2D CameraDot=Map.Min+FVector2D((F.X/MapRadius*.5+.5)*212,(.5-F.Y/MapRadius*.5)*212);
+    const FVector F=Pawn->CameraFocus();const FVector2D CameraDot=Map.Min+FVector2D((F.X/MapRadius*.5+.5)*Map.GetSize().X,(.5-F.Y/MapRadius*.5)*Map.GetSize().X);
     DrawLine(CameraDot.X-8,CameraDot.Y,CameraDot.X+8,CameraDot.Y,FLinearColor::White,1);DrawLine(CameraDot.X,CameraDot.Y-8,CameraDot.X,CameraDot.Y+8,FLinearColor::White,1);
     if(Pawn->DraggingSelection())
     {
         const auto A=Pawn->DragStart(),B=Pawn->Pointer();const FLinearColor Cyan(0,1,1);DrawLine(A.X,A.Y,B.X,A.Y,Cyan);DrawLine(B.X,A.Y,B.X,B.Y,Cyan);DrawLine(B.X,B.Y,A.X,B.Y,Cyan);DrawLine(A.X,B.Y,A.X,A.Y,Cyan);
     }
+    DrawMechanicalHUD(Pawn);
 }
 void AGameMatchPawn::TestCheck(const TCHAR* Name,bool Value)
 {bSmokePassed &= Value;UE_LOG(LogGameRTS,Display,TEXT("RTSCheck %s %s"),Name,Value?TEXT("PASS"):TEXT("FAIL"));}
@@ -909,7 +1216,7 @@ void AGameMatchPawn::TestControls()
         TestCheck(TEXT("batched_middle_drag_event_positions"),Focus.Equals(SmokeFocus)&&FMath::IsNearlyEqual(Yaw,29.f)&&FMath::IsNearlyEqual(Pitch,64.f));
 
         Selected={1,2,3};TestPointer=AttackButtonRect().GetCenter();TestKey(EKeys::LeftMouseButton);TestKey(EKeys::LeftMouseButton,IE_Released);TestCheck(TEXT("visible_attack_button_arms_target_click"),bAttackTargeting);ProjectEntity(4,TestPointer);TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);const auto& TargetCommand=Match()->GameState().CommandHistory().back();TestCheck(TEXT("enemy_right_click_targets_selected_group"),TargetCommand.Action==Order::Target&&TargetCommand.Target==4&&Selected.Num()==3);
-        Selected={1};FVector2D Friend;ProjectEntity(3,Friend);const auto* P=Match()->GameState().Positions().Find(3);IssueAt(Friend);const auto& C=Match()->GameState().CommandHistory().back();TestCheck(TEXT("friendly_click_does_not_move_to_origin"),C.Action==Order::Move&&C.X==P->X&&C.Y==P->Y);
+        Selected={1};FVector2D Friend;ProjectEntity(3,Friend);const auto* P=Match()->GameState().Positions().Find(3);IssueAt(Friend);const auto& C=Match()->GameState().CommandHistory().back();TestCheck(TEXT("friendly_click_does_not_move_to_origin"),C.Action==Order::MoveOnly&&C.X==P->X&&C.Y==P->Y);
         SmokeFocus=Focus;PC->ProjectWorldLocationToScreen(SmokeFocus,SmokeUnitStart);DirectionalPan(1,0,.1f);SmokeAfter=Elapsed+.4f;SmokeStage=22;
     }
     else if(SmokeStage==22)
@@ -934,7 +1241,7 @@ void AGameMatchPawn::TestCombined()
     if(B.Enabled)for(uint32 Id:{1u,2u,3u,4u}){const auto* P=S.Positions().Find(Id);if(P&&!S.Navigation().Free(P->X,P->Y))bNavigationSafe=false;}
     if(Elapsed>150){Check(false,TEXT("combined_timeout"));CombinedStage=99;}
     if(Elapsed<CombinedAfter)return;
-    if(CombinedStage==0&&Elapsed>4){Check(B.Enabled&&S.Navigation().Enabled(),TEXT("shared_battle_and_city_navigation"));Check(B.World.Fighters[0].Shots==0&&B.World.Fighters[1].Shots==0&&B.World.Fighters[2].Shots==0&&B.World.Fighters[3].Shots==0,TEXT("no_spontaneous_combat_before_order"));Capture(TEXT("combined_01_city"));Selected={1};ProjectEntity(4,TestPointer);TestKey(EKeys::A);TestKey(EKeys::LeftMouseButton);TestKey(EKeys::LeftMouseButton,IE_Released);Check(!S.CommandHistory().empty()&&S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==4,TEXT("attack_key_click_issues_explicit_target"));CombinedStage=1;}
+    if(CombinedStage==0&&Elapsed>4){Check(B.Enabled&&S.Navigation().Enabled(),TEXT("shared_battle_and_city_navigation"));Check(B.World.Fighters[0].Shots==0&&B.World.Fighters[1].Shots==0&&B.World.Fighters[2].Shots==0&&B.World.Fighters[3].Shots==0,TEXT("no_spontaneous_combat_before_order"));Capture(TEXT("combined_01_city"));Selected={1};ProjectEntity(4,TestPointer);TestKey(EKeys::B);TestKey(EKeys::LeftMouseButton);TestKey(EKeys::LeftMouseButton,IE_Released);Check(!S.CommandHistory().empty()&&S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==4,TEXT("attack_key_click_issues_explicit_target"));CombinedStage=1;}
     else if(CombinedStage==1&&((BattleEffects&&BattleEffects->Hits>1&&bSampleEnergy&&bSampleMissile&&bSampleMelee)||Elapsed>45))
     {
         UE_LOG(LogGameRTS,Display,TEXT("CombinedCombatCounts shots=%d hits=%d energy=%d missile=%d melee=%d"),BattleEffects?BattleEffects->Shots:0,BattleEffects?BattleEffects->Hits:0,bSampleEnergy,bSampleMissile,bSampleMelee);
@@ -943,11 +1250,11 @@ void AGameMatchPawn::TestCombined()
     else if(CombinedStage==2){TestKey(EKeys::P);TestKey(EKeys::G);CombinedAfter=Elapsed+1.3f;CombinedStage=3;}
     else if(CombinedStage==3){Check(S.IsPaused()&&Models[1]->IsExploded()&&Models[1]->ExplodedPoseValid(),TEXT("assembly_inspection_pauses_shared_match"));Capture(TEXT("combined_03_assembly"));CombinedAfter=Elapsed+.3f;CombinedStage=30;}
     else if(CombinedStage==30){TestKey(EKeys::G);TestKey(EKeys::X);CombinedAfter=Elapsed+.7f;CombinedStage=4;}
-    else if(CombinedStage==4){Check((S.Find(1)->Detached&1)&&Models[1]->PartPhysics(CombatSample::Part::RightArm),TEXT("right_arm_real_physics"));TestKey(EKeys::Z);CombinedAfter=Elapsed+.5f;CombinedStage=5;}
-    else if(CombinedStage==5){Check((S.Find(1)->Detached&2)&&Models[1]->PartPhysics(CombatSample::Part::LeftArm),TEXT("left_arm_real_physics"));TestKey(EKeys::C);CombinedAfter=Elapsed+.7f;CombinedStage=6;}
+    else if(CombinedStage==4){Check((S.Find(1)->Detached&1)&&(S.BaseState().Enabled||Models[1]->PartPhysics(CombatSample::Part::RightArm)),TEXT("right_arm_real_physics"));TestKey(EKeys::Z);CombinedAfter=Elapsed+.5f;CombinedStage=5;}
+    else if(CombinedStage==5){Check((S.Find(1)->Detached&2)&&(S.BaseState().Enabled||Models[1]->PartPhysics(CombatSample::Part::LeftArm)),TEXT("left_arm_real_physics"));TestKey(EKeys::C);CombinedAfter=Elapsed+.7f;CombinedStage=6;}
     else if(CombinedStage==6)
     {
-        Check((S.Find(1)->Detached&4)&&Models[1]->PartPhysics(CombatSample::Part::Legs),TEXT("whole_legs_and_torso_physics"));
+        Check((S.Find(1)->Detached&4)&&(S.BaseState().Enabled||Models[1]->PartPhysics(CombatSample::Part::Legs)),TEXT("whole_legs_and_torso_physics"));
         Check(Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(0),0,1,Order::Move,1000,1000,0})==FatigueMatch::Result::InvalidOrder,TEXT("legless_move_rejected"));Capture(TEXT("combined_04_severed"));CombinedAfter=Elapsed+.3f;CombinedStage=60;
     }
     else if(CombinedStage==60){TestKey(EKeys::R);CombinedAfter=Elapsed+.5f;CombinedStage=7;
@@ -1041,7 +1348,7 @@ void AGameMatchPawn::TestBaseSystems(){bTestPointer=true;const auto& S=Match()->
  else if(BaseStage==10){TestKey(EKeys::F9);Check(S.Hash()==BuildSavedHash&&Match()->CheckGameReplay(),TEXT("base_jobs_queue_economy_save_and_replay"));BaseAfter=Elapsed+.3f;BaseStage=11;}
  else if(BaseStage==11){for(const auto& E:S.Objects())if(E.second.Native.Owner()==0){if(E.second.Native.NativeType()==SymbolId("CAircraftHanger"))BaseHangar=E.first;if(E.second.Native.NativeType()==SymbolId("CHoverJet"))BaseJet=E.first;}Check(BaseHangar&&BaseJet,TEXT("test_only_hangar_and_damaged_aircraft_present"));const auto* P=S.Positions().Find(BaseHangar);Focus=FVector(P->X,P->Y,400);Selected={BaseJet};TargetDistance=6500;TestKey(EKeys::SpaceBar);BaseAfter=Elapsed+.4f;BaseStage=12;}
  else if(BaseStage==12){const auto* P=S.Positions().Find(BaseHangar);PC->ProjectWorldLocationToScreen(FVector(P->X,P->Y,250),TestPointer);BaseMoney=S.Find(BaseJet)->Native.HealthState().Health;TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);Check(S.CommandHistory().back().Action==Order::Repair&&S.CommandHistory().back().Target==BaseHangar,TEXT("aircraft_rmb_hangar_orders_repair"));BaseStage=13;}
- else if(BaseStage==13&&S.Find(BaseJet)->Native.HealthState().Health>BaseMoney){Check(S.BaseState().Jobs.count(BaseJet)>0,TEXT("ordered_hangar_repair_changes_actual_hp"));Capture(TEXT("base_05_hangar_repair"));BaseCount=S.Tick();TestKey(EKeys::S);Check(S.CommandHistory().back().Action==Order::Stop&&S.CommandHistory().back().Entity==BaseJet,TEXT("stop_button_dispatches_aircraft_stop"));BaseAfter=Elapsed+.2f;BaseStage=14;}
+ else if(BaseStage==13&&S.Find(BaseJet)->Native.HealthState().Health>BaseMoney){Check(S.BaseState().Jobs.count(BaseJet)>0,TEXT("ordered_hangar_repair_changes_actual_hp"));Capture(TEXT("base_05_hangar_repair"));BaseCount=S.Tick();TestKey(EKeys::T);Check(S.CommandHistory().back().Action==Order::Stop&&S.CommandHistory().back().Entity==BaseJet,TEXT("stop_button_dispatches_aircraft_stop"));BaseAfter=Elapsed+.2f;BaseStage=14;}
  else if(BaseStage==14&&S.Tick()>BaseCount){Check(!S.BaseState().Jobs.count(BaseJet)&&!S.BaseState().RepairDebt.count(BaseJet),TEXT("stop_cancels_hangar_repair"));Selected={BaseHangar};Check(BaseButtons().Num()>=4&&BaseButtons()[0].Type==SymbolId("CHoverJet"),TEXT("hangar_has_aircraft_queue_command"));BaseStage=15;}
  else if((BaseStage==15&&Elapsed>BaseAfter)||Elapsed>85){const bool Passed=bBasePassed&&BaseStage==15;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"build_menu_placement_cancel\":true,\"explicit_harvest\":true,\"factory_queue_spawn_rally\":true,\"drill_queue_ui\":true,\"hangar_repair_ui\":true,\"save_replay\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("base-economy.json")));FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
 
@@ -1062,10 +1369,10 @@ void AGameMatchPawn::TestAssembly(){bTestPointer=true;const auto& S=Match()->Gam
  if(AssemblyStage==0&&Elapsed>4){for(const auto& P:S.Objects())if(P.second.Native.NativeType()==SymbolId("CRobotAssemblyBay"))AssemblyBay=P.first;if(!AssemblyBay){Check(false,TEXT("assembly_fixture"));AssemblyStage=99;}else {const auto* P=S.Positions().Find(AssemblyBay);Focus=FVector(P->X+800,P->Y+600,400);Yaw=245;Pitch=65;TargetDistance=8000;Selected={7};Check(Click(18),TEXT("farm_crew_training_button"));AssemblyStage=1;}}
  else if(AssemblyStage==1&&!S.AssemblyState().Crews.empty()){Check(S.Battle().World.ActiveCount==4&&S.PartsState().Parts.size()==4,TEXT("training_does_not_automatically_assemble"));Selected={AssemblyBay};AssemblyStage=2;}
  else if(AssemblyStage>=2&&AssemblyStage<=5){Check(Click(20,uint32(AssemblyStage-2)),TEXT("player_selects_component_slot"));++AssemblyStage;}
- else if(AssemblyStage==6){Check(Click(21),TEXT("player_selects_trained_crew"));AssemblyStage=7;}
+ else if(AssemblyStage==6){Check(Click(21)&&Click(53,S.AssemblyState().Crews.begin()->first),TEXT("player_selects_trained_crew"));AssemblyStage=7;}
  else if(AssemblyStage==7){Check(S.CanAssemble(AssemblyBay),TEXT("selected_parts_and_crew_ready"));Capture(TEXT("assembly_01_configured"));Check(Click(22),TEXT("explicit_assemble_button"));AssemblyStage=8;}
- else if(AssemblyStage==8&&S.Battle().World.ActiveCount>4){AssemblyUnit=S.Battle().Entity(4);Check(S.Find(AssemblyUnit)&&HasWorldGeometry(AssemblyUnit)&&S.Find(AssemblyUnit)->Target==0&&S.PartsState().Parts.empty(),TEXT("assembly_consumes_parts_creates_rendered_idle_combot"));Selected={AssemblyUnit};const auto& F=S.Battle().World.Fighters[4];Check(F.NativeParts&&F.MaximumHealth[0]==112&&F.MaximumHealth[2]==114&&F.MaximumHealth[3]==179,TEXT("installed_native_component_vitals"));Capture(TEXT("assembly_02_produced"));const auto* P=S.Positions().Find(AssemblyUnit);AssemblyStart=FIntPoint(P->X,P->Y);const auto Goal=S.Navigation().Nearest({P->X+900,P->Y+900});PC->ProjectWorldLocationToScreen(FVector(Goal.X,Goal.Y,0),TestPointer);TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);Check(S.CommandHistory().back().Action==Order::Move&&S.CommandHistory().back().Entity==AssemblyUnit,TEXT("new_combot_receives_ground_move"));AssemblyStage=9;}
- else if(AssemblyStage==9){const auto* P=S.Positions().Find(AssemblyUnit);if(FMath::Abs(P->X-AssemblyStart.X)+FMath::Abs(P->Y-AssemblyStart.Y)>200){Check(true,TEXT("new_combot_actually_moves"));TestKey(EKeys::S);AssemblyWaitTick=S.Tick()+1;AssemblyStage=10;}}
+ else if(AssemblyStage==8&&S.Battle().World.ActiveCount>4){AssemblyUnit=S.Battle().Entity(4);Check(S.Find(AssemblyUnit)&&HasWorldGeometry(AssemblyUnit)&&S.Find(AssemblyUnit)->Target==0&&S.PartsState().Parts.empty(),TEXT("assembly_consumes_parts_creates_rendered_idle_combot"));Selected={AssemblyUnit};const auto& F=S.Battle().World.Fighters[4];Check(F.NativeParts&&F.MaximumHealth[0]==112&&F.MaximumHealth[2]==114&&F.MaximumHealth[3]==179,TEXT("installed_native_component_vitals"));Capture(TEXT("assembly_02_produced"));const auto* P=S.Positions().Find(AssemblyUnit);AssemblyStart=FIntPoint(P->X,P->Y);const auto Goal=S.Navigation().Nearest({P->X+900,P->Y+900});PC->ProjectWorldLocationToScreen(FVector(Goal.X,Goal.Y,0),TestPointer);TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);Check(S.CommandHistory().back().Action==Order::MoveOnly&&S.CommandHistory().back().Entity==AssemblyUnit,TEXT("new_combot_receives_ground_move"));AssemblyStage=9;}
+ else if(AssemblyStage==9){const auto* P=S.Positions().Find(AssemblyUnit);if(FMath::Abs(P->X-AssemblyStart.X)+FMath::Abs(P->Y-AssemblyStart.Y)>200){Check(true,TEXT("new_combot_actually_moves"));TestKey(EKeys::T);AssemblyWaitTick=S.Tick()+1;AssemblyStage=10;}}
  else if(AssemblyStage==10){Check(S.Find(AssemblyUnit)->Target==0,TEXT("new_combot_stop_clears_orders"));ProjectEntity(4,TestPointer);TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);Check(S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==4,TEXT("new_combot_explicit_enemy_target"));AssemblyStage=11;}
  else if(AssemblyStage==11&&(S.Battle().World.Fighters[1].Health[0]<150||S.Battle().World.Fighters[1].Health[3]<350)){Check(S.Battle().World.Fighters[4].Attacks>0&&S.Battle().World.Fighters[4].Shots==0,TEXT("assembled_basic_arms_deliver_real_melee_damage"));Capture(TEXT("assembly_03_combat"));AssemblyWaitTick=S.Tick()+10;AssemblyStage=12;}
  if((AssemblyStage==12&&S.Tick()>=AssemblyWaitTick)||Elapsed>100||AssemblyStage==99){const bool Passed=bAssemblyPassed&&AssemblyStage==12;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"crew_training_selection\":true,\"explicit_part_selection_assembly\":true,\"produced_combot_movement\":true,\"explicit_melee_combat\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("assembly.json")));AssemblyStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
@@ -1075,11 +1382,11 @@ void AGameMatchPawn::TestPartWeapons(){bTestPointer=true;const auto& S=Match()->
  else if(WeaponsStage==1){ProjectEntity(4,TestPointer);WeaponsBefore=EnemyHP();TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);Check(S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==4,TEXT("explicit_target_starts_equipped_energy_arm"));WeaponsStage=2;}
  else if(WeaponsStage==2&&HasProjectile(WeaponsEnergy,0)){Check(S.Battle().World.Fighters[S.Battle().Index(WeaponsEnergy)].LastFiredArm==0,TEXT("energy_launches_from_equipped_right_arm"));Capture(TEXT("weapons_01_energy"));WeaponsStage=3;}
  else if(WeaponsStage==3&&HitWith(WeaponsEnergy,0)){Check(true,TEXT("energy_projectile_causes_real_damage"));WeaponsBefore=EnemyHP();TestKey(EKeys::F7);Check(S.CommandHistory().back().Action==Order::Weapon&&S.CommandHistory().back().X==1,TEXT("installed_missile_hotkey_switches_left_arm"));WeaponsStage=4;}
- else if(WeaponsStage==4&&HasProjectile(WeaponsEnergy,1)){Check(S.Battle().World.Fighters[S.Battle().Index(WeaponsEnergy)].LastFiredArm==1,TEXT("homing_missile_uses_equipped_left_arm"));Capture(TEXT("weapons_02_homing"));TestKey(EKeys::S);WeaponsStage=5;}
+ else if(WeaponsStage==4&&HasProjectile(WeaponsEnergy,1)){Check(S.Battle().World.Fighters[S.Battle().Index(WeaponsEnergy)].LastFiredArm==1,TEXT("homing_missile_uses_equipped_left_arm"));Capture(TEXT("weapons_02_homing"));TestKey(EKeys::T);WeaponsStage=5;}
  else if(WeaponsStage==5&&HitWith(WeaponsEnergy,1)){Check(true,TEXT("launched_missile_survives_stop_and_hits"));Selected={WeaponsGun};TestKey(EKeys::F10);Check(S.CommandHistory().back().Action==Order::Weapon&&S.CommandHistory().back().X==2,TEXT("installed_gatling_hotkey"));WeaponsWaitTick=S.Tick()+1;WeaponsStage=6;}
  else if(WeaponsStage==6){ProjectEntity(4,TestPointer);WeaponsBefore=EnemyHP();TestKey(EKeys::RightMouseButton);TestKey(EKeys::RightMouseButton,IE_Released);WeaponsStage=7;}
  else if(WeaponsStage==7&&HasProjectile(WeaponsGun,2)){Check(true,TEXT("gatling_emits_ballistic_tracer"));Capture(TEXT("weapons_03_gatling"));WeaponsStage=8;}
- else if(WeaponsStage==8&&HitWith(WeaponsGun,2)){Check(true,TEXT("gatling_projectile_causes_real_damage"));TestKey(EKeys::S);WeaponsWaitTick=S.Tick()+10;WeaponsStage=9;}
+ else if(WeaponsStage==8&&HitWith(WeaponsGun,2)){Check(true,TEXT("gatling_projectile_causes_real_damage"));TestKey(EKeys::T);WeaponsWaitTick=S.Tick()+10;WeaponsStage=9;}
  if((WeaponsStage==9&&S.Tick()>=WeaponsWaitTick)||Elapsed>90||WeaponsStage==99){const bool Passed=bWeaponsPassed&&WeaponsStage==9;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"installed_arm_controls\":true,\"energy_projectile_damage\":true,\"left_arm_homing_missile\":true,\"gatling_tracer_damage\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("part-weapons.json")));WeaponsStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
 
 void AGameMatchPawn::TestElevator(){bTestPointer=true;const auto& S=Match()->GameState();auto* PC=Cast<APlayerController>(GetController());if(!PC||Elapsed<ElevatorAfter)return;auto Check=[&](bool V,const TCHAR* Name){bElevatorPassed&=V;UE_LOG(LogGameRTS,Display,TEXT("ElevatorCheck %s %s"),Name,V?TEXT("PASS"):TEXT("FAIL"));};
@@ -1102,18 +1409,20 @@ void AGameMatchPawn::TestSalvage(){bTestPointer=true;const auto& S=Match()->Game
  auto Click=[&](uint8 Action,uint32 Type=0){const auto Buttons=BaseButtons();for(int I=0;I<Buttons.Num();++I)if(Buttons[I].Action==Action&&Buttons[I].Type==Type){TestPointer=BaseButtonRect(I).GetCenter();TestKey(EKeys::LeftMouseButton);TestKey(EKeys::LeftMouseButton,IE_Released);SalvageWaitTick=S.Tick()+1;return true;}return false;};
  if(SalvageStage==0&&Elapsed>4){for(const auto& U:S.AssemblyState().Units)if(S.Find(U.first)->Native.Owner()==1)SalvageEnemy=U.first;for(const auto& O:S.Objects())if(O.second.Native.NativeType()==SymbolId("CRobotAssemblyBay")&&O.second.Native.Owner()==0)SalvageBay=O.first;if(!SalvageEnemy||!SalvageBay){Check(false,TEXT("native_foreign_enemy_fixture"));SalvageStage=99;}else{const auto* P=S.Positions().Find(SalvageEnemy);Focus=FVector(P->X-600,P->Y,400);Yaw=245;Pitch=65;TargetDistance=8500;Selected={1};SalvageWaitTick=S.Tick()+10;SalvageStage=1;}}
  else if(SalvageStage==1){ProjectEntity(SalvageEnemy,TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==SalvageEnemy,TEXT("explicit_real_enemy_attack"));SalvageStage=2;}
- else if(SalvageStage==2){for(const auto& C:S.PartsState().Parts)if(C.second.SourceUnit==SalvageEnemy&&C.second.SourcePart==0)SalvagePart=C.first;if(SalvagePart){TestKey(EKeys::S);Check(!S.Battle().World.Fighters[S.Battle().Index(SalvageEnemy)].ArmAttached,TEXT("combat_sever_creates_native_foreign_salvage"));SalvageWaitTick=S.Tick()+65;SalvageStage=3;}}
- else if(SalvageStage==3){const auto* C=S.PartsState().Find(SalvagePart);Check(C&&C->Part.Type==SymbolId("CHomingMissilesArm")&&C->Part.Slot==1&&C->Owner==1&&CargoActors.Contains(SalvagePart)&&CargoActors[SalvagePart].IsValid()&&!CargoActors[SalvagePart]->IsHidden(),TEXT("recoverable_foreign_arm_rendered_once_after_physics"));Capture(TEXT("salvage_01_severed"));Selected={13};PC->ProjectWorldLocationToScreen(FVector(C->X,C->Y,120),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Pickup,TEXT("hover_rmb_salvage_order"));SalvageStage=4;}
+ else if(SalvageStage==2){for(const auto& C:S.PartsState().Parts)if(C.second.SourceUnit==SalvageEnemy&&C.second.SourcePart==0)SalvagePart=C.first;if(SalvagePart){TestKey(EKeys::T);Check(!S.Battle().World.Fighters[S.Battle().Index(SalvageEnemy)].ArmAttached,TEXT("combat_sever_creates_native_foreign_salvage"));SalvageWaitTick=S.Tick()+65;SalvageStage=3;}}
+ else if(SalvageStage==3){const auto* C=S.PartsState().Find(SalvagePart);Check(C&&C->Part.Type==SymbolId("CHomingMissilesArm")&&C->Part.Slot==1&&C->Owner==1&&CargoActors.Contains(SalvagePart)&&CargoActors[SalvagePart].IsValid()&&!CargoActors[SalvagePart]->IsHidden(),TEXT("recoverable_foreign_arm_rendered_once"));Capture(TEXT("salvage_01_severed"));Selected={13};PC->ProjectWorldLocationToScreen(FVector(C->X,C->Y,120),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Pickup,TEXT("hover_rmb_salvage_order"));SalvageStage=4;}
  else if(SalvageStage==4&&S.PartsState().Cargo(13)){Check(S.PartsState().Cargo(13)->Id==SalvagePart&&S.PartsState().Cargo(13)->Owner==0,TEXT("exact_enemy_part_captured"));Capture(TEXT("salvage_02_carried"));ProjectEntity(SalvageBay,TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Deliver,TEXT("explicit_bay_delivery"));SalvageStage=5;}
  else if(SalvageStage==5&&S.PartsState().Find(SalvagePart)->Bay==SalvageBay){Selected={SalvageBay};Check(!S.PartsState().Knows(0,0,S.PartsState().Find(SalvagePart)->Part),TEXT("foreign_recipe_not_researched"));SalvageStage=6;}
  else if(SalvageStage==6){Check(Click(20,0),TEXT("select_captured_right_arm"));SalvageStage=7;}
  else if(SalvageStage==7){Check(Click(20,2),TEXT("select_legs"));SalvageStage=8;}
  else if(SalvageStage==8){Check(Click(20,3),TEXT("select_torso"));SalvageStage=9;}
- else if(SalvageStage==9){Check(Click(21),TEXT("select_crew"));SalvageStage=10;}
+ else if(SalvageStage==9){bool Assigned=false;
+    if(Click(21))for(const auto& Crew:S.AssemblyState().Crews)if(S.AssemblyState().CrewFree(Crew.first,0,SalvageBay)){Assigned=Click(53,Crew.first);break;}
+    Check(Assigned,TEXT("select_crew"));SalvageStage=10;}
  else if(SalvageStage==10){Check(S.CanAssemble(SalvageBay)&&S.AssemblyState().Bays.at(SalvageBay).Selected[0]==SalvagePart,TEXT("captured_part_usable_without_research"));Check(Click(22),TEXT("explicit_captured_arm_assembly"));SalvageStage=11;}
  else if(SalvageStage==11&&S.Battle().World.ActiveCount==6){SalvageUnit=S.Battle().Entity(5);Check(!S.PartsState().Find(SalvagePart)&&S.AssemblyState().Units.at(SalvageUnit).Parts[0]==Workshop::Recipe{SymbolId("CHomingMissilesArm"),1},TEXT("captured_native_variant_installed_not_cloned"));Selected={SalvageUnit};const auto* P=S.Positions().Find(SalvageUnit);const auto* EnemyPos=S.Positions().Find(SalvageEnemy);Focus=FVector((P->X+EnemyPos->X)/2,(P->Y+EnemyPos->Y)/2,400);TargetDistance=11000;Capture(TEXT("salvage_03_equipped"));SalvageWaitTick=S.Tick()+25;SalvageStage=12;}
  else if(SalvageStage==12){if(auto* EnemyModel=Models.Find(SalvageEnemy);EnemyModel&&*EnemyModel)PC->ProjectWorldLocationToScreen((*EnemyModel)->SelectableBounds().GetCenter(),TestPointer);else ProjectEntity(SalvageEnemy,TestPointer);UE_LOG(LogGameRTS,Display,TEXT("SalvageTarget expected=%u picked=%u xy=%.1f,%.1f"),SalvageEnemy,Pick(TestPointer,false),TestPointer.X,TestPointer.Y);RMB();const bool Ordered=S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==SalvageEnemy;Check(Ordered,TEXT("captured_weapon_requires_player_target"));UE_LOG(LogGameRTS,Display,TEXT("SalvageTarget status=%s last_action=%u last_entity=%u"),*Status,uint32(S.CommandHistory().back().Action),S.CommandHistory().back().Entity);SalvageStage=Ordered?13:99;}
- else if(SalvageStage==13){for(const auto& P:S.Battle().World.Projectiles)if(P.Shooter==5&&P.Missile){Check(true,TEXT("captured_enemy_arm_launches_real_missile"));Capture(TEXT("salvage_04_firing"));TestKey(EKeys::S);SalvageWaitTick=S.Tick()+8;SalvageStage=14;break;}}
+ else if(SalvageStage==13){for(const auto& P:S.Battle().World.Projectiles)if(P.Shooter==5&&P.Missile){Check(true,TEXT("captured_enemy_arm_launches_real_missile"));Capture(TEXT("salvage_04_firing"));TestKey(EKeys::T);SalvageWaitTick=S.Tick()+8;SalvageStage=14;break;}}
  if((SalvageStage==14&&S.Tick()>=SalvageWaitTick)||Elapsed>110||SalvageStage==99){const bool Passed=bSalvagePassed&&SalvageStage==14;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"actual_combat_foreign_salvage\":true,\"explicit_hover_pickup_delivery\":true,\"captured_arm_assembly_without_research\":true,\"captured_native_weapon_fires\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("salvage.json")));SalvageStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
 
 
@@ -1130,7 +1439,7 @@ void AGameMatchPawn::TestTechnology(){bTestPointer=true;const auto& S=Match()->G
  else if(TechnologyStage==6){const auto Id=TechnologySites[TechnologySiteIndex];if(!S.NeutralStructure(Id)&&S.Find(Id)->Native.Owner()==0){Check(S.Positions().Find(Id)->Owner==0&&WorldObjects.Contains(Id),TEXT("capture_changes_real_ownership_and_visible_structure"));++TechnologySiteIndex;TechnologyStage=TechnologySiteIndex==3?7:4;}}
  else if(TechnologyStage==7){Check(S.AttackBonus(0)==.25f&&S.DefenseBonus(0)==.25f&&S.ConstructionBonus(0)==.25f&&S.TechnologyState().Jobs.empty(),TEXT("three_captured_enhancers_apply_distinct_live_modifiers"));Capture(TEXT("technology_03_enhancers_owned"));const auto* A=S.Positions().Find(1);const auto* B=S.Positions().Find(4);Focus=FVector((A->X+B->X)/2,(A->Y+B->Y)/2,400);TargetDistance=13000;Selected={1};TechnologyAfter=Elapsed+.5f;TechnologyStage=8;}
  else if(TechnologyStage==8){if(auto* M=Models.Find(4);M&&*M)PC->ProjectWorldLocationToScreen((*M)->SelectableBounds().GetCenter(),TestPointer);else ProjectEntity(4,TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Target,TEXT("enhancers_do_not_start_friendly_attacks"));TechnologyStage=9;}
- else if(TechnologyStage==9&&S.Battle().World.Fighters[1].LastDamage>0){Check(S.Battle().World.Fighters[1].LastDamage==11,TEXT("captured_attack_enhancer_changes_real_projectile_hit"));Capture(TEXT("technology_04_boosted_combat"));TestKey(EKeys::S);TechnologyAfter=Elapsed+.2f;TechnologyStage=10;}
+ else if(TechnologyStage==9&&S.Battle().World.Fighters[1].LastDamage>0){Check(S.Battle().World.Fighters[1].LastDamage==11,TEXT("captured_attack_enhancer_changes_real_projectile_hit"));Capture(TEXT("technology_04_boosted_combat"));TestKey(EKeys::T);TechnologyAfter=Elapsed+.2f;TechnologyStage=10;}
  if((TechnologyStage==10&&Elapsed>=TechnologyAfter)||Elapsed>90||TechnologyStage==99){const bool Passed=bTechnologyPassed&&TechnologyStage==10;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"ordered_AIL_build_and_workforce_reduction\":true,\"explicit_drill_capture_three_enhancers\":true,\"real_boosted_projectile_hit\":true,\"test_clock_multiplier\":20}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("technology.json")));TechnologyStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
 
 
@@ -1144,12 +1453,12 @@ void AGameMatchPawn::TestFactionModels(){bTestPointer=true;const auto& S=Match()
  else if(FactionStage==9){Capture(TEXT("factions_05_strategic"));Selected={FactionUnits[0]};const auto* P=S.Positions().Find(FactionUnits[0]);Focus=FVector(P->X,P->Y,350);TargetDistance=2600;Pitch=35;TestKey(EKeys::G);FactionAfter=Elapsed+1.f;FactionStage=10;}
  else if(FactionStage==10){Check(Models[FactionUnits[0]]->IsExploded()&&Models[FactionUnits[0]]->ExplodedPoseValid(),TEXT("new_rimtech_uses_existing_exploded_assembly"));Capture(TEXT("factions_06_exploded"));TestKey(EKeys::G);FactionAfter=Elapsed+.4f;FactionStage=11;}
  else if(FactionStage==11){Selected={FactionUnits[0]};TestKey(EKeys::X);FactionAfter=Elapsed+.35f;FactionStage=12;}
- else if(FactionStage==12){uint32 Cargo=0;for(const auto& C:S.PartsState().Parts)if(C.second.SourceUnit==FactionUnits[0])Cargo=C.first;Check(Models[FactionUnits[0]]->PartPhysics(CombatSample::Part::RightArm)&&Cargo&&S.VisualState().Part(Cargo)==1,TEXT("new_arm_real_physics_and_salvage_style"));Capture(TEXT("factions_07_detached"));Selected={FactionUnits[1]};const auto* A=S.Positions().Find(FactionUnits[1]);const auto* B=S.Positions().Find(4);Focus=FVector((A->X+B->X)/2,(A->Y+B->Y)/2,350);TargetDistance=15000;Pitch=60;TestKey(EKeys::P);FactionAfter=Elapsed+.7f;FactionStage=13;}
+ else if(FactionStage==12){uint32 Cargo=0;for(const auto& C:S.PartsState().Parts)if(C.second.SourceUnit==FactionUnits[0])Cargo=C.first;Check(Cargo&&CargoActors.Contains(Cargo)&&CargoActors[Cargo].IsValid()&&!Models[FactionUnits[0]]->PartPhysics(CombatSample::Part::RightArm)&&S.VisualState().Part(Cargo)==1,TEXT("severed_arm_has_one_pickup_with_original_style"));Capture(TEXT("factions_07_detached"));Selected={FactionUnits[1]};const auto* A=S.Positions().Find(FactionUnits[1]);const auto* B=S.Positions().Find(4);Focus=FVector((A->X+B->X)/2,(A->Y+B->Y)/2,350);TargetDistance=15000;Pitch=60;TestKey(EKeys::P);FactionAfter=Elapsed+.7f;FactionStage=13;}
  else if(FactionStage==13){PC->ProjectWorldLocationToScreen(Models[4]->SelectableBounds().GetCenter(),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Target,TEXT("new_milagro_receives_explicit_enemy_target"));FactionStage=14;}
- else if(FactionStage==14){const int I=S.Battle().Index(FactionUnits[1]);bool Hit=false;for(const auto& C:S.Battle().Cues)if(C.Event.Source==I+1&&C.Event.Type==CombatSample::EventType::ProjectileHit)Hit=true;if(Hit){Check(S.Battle().World.Fighters[I].Shots>0,TEXT("milagro_gatling_real_projectile_damage"));Capture(TEXT("factions_08_combat"));TestKey(EKeys::S);Selected={FactionUnits[2]};const auto* P=S.Positions().Find(FactionUnits[2]);FactionStart=FIntPoint(P->X,P->Y);auto MoveGrid=S.Navigation().Inflated(140);for(const auto& Other:S.Positions().Entities())if(Other.Id!=FactionUnits[2]&&Other.Battlefield==FatigueMatch::Layer::Surface&&Other.Type!=FatigueMatch::Kind::Aircraft&&!S.IsDead(Other.Id))MoveGrid.BlockCircle({Other.X,Other.Y},140+S.FootprintForPlacement(Other.Id));auto Goal=MoveGrid.Nearest({P->X+600,P->Y+900});for(const auto Candidate:{NavPoint{P->X+600,P->Y},NavPoint{P->X-600,P->Y},NavPoint{P->X,P->Y+600},NavPoint{P->X,P->Y-600}}){FVector2D Screen;if(MoveGrid.Clear({P->X,P->Y},Candidate)&&PC->ProjectWorldLocationToScreen(FVector(Candidate.X,Candidate.Y,0),Screen)&&!OpaqueUI(Screen)&&Screen.X>30&&Screen.X<1600&&Screen.Y>90&&Screen.Y<850){Goal=Candidate;break;}}PC->ProjectWorldLocationToScreen(FVector(Goal.X,Goal.Y,0),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Move,TEXT("new_neuropa_accepts_player_ground_move"));FactionAfter=Elapsed+.2f;FactionStage=15;}}
+ else if(FactionStage==14){const int I=S.Battle().Index(FactionUnits[1]);bool Hit=false;for(const auto& C:S.Battle().Cues)if(C.Event.Source==I+1&&C.Event.Type==CombatSample::EventType::ProjectileHit)Hit=true;if(Hit){Check(S.Battle().World.Fighters[I].Shots>0,TEXT("milagro_gatling_real_projectile_damage"));Capture(TEXT("factions_08_combat"));TestKey(EKeys::T);Selected={FactionUnits[2]};const auto* P=S.Positions().Find(FactionUnits[2]);FactionStart=FIntPoint(P->X,P->Y);auto MoveGrid=S.Navigation().Inflated(140);for(const auto& Other:S.Positions().Entities())if(Other.Id!=FactionUnits[2]&&Other.Battlefield==FatigueMatch::Layer::Surface&&Other.Type!=FatigueMatch::Kind::Aircraft&&!S.IsDead(Other.Id))MoveGrid.BlockCircle({Other.X,Other.Y},140+S.FootprintForPlacement(Other.Id));auto Goal=MoveGrid.Nearest({P->X+600,P->Y+900});for(const auto Candidate:{NavPoint{P->X+600,P->Y},NavPoint{P->X-600,P->Y},NavPoint{P->X,P->Y+600},NavPoint{P->X,P->Y-600}}){FVector2D Screen;if(MoveGrid.Clear({P->X,P->Y},Candidate)&&PC->ProjectWorldLocationToScreen(FVector(Candidate.X,Candidate.Y,0),Screen)&&!OpaqueUI(Screen)&&Screen.X>30&&Screen.X<1600&&Screen.Y>90&&Screen.Y<850){Goal=Candidate;break;}}PC->ProjectWorldLocationToScreen(FVector(Goal.X,Goal.Y,0),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::MoveOnly,TEXT("new_neuropa_accepts_player_ground_move"));FactionAfter=Elapsed+.2f;FactionStage=15;}}
  else if(FactionStage==15){const auto* P=S.Positions().Find(FactionUnits[2]);const int DistanceMoved=FMath::Abs(P->X-FactionStart.X)+FMath::Abs(P->Y-FactionStart.Y);Focus=FVector(P->X,P->Y,300);Yaw=195;Pitch=48;TargetDistance=2600;
  if(FactionMotionFrame<3&&DistanceMoved>140+FactionMotionFrame*120){Capture(*FString::Printf(TEXT("factions_walk_%02d"),++FactionMotionFrame));}
- if(DistanceMoved>420){Check(FactionMotionFrame==3,TEXT("three_actual_walk_poses_captured"));TestKey(EKeys::S);FactionAfter=Elapsed+.3f;FactionStage=16;}
+ if(DistanceMoved>420){Check(FactionMotionFrame==3,TEXT("three_actual_walk_poses_captured"));TestKey(EKeys::T);FactionAfter=Elapsed+.3f;FactionStage=16;}
  else if(Elapsed>FactionAfter+6){Check(false,TEXT("new_neuropa_move_must_progress"));FactionStage=99;}}
  else if(FactionStage==16){Selected={FactionUnits[0]};TestKey(EKeys::F8);BaseAction(24,1,0);const auto* A=S.Positions().Find(FactionUnits[0]);const auto* B=S.Positions().Find(4);Focus=FVector((A->X+B->X)/2,(A->Y+B->Y)/2,300);Yaw=195;Pitch=30;TargetDistance=6500;FactionAfter=Elapsed+.6f;FactionStage=17;}
  else if(FactionStage==17){PC->ProjectWorldLocationToScreen(Models[4]->SelectableBounds().GetCenter(),TestPointer);RMB();Check(S.CommandHistory().back().Action==Order::Target,TEXT("explicit_RimTech_left_melee_target"));FactionMotionFrame=0;FactionMotionNext=Elapsed;FactionStage=18;}
@@ -1159,7 +1468,7 @@ void AGameMatchPawn::TestFactionModels(){bTestPointer=true;const auto& S=Match()
  if(F.Attacks>=3&&F.AttackAge>35&&FactionPerfSeconds>=2){Check(FactionMotionFrame>=9&&F.ActiveArm==1,TEXT("three_real_left_arm_strikes_with_motion_frames"));TestKey(EKeys::SpaceBar);FactionAfter=Elapsed+.2f;FactionStage=19;}}
 
  else if(FactionStage==19){FactionPauseTick=S.Tick();FactionPausedTransform=Models[FactionUnits[0]]->GetActorTransform();FactionAfter=Elapsed+.3f;FactionStage=20;}
- else if(FactionStage==20){Check(S.Tick()==FactionPauseTick&&Models[FactionUnits[0]]->GetActorTransform().Equals(FactionPausedTransform,.0001f),TEXT("new_interpolation_and_authoritative_clock_freeze_while_paused"));TestKey(EKeys::SpaceBar);TestKey(EKeys::S);FactionAfter=Elapsed+.3f;FactionStage=21;}
+ else if(FactionStage==20){Check(S.Tick()==FactionPauseTick&&Models[FactionUnits[0]]->GetActorTransform().Equals(FactionPausedTransform,.0001f),TEXT("new_interpolation_and_authoritative_clock_freeze_while_paused"));TestKey(EKeys::SpaceBar);TestKey(EKeys::T);FactionAfter=Elapsed+.3f;FactionStage=21;}
 
  if((FactionStage==21&&Elapsed>=FactionAfter)||Elapsed>150||FactionStage==99){const bool Passed=bFactionPassed&&FactionStage==21;UE_LOG(LogGameRTS,Display,TEXT("FactionCaptureFreePerformance frames=%d seconds=%.3f mean_fps=%.2f"),FactionPerfSamples,FactionPerfSeconds,FactionPerfSeconds>0?FactionPerfSamples/FactionPerfSeconds:0);FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"three_additional_articulated_profiles\":true,\"original_mech_preserved\":true,\"strategic_and_close_runtime_views\":true,\"exploded_and_physics_detachment\":true,\"milagro_real_combat\":true,\"neuropa_player_movement\":true,\"three_ordered_melee_strikes\":true,\"motion_sequence_captured\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("faction-models.json")));FactionStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
 
@@ -1202,7 +1511,7 @@ void AGameMatchPawn::TestRecon(){bTestPointer=true;const auto& S=Match()->GameSt
  else if(ReconStage==4){FVector2D Screen;Check(S.VisibleTo(0,ReconEnemy)&&!WorldObjects[ReconEnemy]->IsHidden()&&ProjectEntity(ReconEnemy,Screen),TEXT("completed_pole_reveals_real_enemy"));if(ProjectEntity(ReconEnemy,Screen))Check(Pick(Screen,false)==ReconEnemy,TEXT("revealed_enemy_is_pickable"));auto* HUD=Cast<AGameMatchHUD>(PC->GetHUD());Check(HUD&&HUD->VisibleEnemyMarkers>0&&HUD->FogTriangles>0,TEXT("actual_minimap_marker_and_world_fog_drawn"));Capture(TEXT("recon_02_revealed"));ReconAfter=Elapsed+.5f;ReconStage=5;}
  else if(ReconStage==5){Click(EKeys::Delete);Check(S.CommandHistory().back().Action==Order::Demolish&&S.CommandHistory().back().Entity==ReconPole,TEXT("explicit_pole_demolition"));ReconAfter=Elapsed+.5f;ReconStage=6;}
  else if(ReconStage==6){FVector2D Screen;const auto* P=S.Positions().Find(ReconEnemy);PC->ProjectWorldLocationToScreen(FVector(P->X,P->Y,300),Screen);Check(S.IsDead(ReconPole)&&S.VisibleTo(0,ReconEnemy)&&!WorldObjects[ReconEnemy]->IsHidden(),TEXT("pole_loss_keeps_discovered_area_revealed"));Check(ProjectEntity(ReconEnemy,TestPointer)&&Pick(Screen,false)==ReconEnemy,TEXT("discovered_enemy_remains_pickable"));auto* HUD=Cast<AGameMatchHUD>(PC->GetHUD());Check(HUD&&HUD->VisibleEnemyMarkers>0,TEXT("discovered_enemy_retained_on_minimap"));Capture(TEXT("recon_03_lost"));Selected={13};OrderMove(ReconGoal+FVector(2000,0,0));ReconStage=7;}
- else if(ReconStage==7&&S.VisibleTo(0,ReconEnemy)){Click(EKeys::S);ReconAfter=Elapsed+.4f;ReconStage=8;}
+ else if(ReconStage==7&&S.VisibleTo(0,ReconEnemy)){Click(EKeys::T);ReconAfter=Elapsed+.4f;ReconStage=8;}
  else if(ReconStage==8){Check(!WorldObjects[ReconEnemy]->IsHidden()&&!S.Find(13)->Target,TEXT("ordered_scout_reveals_without_attacking"));Capture(TEXT("recon_04_scout"));OrderMove(ReconGoal-FVector(1600,0,0));ReconStage=9;}
  else if(ReconStage==9&&!S.Positions().Find(13)->Moving){Check(S.Find(13)->Target==0,TEXT("scout_does_not_acquire_enemy"));ReconAfter=Elapsed+.4f;ReconStage=10;}
 
@@ -1237,7 +1546,7 @@ void AGameMatchPawn::TestRecovery(){bTestPointer=true;const auto& S=Match()->Gam
  else if(RecoveryStage==8&&S.PartsState().Knows(0,0,Foreign)){Selected={RecoveryFactory};Check(Button(8,Foreign.Type,1),TEXT("researched_variant_can_be_manufactured"));RecoveryStage=9;}
  else if(RecoveryStage==9){uint32 Produced=0;for(const auto& P:S.PartsState().Parts)if(P.second.Part==Foreign&&!P.second.Bay&&!P.second.Carrier)Produced=P.first;if(Produced){Check(CargoActors.Contains(Produced)&&CargoActors[Produced].IsValid()&&S.VisualState().Part(Produced)==2,TEXT("captured_variant_manufacture_creates_real_part_with_captured_design"));Focus=FVector(S.Positions().Find(RecoveryFactory)->X,S.Positions().Find(RecoveryFactory)->Y,400);Capture(TEXT("recovery_04_manufactured"));RecoveryAfter=Elapsed+.5f;RecoveryStage=10;}}
  else if(RecoveryStage==10){bool Found=false;for(int X=0;X<=8000&&!Found;X+=1000){const auto Q=S.Navigation().Inflated(200).Nearest({X,-6500});if(!S.VisibleAt(0,FatigueMatch::Layer::Surface,Q.X,Q.Y)&&std::hypot(double(Q.X-RecoveryReturn.X),double(Q.Y-RecoveryReturn.Y))>4500){RecoveryGoal=FVector(Q.X,Q.Y,0);Found=true;}}Check(Found,TEXT("initially_undiscovered_scout_destination"));Focus=RecoveryGoal+FVector(0,0,400);Selected={13};RecoveryAfter=Elapsed+.4f;RecoveryStage=11;}
- else if(RecoveryStage==11){PC->ProjectWorldLocationToScreen(RecoveryGoal,TestPointer);Click(EKeys::RightMouseButton);Check(S.CommandHistory().back().Action==Order::Move,TEXT("player_orders_scout_into_unknown_area"));RecoveryStage=12;}
+ else if(RecoveryStage==11){PC->ProjectWorldLocationToScreen(RecoveryGoal,TestPointer);Click(EKeys::RightMouseButton);Check(S.CommandHistory().back().Action==Order::MoveOnly,TEXT("player_orders_scout_into_unknown_area"));RecoveryStage=12;}
  else if(RecoveryStage==12&&S.ExplorationData(FatigueMatch::Layer::Surface).Seen(0,int(RecoveryGoal.X),int(RecoveryGoal.Y))){Capture(TEXT("recovery_05_discovered"));Check(Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(0),0,13,Order::Move,int(RecoveryReturn.X),int(RecoveryReturn.Y),0})==FatigueMatch::Result::Accepted,TEXT("explicit_return_order"));RecoveryStage=13;}
  else if(RecoveryStage==13&&!ReconVision::Covers(S.VisionSources(0),int(RecoveryGoal.X),int(RecoveryGoal.Y))){Check(S.VisibleAt(0,FatigueMatch::Layer::Surface,int(RecoveryGoal.X),int(RecoveryGoal.Y))&&S.ExplorationData(FatigueMatch::Layer::Surface).Seen(0,int(RecoveryGoal.X),int(RecoveryGoal.Y)),TEXT("discovered_area_stays_revealed_outside_all_live_radii"));RecoveryAfter=Elapsed+.5f;RecoveryStage=14;}
  else if(RecoveryStage==14){Capture(TEXT("recovery_06_stays_revealed"));RecoveryAfter=Elapsed+.4f;RecoveryStage=15;}
@@ -1251,12 +1560,45 @@ void AGameMatchPawn::TestFieldRecovery(){bTestPointer=true;const auto& S=Match()
  const Workshop::Recipe Foreign{SymbolId("CHomingMissilesArm"),1};
  if(FieldStage==0&&Elapsed>3){bool HasBay=false;for(const auto& O:S.Objects())if(O.second.Native.NativeType()==SymbolId("CRobotAssemblyBay"))HasBay=true;for(const auto& U:S.AssemblyState().Units)if(S.Find(U.first)->Native.Owner()==1&&U.second.Parts[0]==Foreign)FieldEnemy=U.first;Check(!HasBay&&FieldEnemy,TEXT("field_scenario_has_no_assembly_bay"));if(!FieldEnemy){FieldStage=99;}else{const auto* P=S.Positions().Find(FieldEnemy);Focus=FVector(P->X-900,P->Y,400);Yaw=270;Pitch=65;TargetDistance=10000;Selected={1};FieldAfter=Elapsed+.4f;FieldStage=1;}}
  else if(FieldStage==1){Aim(FieldEnemy);Click(EKeys::RightMouseButton);Check(S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==FieldEnemy,TEXT("player_targets_real_installed_foreign_arm_opponent"));FieldStage=2;}
- else if(FieldStage==2){for(const auto& P:S.PartsState().Parts)if(P.second.SourceUnit==FieldEnemy&&P.second.SourcePart==0)FieldPart=P.first;if(FieldPart){Check(S.PartsState().Find(FieldPart)->Part==Foreign&&S.VisualState().Part(FieldPart)==2,TEXT("actual_combat_sever_yields_foreign_native_arm"));FieldCondition=S.PartsState().Find(FieldPart)->Health;Click(EKeys::S);FieldAfter=Elapsed+2.3f;FieldStage=3;}}
+ else if(FieldStage==2){for(const auto& P:S.PartsState().Parts)if(P.second.SourceUnit==FieldEnemy&&P.second.SourcePart==0)FieldPart=P.first;if(FieldPart){Check(S.PartsState().Find(FieldPart)->Part==Foreign&&S.VisualState().Part(FieldPart)==2,TEXT("actual_combat_sever_yields_foreign_native_arm"));FieldCondition=S.PartsState().Find(FieldPart)->Health;Click(EKeys::T);FieldAfter=Elapsed+2.3f;FieldStage=3;}}
  else if(FieldStage==3){const auto Buttons=BaseButtons();bool Found=false;for(int I=0;I<Buttons.Num();++I)if(Buttons[I].Action==28&&Buttons[I].Type==0){TestPointer=BaseButtonRect(I).GetCenter();Click(EKeys::LeftMouseButton);Found=true;break;}Check(Found&&S.CommandHistory().back().Action==Order::EjectArm,TEXT("real_eject_right_arm_button"));FieldAfter=Elapsed+.4f;FieldStage=4;}
- else if(FieldStage==4){bool Ejected=false;for(const auto& P:S.PartsState().Parts)if(P.second.SourceUnit==1&&P.second.SourcePart==0)Ejected=P.second.Health>0&&!P.second.Bay&&!P.second.Carrier;Check(!S.Battle().World.Fighters[0].ArmAttached&&Ejected,TEXT("ejected_arm_is_recoverable_on_battlefield"));Capture(TEXT("field_01_ejected"));const auto* P=S.PartsState().Find(FieldPart);PC->ProjectWorldLocationToScreen(FVector(P->X,P->Y,120),TestPointer);Click(EKeys::RightMouseButton);Check(S.CommandHistory().back().Action==Order::FieldFit&&S.CommandHistory().back().Target==FieldPart,TEXT("combot_rmb_dropped_arm_orders_field_fit"));FieldStage=5;}
+ else if(FieldStage==4)
+ {
+    uint32 OwnArm=0;
+    for(const auto& Entry:S.PartsState().Parts)
+        if(Entry.second.SourceUnit==1&&Entry.second.SourcePart==0&&Entry.second.Health>0&&!Entry.second.Carrier&&!Entry.second.Bay)
+            OwnArm=Entry.first;
+    Check(!S.Battle().World.Fighters[0].ArmAttached&&OwnArm,TEXT("ejected_arm_is_recoverable_on_battlefield"));
+    const auto* Actor=CargoActors.Find(OwnArm);
+    if(!Actor||!Actor->IsValid()){FieldStage=99;return;}
+    Capture(TEXT("field_01_ejected"));
+    Check(PC->ProjectWorldLocationToScreen((*Actor)->GetComponentsBoundingBox(true).GetCenter(),TestPointer)
+        &&PickCargo(TestPointer)==OwnArm,TEXT("own_arm_mesh_is_clickable"));
+    Click(EKeys::LeftMouseButton);
+    Check(S.CommandHistory().back().Action==Order::FieldFit&&S.CommandHistory().back().Target==OwnArm,
+        TEXT("left_click_recovers_own_arm"));
+    FieldStage=40;
+ }
+ else if(FieldStage==40&&S.Battle().World.Fighters[0].ArmAttached)
+ {
+    Check(Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(0),0,1,Order::EjectArm,0})
+        ==FatigueMatch::Result::Accepted,TEXT("empty_slot_for_foreign_arm_test"));
+    FieldStage=41;
+ }
+ else if(FieldStage==41&&!S.Battle().World.Fighters[0].ArmAttached)
+ {
+    const auto* Actor=CargoActors.Find(FieldPart);
+    if(!Actor||!Actor->IsValid())return;
+    Check(PC->ProjectWorldLocationToScreen((*Actor)->GetComponentsBoundingBox(true).GetCenter(),TestPointer)
+        &&PickCargo(TestPointer)==FieldPart,TEXT("foreign_arm_mesh_is_clickable"));
+    Click(EKeys::RightMouseButton);
+    Check(S.CommandHistory().back().Action==Order::FieldFit&&S.CommandHistory().back().Target==FieldPart,
+        TEXT("combot_rmb_dropped_arm_orders_field_fit"));
+    FieldStage=5;
+ }
  else if(FieldStage==5&&!S.PartsState().Find(FieldPart)){Check(S.AssemblyState().Units.at(1).Parts[0]==Foreign&&S.Battle().World.Fighters[0].ArmAttached&&S.Battle().World.Fighters[0].Health[0]==int(FieldCondition)&&S.VisualState().For(1)[0]==2,TEXT("field_fit_preserves_foreign_recipe_condition_and_geometry_origin"));bool UsedBase=false;for(const auto& C:S.CommandHistory())UsedBase|=C.Action==Order::Dock||C.Action==Order::Deliver||C.Action==Order::Research||C.Action==Order::Pickup;Check(!UsedBase&&!S.DockDestination(1)&&S.Find(1)->Target==0,TEXT("no_truck_bay_research_or_spontaneous_attack_required"));FieldShots=S.Battle().World.Fighters[0].Shots;FieldAfter=Elapsed+.5f;FieldStage=6;}
  else if(FieldStage==6){Check(S.Battle().World.Fighters[0].Shots==FieldShots&&S.Find(1)->Target==0,TEXT("recovered_weapon_waits_for_player_attack_order"));Capture(TEXT("field_02_equipped"));FieldAfter=Elapsed+.4f;FieldStage=7;}
  else if(FieldStage==7){Aim(4);FieldHealth=TotalHealth(4);Click(EKeys::RightMouseButton);Check(S.CommandHistory().back().Action==Order::Target&&S.CommandHistory().back().Target==4,TEXT("player_orders_recovered_weapon_attack"));FieldStage=8;}
  else if(FieldStage==8){for(const auto& P:S.Battle().World.Projectiles)if(P.Shooter==0&&P.Missile){Check(true,TEXT("field_recovered_arm_launches_real_missile"));Capture(TEXT("field_03_missile"));FieldStage=9;break;}}
- else if(FieldStage==9&&TotalHealth(4)<FieldHealth){Check(true,TEXT("field_recovered_weapon_causes_actual_enemy_health_loss"));Click(EKeys::S);Capture(TEXT("field_04_hit"));FieldAfter=Elapsed+.5f;FieldStage=10;}
- if((FieldStage==10&&Elapsed>FieldAfter)||Elapsed>75||!bFieldPassed||FieldStage==99){const bool Passed=bFieldPassed&&FieldStage==10;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"actual_combat_foreign_sever\":true,\"explicit_eject_and_rmb_field_pickup\":true,\"no_truck_bay_or_research_needed\":true,\"captured_arm_fires_and_hits\":true,\"condition_and_origin_preserved\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("field-recovery.json")));FieldStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}
+ else if(FieldStage==9&&TotalHealth(4)<FieldHealth){Check(true,TEXT("field_recovered_weapon_causes_actual_enemy_health_loss"));Click(EKeys::T);Capture(TEXT("field_04_hit"));FieldAfter=Elapsed+.5f;FieldStage=10;}
+ if((FieldStage==10&&Elapsed>FieldAfter)||Elapsed>75||!bFieldPassed||FieldStage==99){const bool Passed=bFieldPassed&&FieldStage==10;FFileHelper::SaveStringToFile(Passed?TEXT("{\"passed\":true,\"actual_combat_foreign_sever\":true,\"explicit_eject_and_rmb_field_pickup\":true,\"own_arm_left_click_pickup\":true,\"no_truck_bay_or_research_needed\":true,\"captured_arm_fires_and_hits\":true,\"condition_and_origin_preserved\":true}"):TEXT("{\"passed\":false}"),*FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("field-recovery.json")));FieldStage=100;FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}}

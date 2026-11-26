@@ -20,6 +20,7 @@ public:
     void Publish(const FatigueGame::MatchSession& Game,bool Force=false);
     FatigueMatch::Result Submit(const FatigueGame::MatchCommand& C);
     bool IsClient() const {return bClient;}
+    bool GuestReceivedStart() const {for(const auto& peer:Peers)if(!peer.Dead&&peer.AckPublication)return true;return false;}
     bool Ready() const {return bReady;}
     bool Failed() const {return bFailed;}
     uint8 Player() const {return LocalPlayer;}

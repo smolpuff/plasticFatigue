@@ -15,8 +15,13 @@
       "name": "Point Defense",
       "role": "Interception",
       "role_evidence": "DOCUMENTED_MANUAL",
-      "status": "NOT_IMPLEMENTED",
-      "actual_current_functions": [],
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "actual_current_functions": [
+        "native-cost construction and initial three single-use protectors",
+        "Explicit replacement-disc queue/cancellation using native cost/time; maximum six; no automatic replacement",
+        "Enemy same-layer rail-recon interception in a provisional hemisphere; saved stock/queues/progress/interceptions",
+        "enemy aircraft boundary and transfer-entry denial while retaining player destinations; common rail-shell interception"
+      ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
         {
@@ -45,7 +50,12 @@
         }
       ],
       "native_behavior_comparison": "NOT_RUN",
-      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "implementation_limits": [
+        "Aircraft altitude/boundary retry/escape/transfer policy, non-consuming air denial, interception radius/layer transition and hostility by owner INFERRED",
+        "Protector entity targeting, exact aircraft collision/hit response and original-runtime comparison not implemented",
+        "Focused C++ and rendered Unreal acceptance PASS; provisional engine geometry only; original runtime comparison NOT_RUN"
+      ]
     },
     {
       "native_class": "CMobileWall",
@@ -59,8 +69,16 @@
       "name": "Mobile Wall",
       "role": "Wall",
       "role_evidence": "DOCUMENTED_MANUAL",
-      "status": "NOT_IMPLEMENTED",
-      "actual_current_functions": [],
+      "status": "PARTIAL",
+      "actual_current_functions": [
+        "Explicit Hover Truck construction using native cost/workforce/HP/build time",
+        "Owner-validated Move/Stop; slow movement without rotating the column",
+        "Stationary native protection; reduced protection while moving",
+        "Derived stationary same-owner same-layer connection sections",
+        "Connection and column blocking in unit routing and combat line of sight",
+        "Existing state save/load and real HUD build/placement/movement controls",
+        "Tested remake: selected-column gun/laser/anti-air turret installation, explicit attacks and saved mounts/projectiles"
+      ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
         {
@@ -85,11 +103,16 @@
           "function": "Gun, anti-air missile and laser turret upgrades with legal target categories",
           "status": "UNVERIFIED",
           "evidence": "DOCUMENTED_MANUAL",
-          "pdf_page": 24
+          "pdf_page": 25
         }
       ],
       "native_behavior_comparison": "NOT_RUN",
-      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "implementation_limits": [
+        "Movement speed, connection spacing/alignment/thickness and moving shield policy are INFERRED",
+        "Turret source awaits requested compilation/runtime qualification; gates, native unlock prerequisites and original-runtime comparison remain incomplete",
+        "Column/section art uses provisional engine geometry; art work deferred"
+      ]
     },
     {
       "native_class": "CRobotPartFactory",
@@ -145,8 +168,13 @@
       "name": "Rail Gun",
       "role": "Artillery",
       "role_evidence": "DOCUMENTED_MANUAL",
-      "status": "NOT_IMPLEMENTED",
-      "actual_current_functions": [],
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "actual_current_functions": [
+        "native-cost platform construction on surface/orbit; selected recon-turret installation/cancellation",
+        "Explicit area-click recon salvos with minimum range/cooldown, deterministic scatter, paid poles, landing/obstacle/restricted-terrain handling",
+        "Same-layer enemy PDS interception, persistent discovery through landed poles, saved in-progress/in-flight state",
+        "native-cost common orbital/tectonic turret installation; explicit target-layer controls, flight/interception and area damage"
+      ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
         {
@@ -175,7 +203,12 @@
         }
       ],
       "native_behavior_comparison": "NOT_RUN",
-      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability"
+      "availability": "UNKNOWN: registrations and decoded faction slots do not prove legal player build availability",
+      "implementation_limits": [
+        "Native unlock tree and faction-slot identity mapping unresolved: EMP, neutron and phase-charge turrets remain gated/unimplemented",
+        "Cross-layer orbital/tectonic trajectory, 1000cm blast geometry, fixed damage/friendly fire/torso hit policy and native payload binding INFERRED",
+        "Focused C++ and rendered Unreal acceptance PASS; exact native behavior/performance unverified"
+      ]
     },
     {
       "native_class": "CMatterConverter",
@@ -378,8 +411,8 @@
       "status": "PARTIAL",
       "actual_current_functions": [
         "Player construction",
-        "Explicit Hover Jet queue, per-type cancellation and rally",
-        "Explicit paid return-to-hangar repair; aircraft combat and landing choreography incomplete"
+        "Explicit Hover Jet/Hover Bomber queue, per-type cancellation and rally",
+        "Explicit paid return-to-hangar repair; aircraft combat added in uncompiled source; exact landing choreography incomplete"
       ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
@@ -565,7 +598,8 @@
       "actual_current_functions": [
         "Player construction",
         "Explicit Hover Truck and Drill Truck queues",
-        "Per-type ten-item limits, cancellation, resource/staff/exit stalls and rally"
+        "Per-type ten-item limits, cancellation, resource/staff/exit stalls and rally",
+        "explicit Missile Jeep/Mobile Artillery production, rally and conventional combat"
       ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
@@ -658,20 +692,20 @@
         "Explicit Hover Truck placement/construction with native parameters",
         "Current owner/layer vision coverage; completion/loss reflected in rendering, picking and minimap",
         "Unarmed; cannot receive an attack target",
-        "Rail-salvo deployment NOT_IMPLEMENTED; original radii/prerequisites/algorithms UNVERIFIED",
+        "Rail-salvo deployment implemented and tested in remake; original radii/prerequisites/algorithms UNVERIFIED",
         "Director override: discovery now remains revealed after pole loss; source radius discovers new cells. Native original returning-fog parity intentionally differs."
       ],
       "completeness": "UNVERIFIED: status is never inferred from placement or registry presence",
       "required_functions": [
         {
           "function": "Hover Truck placement and rail-salvo deployment",
-          "status": "PARTIAL: truck placement integrated; rail salvo NOT_IMPLEMENTED",
+          "status": "IMPLEMENTED_REMAKE_TESTED: truck placement and rail salvo; original parity UNVERIFIED",
           "evidence": "DOCUMENTED_MANUAL",
           "pdf_page": 24
         },
         {
           "function": "Persistent reconnaissance removes fog in coverage",
-          "status": "PARTIAL: current coverage integrated; original numeric/runtime parity UNVERIFIED",
+          "status": "IMPLEMENTED_REMAKE_TESTED: permanent owner/layer exploration; original numeric/runtime parity UNVERIFIED",
           "evidence": "DOCUMENTED_MANUAL",
           "pdf_page": 24
         },
@@ -1034,8 +1068,18 @@
         "key": 2679222360,
         "initializer_va": 4666160
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "actual_current_functions": [
+        "Explicit completed-wall turret installation/cancellation with native costs, build times and crew reservations",
+        "Explicit ground-only gun/laser and aircraft-only missile target commands; Stop cancels firing",
+        "Mounted presentation, projectile blocking/damage, defensive response and versioned save/network state"
+      ],
+      "validation": "PASS: focused turret/LAN C++ tests and Tools/test-wall-turret-runtime.ps1; see Evidence/Tests/wall-turrets-runtime.json",
+      "limitations": [
+        "Payload WTBullet/WTLaser/WTMissile bindings, ranges, reload/travel, stationary firing, mount crew lifecycle and cancellation policy INFERRED",
+        "Tech unlocks, original-runtime comparison and final art incomplete"
+      ]
     },
     {
       "native_class": "CEMPTurret",
@@ -1056,8 +1100,10 @@
         "key": 3761095903,
         "initializer_va": 4685536
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "validation": "PASS: Tools/test-rail-recon.ps1 and Tools/test-rail-recon-runtime.ps1; see Evidence/Tests/rail-recon-runtime.json",
+      "limitations": "Partial mount/protector state; native entity lifecycle, exact behavior and original-runtime parity unverified"
     },
     {
       "native_class": "COrbitalBombTurret",
@@ -1067,8 +1113,10 @@
         "key": 2435458077,
         "initializer_va": 4759504
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "validation": "PASS: Tools/test-rail-payload.ps1 and Tools/test-rail-payload-runtime.ps1; see Evidence/Tests/rail-payload-runtime.json",
+      "limitations": "Native resource scalars/manual roles used; payload binding, trajectory, reload, blast/crew behavior and original comparison unverified"
     },
     {
       "native_class": "CMobileWallGate",
@@ -1100,8 +1148,10 @@
         "key": 2409761956,
         "initializer_va": 4759216
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "validation": "PASS: Tools/test-rail-recon.ps1 and Tools/test-rail-recon-runtime.ps1; see Evidence/Tests/rail-recon-runtime.json",
+      "limitations": "Partial mount/protector state; native entity lifecycle, exact behavior and original-runtime parity unverified"
     },
     {
       "native_class": "CMobileWallTruck",
@@ -1122,8 +1172,18 @@
         "key": 3443693784,
         "initializer_va": 4666064
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "actual_current_functions": [
+        "Explicit completed-wall turret installation/cancellation with native costs, build times and crew reservations",
+        "Explicit ground-only gun/laser and aircraft-only missile target commands; Stop cancels firing",
+        "Mounted presentation, projectile blocking/damage, defensive response and versioned save/network state"
+      ],
+      "validation": "PASS: focused turret/LAN C++ tests and Tools/test-wall-turret-runtime.ps1; see Evidence/Tests/wall-turrets-runtime.json",
+      "limitations": [
+        "Payload WTBullet/WTLaser/WTMissile bindings, ranges, reload/travel, stationary firing, mount crew lifecycle and cancellation policy INFERRED",
+        "Tech unlocks, original-runtime comparison and final art incomplete"
+      ]
     },
     {
       "native_class": "CNeutronBombTurret",
@@ -1144,8 +1204,10 @@
         "key": 61553959,
         "initializer_va": 4759312
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "validation": "PASS: Tools/test-rail-payload.ps1 and Tools/test-rail-payload-runtime.ps1; see Evidence/Tests/rail-payload-runtime.json",
+      "limitations": "Native resource scalars/manual roles used; payload binding, trajectory, reload, blast/crew behavior and original comparison unverified"
     },
     {
       "native_class": "CMobileWallMissileLauncher",
@@ -1155,8 +1217,18 @@
         "key": 2503470680,
         "initializer_va": 4666256
       },
-      "status": "NOT_IMPLEMENTED",
-      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered"
+      "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+      "selection_basis": "Building-linked class names plus manual roles; dependency graph not exhaustively recovered",
+      "actual_current_functions": [
+        "Explicit completed-wall turret installation/cancellation with native costs, build times and crew reservations",
+        "Explicit ground-only gun/laser and aircraft-only missile target commands; Stop cancels firing",
+        "Mounted presentation, projectile blocking/damage, defensive response and versioned save/network state"
+      ],
+      "validation": "PASS: focused turret/LAN C++ tests and Tools/test-wall-turret-runtime.ps1; see Evidence/Tests/wall-turrets-runtime.json",
+      "limitations": [
+        "Payload WTBullet/WTLaser/WTMissile bindings, ranges, reload/travel, stationary firing, mount crew lifecycle and cancellation policy INFERRED",
+        "Tech unlocks, original-runtime comparison and final art incomplete"
+      ]
     }
   ],
   "linked_component_coverage": "PARTIAL: native constructor/resource dependencies still need guest-side recovery"

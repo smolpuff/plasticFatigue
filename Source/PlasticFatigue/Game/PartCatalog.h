@@ -62,7 +62,37 @@ class PartCatalog {public:
  static constexpr size_t Count(){return 51;}
  static const PartDefinition* Find(uint32_t Type){for(size_t I=0;I<Count();++I)if(Begin()[I].Type==Type)return Begin()+I;return nullptr;}
  static bool Basic(uint32_t Type){return Type==SymbolId("CBasicHandArm")||Type==SymbolId("CBasicLegs")||Type==SymbolId("CBasicTorso");}
- static bool Starter(uint32_t Type){return Basic(Type)||Type==SymbolId("CReconTorso")||Type==SymbolId("CReconLegs")||Type==SymbolId("CEnergyBlasterArm")||Type==SymbolId("CHomingMissilesArm")||Type==SymbolId("CGattlingGunArm");} // INFERRED development unlocks, not original tech tree
+ // Manual Appendix B, PDF36–40. Slots follow the remake's faction setup.
+ struct Arm {uint32_t Type;const char* Label;uint8_t Faction;};
+ static const Arm* ManualArm(uint32_t Type){
+  static const Arm Arms[]={
+     {SymbolId("CArmorFistArm"),"Armor Fist",0},{SymbolId("CEnergyBlasterArm"),"Energy Blaster",0},
+     {SymbolId("CEnergyShieldArm"),"Energy Shield",0},{SymbolId("CKatanaSwordArm"),"Katana Sword",0},
+     {SymbolId("CLaserSwordArm"),"Laser Sword",0},{SymbolId("CLongMissileArm"),"Long Missile",0},
+     {SymbolId("CAxeArm"),"Axe",1},{SymbolId("CCarpetBombArm"),"Carpet Bomb",1},
+     {SymbolId("CGattlingGunArm"),"Gatling Gun",1},{SymbolId("CHammerHandArm"),"Hammer Hand",1},{SymbolId("CBladeFistArm"),"Blade Fist",1},
+     {SymbolId("CHomingMissilesArm"),"Homing Missiles",2},{SymbolId("CPlasmaCannonArm"),"Plasma Cannon",2},
+     {SymbolId("CSniperLaserArm"),"Sniper Laser",2},{SymbolId("CRotaryBladeArm"),"Electro Blade",2},
+     {SymbolId("CElectroGripArm"),"Electro Grip",2},{SymbolId("CPowerFistArm"),"Power Fist",2},{SymbolId("CShieldArm"),"K-Shield",2}
+ };
+     for(const auto& A:Arms)if(Type==A.Type)return &A;
+     return nullptr;
+ }
+ static uint32_t StartingRangedArm(uint8_t Slot){
+     return SymbolId(Slot==0?"CEnergyBlasterArm":Slot==1?"CGattlingGunArm":"CHomingMissilesArm");
+ }
+ static const char* DisplayName(uint32_t Type,uint8_t /*Slot*/){
+     if(Type==SymbolId("CBasicHandArm"))return "Basic Arm";
+     if(const auto* A=ManualArm(Type))return A->Label;
+     const auto* Part=Find(Type);return Part?Part->Name:"Unknown part";
+ }
+ static bool Starter(uint32_t Type,uint8_t Slot){
+     if(Slot>=3)return false;
+     if(const auto* A=ManualArm(Type))return Slot==A->Faction;
+     return Basic(Type)||Type==SymbolId("CReconTorso")||Type==SymbolId("CReconLegs");
+ }
+ // Callers asking about a particular faction must supply its slot.
+ static bool Starter(uint32_t Type){return Starter(Type,0)||Starter(Type,1)||Starter(Type,2);}
  static bool Valid(uint32_t Type,uint8_t Slot){const auto* P=EntityTypeCatalog::Parameters(Type,Slot);return Find(Type)&&P&&P->MaximumHealth>0&&P->BaseCost>=0&&P->BaseBuildTime>0;}
 };
 }

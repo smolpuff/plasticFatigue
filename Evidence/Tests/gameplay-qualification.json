@@ -1,0 +1,145 @@
+{
+  "status": "REMAKE_CHECKS_PASS_ORIGINAL_PARITY_UNVERIFIED",
+  "recorded_utc": "2026-11-16T04:05:18.5738919Z",
+  "editor_module_sha256": "e7b0cf6f63427564b30b5f0757e693551e0208a5e955ee68b0e4e5bde92555f2",
+  "network_build_sha256": "373d8e3e4c4fab9be76f40ecb4e72ceb9a06791d3c4fc79d07560f6f32bd971a",
+  "editor_build_log": "Evidence/Logs/game-editor-build.log",
+  "cpp_suite_count": 15,
+  "cpp": [
+    {
+      "log_sha256": "c7d5c0b81e4023443f1ede774c2526e1a9029cbd6d3bbef32e0b7e74e76251b1",
+      "name": "unit_combat",
+      "passed": true,
+      "log": "Evidence/Tests/unit_combat.log"
+    },
+    {
+      "log_sha256": "435aca4bc5febc47732db8046f65920ff4a79d33d463d4a239f3125a3fdf45b6",
+      "name": "passive_parts",
+      "passed": true,
+      "log": "Evidence/Tests/passive_parts.log"
+    },
+    {
+      "log_sha256": "ef2ba14193edcd65ddf62b3790cb4fbcf53221d7ad03273797c392569b80929b",
+      "name": "part-weapons",
+      "passed": true,
+      "log": "Evidence/Tests/part-weapons.log"
+    },
+    {
+      "log_sha256": "2d6eae0dfece5c008507704ae7d19ee6840e9740ed03923e2c7688fcb19fb662",
+      "name": "wall_turret",
+      "passed": true,
+      "log": "Evidence/Tests/wall_turret.log"
+    },
+    {
+      "log_sha256": "278b02698ffc56548b819fac1a63a498ae11db5c2295324d05a5474a5395668a",
+      "name": "rail_recon",
+      "passed": true,
+      "log": "Evidence/Tests/rail_recon.log"
+    },
+    {
+      "log_sha256": "07941a86a40990439db9640fb053eccebf6f54dbfdf2151fce981db0ed48b8d0",
+      "name": "rail_payload",
+      "passed": true,
+      "log": "Evidence/Tests/rail_payload.log"
+    },
+    {
+      "log_sha256": "5b13246c6c1988ec3169df57a3a4136ef9d04e20a83389d68087e3d46f922283",
+      "name": "return_fire",
+      "passed": true,
+      "log": "Evidence/Tests/return_fire.log"
+    },
+    {
+      "log_sha256": "bab07ee011b4bba0161bfbff01df17bd3f8d1190410ba788c5bb108ffa05cd02",
+      "name": "mobile_wall",
+      "passed": true,
+      "log": "Evidence/Tests/mobile_wall.log"
+    },
+    {
+      "log_sha256": "e49b29ec6b3079e10006441bafeb9d4d6a44a476bb9d985db538481b19e18776",
+      "name": "lan_gameplay",
+      "passed": true,
+      "log": "Evidence/Tests/lan_gameplay.log"
+    },
+    {
+      "log_sha256": "2b098b0d247b5d218629fcf030529195234b91b0e84ad8b7681e752d88173044",
+      "name": "base-systems",
+      "passed": true,
+      "log": "Evidence/Tests/base-systems.log"
+    },
+    {
+      "log_sha256": "475d4d0d991c9b2ef3b60e3aae0934dc2d0f74d05ea6032b503ec33d59cec0a5",
+      "name": "recovery",
+      "passed": true,
+      "log": "Evidence/Tests/recovery.log"
+    },
+    {
+      "log_sha256": "fea70d3d0400bdd26e3fa2cb0eb85234c1be638d07d8d04ded807b9075282e75",
+      "name": "field_recovery",
+      "passed": true,
+      "log": "Evidence/Tests/field_recovery.log"
+    },
+    {
+      "log_sha256": "1643eb5468b1a1dabc648994152f469c3fc9b5d8f8e1fc3d8264153b1c427769",
+      "name": "recon",
+      "passed": true,
+      "log": "Evidence/Tests/recon.log"
+    },
+    {
+      "log_sha256": "fe32ff8be17b1897b7a1bbb8e9cd419b182a1276ebfa8b6347d75de48d9d3ab5",
+      "name": "layer-world",
+      "passed": true,
+      "log": "Evidence/Tests/layer-world.log"
+    },
+    {
+      "log_sha256": "32d2e746124dab1aa25f634962e1a7d66f178b50be1e08faa84bbd665d903697",
+      "name": "assembly",
+      "passed": true,
+      "log": "Evidence/Tests/assembly.log"
+    }
+  ],
+  "rendered_runtime_suite_count": 6,
+  "runtime": [
+    {
+      "report": "Evidence/Tests/gameplay-functions-runtime.json",
+      "artifacts": "Evidence/Runs/gameplay-functions-20261116T040129505",
+      "name": "gameplay-functions",
+      "passed": true
+    },
+    {
+      "report": "Evidence/Tests/wall-turrets-runtime.json",
+      "artifacts": "Evidence/Runs/wall-turrets-20261116T040206903",
+      "name": "wall-turrets",
+      "passed": true
+    },
+    {
+      "report": "Evidence/Tests/rail-recon-runtime.json",
+      "artifacts": "Evidence/Runs/rail-recon-20261116T040235035",
+      "name": "rail-recon",
+      "passed": true
+    },
+    {
+      "report": "Evidence/Tests/rail-payload-runtime.json",
+      "artifacts": "Evidence/Runs/rail-payload-20261116T040306712",
+      "name": "rail-payload",
+      "passed": true
+    },
+    {
+      "report": "Evidence/Tests/unit-combat-runtime.json",
+      "artifacts": "Evidence/Runs/unit-combat-20261116T040346287",
+      "name": "unit-combat",
+      "passed": true
+    },
+    {
+      "report": "Evidence/Tests/components-runtime.json",
+      "artifacts": "Evidence/Runs/components-20261116T040416883",
+      "name": "components",
+      "passed": true
+    }
+  ],
+  "packaged_demo_updated": false,
+  "existing_user_editor_controlled": false,
+  "original_runtime_comparison": false,
+  "fresh_multi_client_or_EOS_test": false,
+  "visual_gate": "FINAL_APPROVAL_UNVERIFIED; functional provisional meshes; 30FPS capped acceptance is not a benchmark",
+  "vm": "DEFERRED; no VM access"
+}

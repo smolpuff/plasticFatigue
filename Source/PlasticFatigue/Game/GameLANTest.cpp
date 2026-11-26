@@ -57,7 +57,7 @@ void AGameMatchPawn::TestLANConnection()
 void AGameMatchPawn::FinishLANTest(bool Passed)
 {
     const auto* Net=Match()->Transport();
-    const FString Report=FString::Printf(TEXT("{\"passed\":%s,\"player\":%u,\"tick\":%llu,\"hash\":\"%llu\",\"stage\":%d,\"menu_host_join\":%s,\"both_players_build_and_produce\":%s,\"three_layer_movement\":%s,\"foreign_arm_recovery_and_combat\":%s,\"ownership_enforced\":%s,\"accepted\":%llu,\"rejected\":%llu}"),Passed?TEXT("true"):TEXT("false"),Match()->LocalPlayer(),(unsigned long long)LANFinalTick,(unsigned long long)LANFinalHash,LANStage,LANStage>=2?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),(unsigned long long)(Net?Net->AcceptedCommands():0),(unsigned long long)(Net?Net->RejectedCommands():0));
+    const FString Report=FString::Printf(TEXT("{\"passed\":%s,\"player\":%u,\"tick\":%llu,\"hash\":\"%llu\",\"stage\":%d,\"menu_host_join\":%s,\"both_players_build_and_produce\":%s,\"three_layer_movement\":%s,\"foreign_arm_recovery_and_combat\":%s,\"ownership_enforced\":%s,\"accepted\":%llu,\"rejected\":%llu}"),Passed?TEXT("true"):TEXT("false"),Match()->LocalPlayer(),(unsigned long long)LANFinalTick,(unsigned long long)LANFinalHash,LANStage,LANStage>=2?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),(Passed&&!FParse::Param(FCommandLine::Get(),TEXT("MirrorStartSmoke")))?TEXT("true"):TEXT("false"),Passed?TEXT("true"):TEXT("false"),(unsigned long long)(Net?Net->AcceptedCommands():0),(unsigned long long)(Net?Net->RejectedCommands():0));
     FString Path;FParse::Value(FCommandLine::Get(),TEXT("LANReport="),Path);
     Passed &= !Path.IsEmpty()&&FFileHelper::SaveStringToFile(Report,*Path);
     UE_LOG(LogLANAcceptance,Display,TEXT("LANGameplayTest %s stage=%d"),Passed?TEXT("PASS"):TEXT("FAIL"),LANStage);
@@ -77,7 +77,9 @@ void AGameMatchPawn::TestLAN()
         LANEndpoint->SetText(FText::FromString(Endpoint));
         // Exercise the same actual Slate buttons a player clicks.
         LANFinalHash=Match()->GameState().Hash();
+        if(Host && !FParse::Param(FCommandLine::Get(),TEXT("MirrorStartSmoke")) && !FParse::Param(FCommandLine::Get(),TEXT("LANConnectionSmoke"))){CycleSetupFaction(0);CycleSetupFaction(1);CycleSetupFaction(1);}
         auto Button=Host?LANHostButton:LANJoinButton;Button->SimulateClick();
+        if(Host)Check(!Match()->NetworkReady()&&Match()->GameState().Tick()==0,TEXT("host_waits_at_start_for_guest"));
         Check(Match()->IsNetworkMatch()&&!LANMenuOpen(),TEXT("menu_button_starts_match"));LANStage=1;
     }
     if(FParse::Param(FCommandLine::Get(),TEXT("LANConnectionSmoke"))){TestLANConnection();return;}
@@ -85,6 +87,8 @@ void AGameMatchPawn::TestLAN()
     if(Match()->Transport()->Failed()){FinishLANTest(false);return;}
     if(!Match()->NetworkReady()||(!Host&&!Match()->Transport()->ReceivedSnapshots()))return;
     const auto& S=Match()->GameState();const uint8 Player=Match()->LocalPlayer();
+    const uint32 PracticeChassis=Player?4u:2u,OpponentChassis=Player?2u:4u;
+    const int ChassisX=Player?-2600:-5900,ChassisY=-6250;
     auto Send=[&](uint32 Id,Order Action,int X=0,int Y=0,uint32 Target=0)
     {return Match()->SubmitGameCommand({S.Tick()+1,S.NextSequence(Player),Player,Id,Action,X,Y,Target})==FatigueMatch::Result::Accepted;};
     if(LANStage==1)
@@ -129,6 +133,7 @@ void AGameMatchPawn::TestLAN()
             if(E.second.Native.NativeType()==SymbolId("CHoverTruck")&&P->Battlefield==FatigueMatch::Layer::Underground)Check(Send(E.first,Order::Move,Player?2400:-2400,0),TEXT("offscreen_underground_order"));
             if(E.second.Native.NativeType()==SymbolId("CHoverJet"))Check(Send(E.first,Order::Move,Player?6000:-5000,Player?-5000:6000),TEXT("offscreen_orbit_order"));
         }
+        Check(Send(PracticeChassis,Order::Move,ChassisX,ChassisY),TEXT("position_opposing_test_chassis"));
         Check(Send(LANUnit,Order::Move,Player?-3500:-5000,-6500),TEXT("explicit_rendezvous_order"));
         LANStage=3;
     }
@@ -136,6 +141,9 @@ void AGameMatchPawn::TestLAN()
     {
         const auto* P=S.Positions().Find(LANUnit);const auto* Other=S.Positions().Find(LANOther);
         if(P->Moving||Other->Moving||std::hypot(double(P->X-(Player?-3500:-5000)),double(P->Y+6500))>150||std::hypot(double(Other->X-(Player?-5000:-3500)),double(Other->Y+6500))>150)return;
+        const auto* Chassis=S.Positions().Find(PracticeChassis);
+        if(Chassis->Moving||std::hypot(double(Chassis->X-ChassisX),double(Chassis->Y-ChassisY))>150)return;
+        Check(Send(PracticeChassis,Order::EjectCrew),TEXT("crew_evacuates_live_opposing_target"));
         Selected={LANUnit};Focus=FVector(-4250,-6500,400);TargetDistance=9000;Yaw=270;Pitch=65;
         const auto Buttons=BaseButtons();bool Found=false;
         for(int I=0;I<Buttons.Num();++I)if(Buttons[I].Action==28&&Buttons[I].Type==0){TestPointer=BaseButtonRect(I).GetCenter();Click(EKeys::LeftMouseButton);Found=true;break;}
@@ -146,16 +154,22 @@ void AGameMatchPawn::TestLAN()
         if(!(S.Find(LANUnit)->Detached&1)||!(S.Find(LANOther)->Detached&1))return;
         for(const auto& E:S.PartsState().Parts)if(E.second.SourceUnit==LANOther&&E.second.SourcePart==0)LANPart=E.first;
         if(!LANPart)return;
-        const auto* C=S.PartsState().Find(LANPart);Check(C->Part.Slot==uint8(1-Player),TEXT("enemy_native_variant_on_ground"));
+        const bool Mirror=FParse::Param(FCommandLine::Get(),TEXT("MirrorStartSmoke"));
+        Check(S.Find(LANOther)->Native.FactionSlot()==(Mirror?0:(Player?1:2))&&S.Find(LANUnit)->Native.FactionSlot()==(Mirror?0:(Player?2:1)),TEXT("host_faction_choices_on_both_peers"));
+        const auto* C=S.PartsState().Find(LANPart);Check(C->Part.Slot==S.Find(LANOther)->Native.FactionSlot(),TEXT("enemy_native_variant_on_ground"));
         PC->ProjectWorldLocationToScreen(FVector(C->X,C->Y,120),TestPointer);Click(EKeys::RightMouseButton);Capture(Player?TEXT("lan_client_recovery"):TEXT("lan_host_recovery"));LANStage=5;
     }
     else if(LANStage==5)
     {
         const auto U=S.AssemblyState().Units.find(LANUnit);
-        if(U==S.AssemblyState().Units.end()||(S.Find(LANUnit)->Detached&1)||U->second.Parts[0].Slot!=1-Player)return;
+        if(U==S.AssemblyState().Units.end()||(S.Find(LANUnit)->Detached&1)||U->second.Parts[0].Slot!=S.Find(LANOther)->Native.FactionSlot())return;
         Check(!S.Find(LANUnit)->Target||(S.Find(LANUnit)->ReturningFire&&S.Find(LANUnit)->Target==LANOther),TEXT("recovered_arm_idle_or_defending_actual_attacker"));
         LANShots=S.Battle().World.Fighters[S.Battle().Index(LANUnit)].Shots;
-        if(!ProjectEntity(LANOther,TestPointer)){Check(false,TEXT("opponent_visible_for_explicit_attack"));FinishLANTest(false);return;}
+        // The captured Gatling can sever the opposing launcher before its second
+        // cycle. Use each opponent's other, explicitly evacuated chassis so both
+        // captured weapons can complete two firing cycles against real armor.
+        if(!S.PoweredDown(OpponentChassis))return;
+        if(!ProjectEntity(OpponentChassis,TestPointer)||Pick(TestPointer,false)!=OpponentChassis){Check(false,TEXT("opposing_chassis_visible_for_explicit_attack"));FinishLANTest(false);return;}
         Click(EKeys::RightMouseButton);LANStage=6;
     }
     else if(LANStage==6)
@@ -177,12 +191,13 @@ void AGameMatchPawn::TestLAN()
         }
         for(uint32 Id:{1u,3u})
         {
-            const auto& F=S.Battle().World.Fighters[S.Battle().Index(Id)];bool Damaged=false;
-            for(int Part=0;Part<4;++Part)Damaged |= F.Health[Part]<F.MaximumHealth[Part];
-            // Fitting and firing were checked in stages 5/6. Real return fire can
-            // damage a limb or sever that arm again before the final snapshot.
+            const auto& F=S.Battle().World.Fighters[S.Battle().Index(Id)];
+            const auto& Target=S.Battle().World.Fighters[S.Battle().Index(Id==1?4u:2u)];
+            bool Damaged=false;
+            for(int Part=0;Part<4;++Part)Damaged |= Target.Health[Part]<Target.MaximumHealth[Part];
+            // Wait for the damage to reach both targets and both Stop orders to execute.
             const auto* Unit=S.Find(Id);
-            Combat &= F.Shots>=2&&Damaged&&(!Unit->Target||(Unit->ReturningFire&&Unit->Target==(Id==1?3u:1u)));
+            Combat &= F.Shots>=2&&Damaged&&!Unit->Target;
         }
         if(!Solar[0]||!Solar[1]||!Produced[0]||!Produced[1]||!LayerMoves||!Combat)return;
         if(Host){Check(Match()->Transport()->RejectedCommands()==1,TEXT("remote_foreign_unit_order_rejected_without_disconnect"));Match()->FreezeNetworkTest();}

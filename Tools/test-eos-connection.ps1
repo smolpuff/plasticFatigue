@@ -9,7 +9,7 @@ $run="Evidence/Runs/eos-connection-$($started.ToString('yyyyMMddTHHmmssfff'))"
 New-Item -ItemType Directory -Force $run,Evidence/Tests | Out-Null
 $process=$null
 try {
-    $process=Start-Process -FilePath $exe -ArgumentList @('-EOSHost','-EOSConnectionSmoke','-EOSForceRelay','-nullrhi','-nosound','-unattended',"-EOSReport=$root/$run/host.json","-abslog=$root/$run/host.log") -WindowStyle Hidden -PassThru
+    $process=Start-Process -FilePath $exe -ArgumentList @('-EOSHost','-EOSConnectionSmoke','-EOSForceRelay','-nullrhi','-nosound','-unattended',"-UserDir=$root/$run/Profile","-EOSReport=$root/$run/host.json","-abslog=$root/$run/host.log") -WindowStyle Hidden -PassThru
     $deadline=[DateTime]::UtcNow.AddSeconds(100)
     while(-not $process.HasExited){
         if([DateTime]::UtcNow -gt $deadline){throw 'EOS connection test timed out before producing a result'}

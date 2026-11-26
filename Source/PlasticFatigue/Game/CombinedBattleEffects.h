@@ -12,6 +12,7 @@ class ACombinedBattleEffects : public AActor {
 public:
  ACombinedBattleEffects();virtual void BeginPlay()override;
  std::function<bool(FVector)> VisiblePoint=[](FVector){return true;};
+ std::function<void(uint32,float)> ElectroImpact;
  void Present(const FatigueGame::DevelopmentBattle& Battle,FVector View,float Delta,bool Paused,int Layer);
  void Clear();int Shots=0,Hits=0,Melee=0,Severs=0;
  void Synchronize(const FatigueGame::DevelopmentBattle& B){Clear();Revision=B.Revision;LastCue=B.NextCue;}

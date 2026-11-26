@@ -1,7 +1,7 @@
 {
   "scope": "Native part bindings for real manufacture/cargo/research, not complete abilities or original faction unlock tree",
   "native_binding_evidence": "VERIFIED_BINARY",
-  "development_unlocks": "INFERRED development start: basic hand/legs/torso, energy blaster/homing missile/Gatling arms and Recon Torso/Legs for own decoded slot. Foreign variants require explicit research; no automatic production/tasks. Not native faction tech availability.",
+  "development_unlocks": "Arm availability follows the documented factory roster for the manufacturer's faction. The development scenario maps slots 0/1/2 to Rimtech/MilAgro/Neuropa. The original numeric parameter slot identities and mission-specific unlock timing remain unverified. Foreign variants can be used after capture and manufactured after research.",
   "parts": [
     {
       "native_class": "CPowerPulseLegs",
@@ -18,7 +18,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.legs.power_pulse",
+          "pdf_page": 41,
+          "ability_topics": [
+            "energy_cylindrical_area",
+            "enemy_only"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "pulse",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/passive_parts_test.cpp"
     },
     {
       "native_class": "CArmorTorso",
@@ -35,7 +50,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.torso.armor",
+          "pdf_page": 37,
+          "ability_topics": [
+            "damage_resistance"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CTracerFireTorso",
@@ -52,7 +81,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.torso.tracer_fire",
+          "pdf_page": 41,
+          "ability_topics": [
+            "paired_cannons"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CAlienGenericArm",
@@ -69,7 +112,12 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CFlakTorso",
@@ -86,7 +134,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.torso.flak",
+          "pdf_page": 39,
+          "ability_topics": [
+            "independent_rotating_anti_air_cannon"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CJumpJetLegs",
@@ -103,7 +165,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.jump_jet",
+          "pdf_page": 37,
+          "ability_topics": [
+            "surface_orbit_flight",
+            "orbital_asteroid_travel"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CLaserLegs",
@@ -120,7 +197,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.legs.laser",
+          "pdf_page": 41,
+          "ability_topics": [
+            "ranged_energy"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CDrunkMissileLegs",
@@ -137,7 +228,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.drunk_missile",
+          "pdf_page": 37,
+          "ability_topics": [
+            "spiral_missiles"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CGRPCammoTorso",
@@ -154,7 +259,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.torso.grp_cammo",
+          "pdf_page": 41,
+          "ability_topics": [
+            "group_cloaking",
+            "reveal_during_attack"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "camouflage",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/passive_parts_test.cpp"
     },
     {
       "native_class": "CHomingMissilesArm",
@@ -171,6 +291,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.homing_missiles",
+          "pdf_page": 40,
+          "ability_topics": [
+            "guided_projectiles",
+            "terrain_obstruction"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -197,7 +335,21 @@
           39
         ]
       },
-      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art."
+      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art.",
+      "manual_entries": [
+        {
+          "manual_id": "milagro.torso.recon",
+          "pdf_page": 39,
+          "ability_topics": [
+            "surface_fog"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "own_slot_starter",
+      "remake_function": "recon",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/recon_test.cpp"
     },
     {
       "native_class": "CHTHupgradeLegs",
@@ -214,7 +366,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.hand_to_hand_hth",
+          "pdf_page": 37,
+          "ability_topics": [
+            "melee_damage_bonus"
+          ],
+          "binding": "INFERRED_ALIAS"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CAxeArm",
@@ -231,6 +397,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.arm.axe",
+          "pdf_page": 38,
+          "ability_topics": [
+            "heavy_melee"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "milagro"
       ]
     },
     {
@@ -248,6 +431,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.arm.carpet_bomb",
+          "pdf_page": 38,
+          "ability_topics": [
+            "area_projectiles"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "milagro"
       ]
     },
     {
@@ -265,6 +465,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.long_missile",
+          "pdf_page": 37,
+          "ability_topics": [
+            "unguided_projectile",
+            "long_range"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -282,7 +500,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.torso.self_repair",
+          "pdf_page": 41,
+          "ability_topics": [
+            "gradual_health_regeneration"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "repair",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/passive_parts_test.cpp"
     },
     {
       "native_class": "CPowerShieldLegs",
@@ -299,7 +531,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.legs.power_shield",
+          "pdf_page": 39,
+          "ability_topics": [
+            "energy_defense"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CJetPackTorso",
@@ -316,7 +562,31 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.torso.jet_pack",
+          "pdf_page": 39,
+          "ability_topics": [
+            "surface_orbit_flight",
+            "orbital_asteroid_travel"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        },
+        {
+          "manual_id": "neuropa.torso.jet_pack",
+          "pdf_page": 41,
+          "ability_topics": [
+            "surface_orbit_flight",
+            "orbital_asteroid_travel"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "flight",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/jet_pack_test.cpp"
     },
     {
       "native_class": "CPowerGunLegs",
@@ -333,7 +603,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.legs.power_gun",
+          "pdf_page": 39,
+          "ability_topics": [
+            "kinetic_ranged"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CLaserSwordArm",
@@ -350,6 +634,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.laser_sword",
+          "pdf_page": 36,
+          "ability_topics": [
+            "energy_melee"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -367,6 +668,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.energy_blaster",
+          "pdf_page": 36,
+          "ability_topics": [
+            "rapid_energy_bursts"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -384,6 +702,41 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.basic",
+          "pdf_page": 36,
+          "ability_topics": [
+            "basic_melee"
+          ],
+          "binding": "INFERRED_ALIAS"
+        },
+        {
+          "manual_id": "milagro.arm.basic",
+          "pdf_page": 38,
+          "ability_topics": [
+            "basic_melee"
+          ],
+          "binding": "INFERRED_ALIAS"
+        },
+        {
+          "manual_id": "neuropa.arm.basic",
+          "pdf_page": 40,
+          "ability_topics": [
+            "basic_melee"
+          ],
+          "binding": "INFERRED_ALIAS"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech",
+        "milagro",
+        "neuropa"
       ]
     },
     {
@@ -401,6 +754,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.arm.hammer_hand",
+          "pdf_page": 38,
+          "ability_topics": [
+            "heavy_melee",
+            "low_sever_tendency"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "milagro"
       ]
     },
     {
@@ -418,6 +789,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.arm.gattling_gun",
+          "pdf_page": 38,
+          "ability_topics": [
+            "rapid_kinetic_fire",
+            "anti_air"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "milagro"
       ]
     },
     {
@@ -435,7 +824,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.torso.howitzer",
+          "pdf_page": 39,
+          "ability_topics": [
+            "deploy_fire_retract_reload",
+            "long_range"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CAlienGenericLegs",
@@ -452,7 +856,12 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CMultiClawArm",
@@ -469,7 +878,12 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CKatanaSwordArm",
@@ -486,6 +900,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.katana_sword",
+          "pdf_page": 36,
+          "ability_topics": [
+            "melee",
+            "sever"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -503,7 +935,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.torso.force_field",
+          "pdf_page": 38,
+          "ability_topics": [
+            "single_projectile_absorption",
+            "recharge"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CSteadyLegs",
@@ -520,7 +967,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.legs.steady",
+          "pdf_page": 39,
+          "ability_topics": [
+            "improved_melee_severing"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CProtoBlastArm",
@@ -537,7 +998,12 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CHighSpeedLegs",
@@ -554,7 +1020,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.legs.high_speed",
+          "pdf_page": 41,
+          "ability_topics": [
+            "speed_defense_tradeoff"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "mobility",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/passive_parts_test.cpp"
     },
     {
       "native_class": "CDrunkMissileTorso",
@@ -571,7 +1051,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.torso.drunk_missile",
+          "pdf_page": 38,
+          "ability_topics": [
+            "spiral_missiles"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CElectroGripArm",
@@ -588,6 +1082,25 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.electro_grip",
+          "pdf_page": 40,
+          "ability_topics": [
+            "electrical_melee",
+            "shock_reaction",
+            "occasional_sever"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -605,6 +1118,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.plasma_cannon",
+          "pdf_page": 40,
+          "ability_topics": [
+            "fast_energy_projectile"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -622,7 +1152,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.blast_pulse",
+          "pdf_page": 37,
+          "ability_topics": [
+            "kinetic_cylindrical_area",
+            "enemy_only"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CEMPTorso",
@@ -639,7 +1184,22 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.torso.emp",
+          "pdf_page": 37,
+          "ability_topics": [
+            "enemy_combot_pulse",
+            "no_self_destruction"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CBasicTorso",
@@ -656,7 +1216,31 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.torso.basic",
+          "pdf_page": 37,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        },
+        {
+          "manual_id": "milagro.torso.basic",
+          "pdf_page": 39,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        },
+        {
+          "manual_id": "neuropa.torso.basic",
+          "pdf_page": 41,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "own_slot_starter",
+      "remake_function": "baseline",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/assembly_test.cpp"
     },
     {
       "native_class": "CArmorLegs",
@@ -673,7 +1257,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.legs.armor",
+          "pdf_page": 41,
+          "ability_topics": [
+            "damage_resistance"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CAlienGenericTorso",
@@ -690,7 +1288,12 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CReconLegs",
@@ -716,7 +1319,23 @@
           39
         ]
       },
-      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art."
+      "limits": "Inferred radii and native-class/manual name association, no native faction-slot mapping or original numeric/runtime comparison; proxy art.",
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.recon",
+          "pdf_page": 37,
+          "ability_topics": [
+            "surface_fog",
+            "underground_shroud_and_fog",
+            "recon_torso_synergy"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "own_slot_starter",
+      "remake_function": "recon",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/recon_test.cpp"
     },
     {
       "native_class": "CArmorFistArm",
@@ -733,6 +1352,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.armor_fist",
+          "pdf_page": 36,
+          "ability_topics": [
+            "kinetic_melee",
+            "low_sever_tendency"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -750,6 +1387,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.arm.energy_shield",
+          "pdf_page": 36,
+          "ability_topics": [
+            "energy_defense"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_shield",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "rimtech"
       ]
     },
     {
@@ -767,7 +1421,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.legs.high_strength",
+          "pdf_page": 39,
+          "ability_topics": [
+            "reduced_weight_speed_penalty"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "shared_slot_and_native_stats",
+      "visual": "shared_modular_profile",
+      "focused_suite": null
     },
     {
       "native_class": "CSonarLegs",
@@ -784,7 +1452,21 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.legs.sonar",
+          "pdf_page": 41,
+          "ability_topics": [
+            "underground_shroud"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "sample_research",
+      "remake_function": "sonar",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/passive_parts_test.cpp"
     },
     {
       "native_class": "CShieldArm",
@@ -801,6 +1483,23 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.k_shield",
+          "pdf_page": 40,
+          "ability_topics": [
+            "kinetic_defense"
+          ],
+          "binding": "INFERRED_ALIAS"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_shield",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -818,7 +1517,31 @@
         0,
         1,
         2
-      ]
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "rimtech.legs.basic",
+          "pdf_page": 37,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        },
+        {
+          "manual_id": "milagro.legs.basic",
+          "pdf_page": 39,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        },
+        {
+          "manual_id": "neuropa.legs.basic",
+          "pdf_page": 41,
+          "ability_topics": [],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "own_slot_starter",
+      "remake_function": "baseline",
+      "visual": "shared_modular_profile",
+      "focused_suite": "Tests/assembly_test.cpp"
     },
     {
       "native_class": "CBladeFistArm",
@@ -835,6 +1558,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "milagro.arm.blade_fist",
+          "pdf_page": 39,
+          "ability_topics": [
+            "retractable_claws",
+            "damage_and_sever"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "milagro"
       ]
     },
     {
@@ -852,6 +1593,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.electro_blade",
+          "pdf_page": 40,
+          "ability_topics": [
+            "energy_melee",
+            "sever"
+          ],
+          "binding": "INFERRED_ALIAS: rotating energy blade in manual PDF40; native RotaryBladeArm. Executable behavior comparison pending."
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -869,6 +1628,24 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.power_fist",
+          "pdf_page": 40,
+          "ability_topics": [
+            "energy_melee",
+            "low_sever_tendency"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "equipped_melee_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     },
     {
@@ -886,12 +1663,31 @@
         0,
         1,
         2
+      ],
+      "manual_entries": [
+        {
+          "manual_id": "neuropa.arm.sniper_laser",
+          "pdf_page": 40,
+          "ability_topics": [
+            "line_of_sight",
+            "long_range",
+            "slow_reload"
+          ],
+          "binding": "INFERRED_NAME_MATCH"
+        }
+      ],
+      "development_factory": "documented_faction_roster",
+      "remake_function": "projectile_arm",
+      "visual": "distinct_equipped_arm",
+      "focused_suite": "Tests/part_weapons_test.cpp",
+      "factory_factions": [
+        "neuropa"
       ]
     }
   ],
   "research_tuning": "INFERRED: native component cost and build duration reused for research; original research formulas unknown",
   "cargo_policy": "INFERRED one component per truck; explicit pickup/delivery/drop, capture on pickup; dead carrier/bay drops cargo; research retains sample",
-  "assembly_status": "PARTIAL: basic torso/legs/hand plus three ranged arm classes fit real produced Combots; remaining component abilities and physical crew behavior incomplete",
+  "assembly_status": "Four-slot assembly with per-item condition, optional arms, trained crew, refit, field arm pickup and retained native recipe. Per-class abilities and appearances are partial; compare each row with the manual entry.",
   "crew_assembly_development_tuning": {
     "evidence": "INFERRED",
     "crew_cost_mj": 100,
@@ -1038,6 +1834,90 @@
       "450cm contact distance and approach scheduling",
       "Exact original native eject animation/timing, damaged-part condition/sever survival and slot precedence",
       "No new guest runtime/binary comparison; VM work remains deferred"
+    ]
+  },
+  "additional_component_source": {
+    "status": "IMPLEMENTED_REMAKE_TESTED_PARITY_UNVERIFIED",
+    "manual_pages": [
+      37,
+      40,
+      41
+    ],
+    "functions": [
+      "Self-Repair Torso heals attached surviving parts without selecting a repair job",
+      "High-Speed Legs change ordered movement speed and retain native weak shields",
+      "Sonar Legs reveal/persist underground discovery from surface",
+      "Explicit enemy-only ground/air Power Pulse preserves movement and saves cooldown",
+      "Group Camouflage hides nearby owned units/buildings, cargo and UI feedback; attack/pulse disrupts field",
+      "Long Missile is unguided; Plasma Cannon is fast; Sniper Laser is long-range/slow reload; actual refit/selection/fire paths reused"
+    ],
+    "inferred": [
+      "1HP/s repair and hull-first attached-part priority; no resurrection of severed/dead parts",
+      "28cm/tick high speed, 4200cm sonar, 2400cm pulse/camouflage fields",
+      "600tick pulse cooldown; same-layer cylinder; owner-based enemy filtering",
+      "Camouflage suppresses during attack order, melee, recent shot/pulse; 30tick reveal; detection counters unresolved",
+      "Long/plasma/sniper ranges7000/4800/6500, cooldowns120/45/120, speeds100/600/900; native projectile bindings and predictive aim"
+    ],
+    "save": "state28 includes guidance, component cooldown and preceding unit state; older readers migrate arm profiles without changing chosen attack mode",
+    "tests_prepared": [
+      "Tests/passive_parts_test.cpp",
+      "Tests/part_weapons_test.cpp",
+      "Tools/test-components-runtime.ps1"
+    ],
+    "executed_validation": "PASS: editor build, focused passive-parts and part-weapons C++ tests, Tools/test-components-runtime.ps1; Evidence/Tests/components-runtime.json",
+    "crew_gap": "CRobotCrew/2/3/4/5 registrations bind unresolved parameter key 0xc6969165. State31 source implements physical ejection, explicit movement/travel/re-entry, destruction survivors and uncrewed shutdown with INFERRED crew stats/escape rules; UNCOMPILED/UNTESTED, not in demo. Skills/upgrades/mission-specific roles and native rules remain unresolved; VM research deferred"
+  },
+  "jet_pack_source": {
+    "status": "REMAKE_FOCUSED_CHECKS_PASSED_NATIVE_PARITY_UNVERIFIED",
+    "evidence": "DOCUMENTED_MANUAL PDF41/printed39: Jet Pack Torso enables distant flight, travel between orbital asteroids, and unassisted surface/orbit transfers",
+    "implemented_source": [
+      "Native equipped surviving torso gates direct Travel orders; no starter recipe/unlock granted",
+      "Actual Combot flight button and U hotkey; no automatic launch or destination selection",
+      "Orbital gap movement uses flying navigation; ground crowding ignores orbital cruisers",
+      "PDS entry/arrival protection applies; Stop/death/leg-loss cancellation reuses existing authoritative journey lifecycle",
+      "Save validation waits for component decoding before accepting a Combot direct-flight job or orbital void route",
+      "Refit cannot remove Jet Pack Torso while the Combot is over orbital void; hover presentation suppresses walking",
+      "Explicit saved surface takeoff/hover/move/landing modes; Stop preserves hover and landing requires clear ground",
+      "Raised model/picking/health labels and elevated muzzle/target/projectile positions",
+      "Flying Combots use existing air-target weapon categories; ground-only attacks and airborne melee rejected",
+      "Ground blast/contact/production/placement occupancy consumers distinguish airborne units; surface hover forbids docking, refit and ground pickup; flying pulse rejected",
+      "Three-dimensional conventional impact checks prevent a pre-takeoff ground shot hitting a now-raised Combot",
+      "Derived combat height refreshes immediately on load and after layer/mode transitions; mode state is authoritative, derived caches are not separate inputs"
+    ],
+    "inferred": [
+      "Existing aircraft 45tick layer journey reused",
+      "Flight retains fitted-leg movement speed; 120cm orbital presentation height",
+      "PDS non-damaging blocking, blocked-arrival retry timeout, collision and leg-loss policy reused from remake infrastructure",
+      "Surface flight1400cm, orbital hover120cm; mode changes use explicit player commands with instantaneous simulation height changes",
+      "Only documented Gatling Combot anti-air eligibility reused; jets/missile vehicles/AA walls use existing air-target roles",
+      "Flying participants cannot melee; ground pulse requires landing; ground blasts and ground occupancy ignore airborne units",
+      "Wall projectiles must still match target air/ground category at impact; other conventional direct hits use three-dimensional contact",
+      "Flat navigation/constant flight-height policy remains provisional for tall obstacles; no original 3D clearance algorithm claimed"
+    ],
+    "remaining": [
+      "Original flight speeds/timing, fuel/energy, attack categories, faction prerequisites and native landing rules",
+      "Continuous takeoff/landing and layer-transfer trajectories/targetability; full 3D terrain-height collision and final flight animations/art",
+      "Original runtime comparison"
+    ],
+    "state": "state29 adds explicit surface-flight IDs and JetFlight command. Reads v28 and older layouts; derived combat flight/altitude are recomputed from authoritative state. Requested demo build regenerates compatibility fingerprint.",
+    "tests_prepared": [
+      "Tests/jet_pack_test.cpp",
+      "Tools/test-jet-pack.ps1",
+      "Expanded GameComponentsTest.cpp / Tools/test-components-runtime.ps1",
+      "Expanded Tests/lan_gameplay_test.cpp for JetFlight command framing"
+    ],
+    "executed_validation": "2026-11-17: strict focused Jet Pack, arm/conventional/passive combat, LAN codec, layer/PDS/turret and return-fire checks passed. Expanded ComponentsSmoke passed on recorded editor module; final packaged qualification is tracked in PLAN.md and Evidence/Tests. Original parity remains unverified."
+  },
+  "manual_reconciliation": {
+    "source": "Data/Original/combot-parts.manual.json",
+    "mapping_scope": "Manual faction entries linked to the decoded registry by slot and name. These links do not prove native roster availability, parameter-slot ownership, an unlock tree, or completed abilities.",
+    "unresolved_manual_entries": [],
+    "unmatched_native_classes": [
+      "CAlienGenericArm",
+      "CAlienGenericLegs",
+      "CMultiClawArm",
+      "CProtoBlastArm",
+      "CAlienGenericTorso"
     ]
   }
 }

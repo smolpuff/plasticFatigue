@@ -27,6 +27,8 @@ struct FEOSMatchService::FImpl : TSharedFromThis<FEOSMatchService::FImpl>
     FString Code,RequestedCode,Message=TEXT("Connecting to online services");
     bool Host=false,Online=false,Broken=false,Closed=false,SigningIn=false,SmokeFinished=false;
     float Age=0,MemberAfter=0;
+    uint32 SmokeCapacity=0,SmokeFreeSeats=0;
+    bool SmokeJoinByCode=false;
     TArray<FString> Members;TSet<FString> Departed;
     TMap<FString,std::vector<uint8_t>> Incoming;
 
@@ -147,6 +149,17 @@ struct FEOSMatchService::FImpl : TSharedFromThis<FEOSMatchService::FImpl>
         EOS_Lobby_CopyLobbyDetailsHandleOptions Copy{};Copy.ApiVersion=EOS_LOBBY_COPYLOBBYDETAILSHANDLE_API_LATEST;Copy.LocalUserId=User;Copy.LobbyId=reinterpret_cast<const char*>(LobbyCode.Get());
         EOS_HLobbyDetails Details=nullptr;const auto Result=EOS_Lobby_CopyLobbyDetailsHandle(Lobby,&Copy,&Details);
         if(Result!=EOS_EResult::EOS_Success){Fail(TEXT("Online match membership unavailable"),Result);return;}
+        if(!SmokeCapacity && FParse::Param(FCommandLine::Get(),TEXT("EOSConnectionSmoke")))
+        {
+            EOS_LobbyDetails_CopyInfoOptions Read{};Read.ApiVersion=EOS_LOBBYDETAILS_COPYINFO_API_LATEST;
+            EOS_LobbyDetails_Info* Info=nullptr;
+            if(EOS_LobbyDetails_CopyInfo(Details,&Read,&Info)==EOS_EResult::EOS_Success)
+            {
+                SmokeCapacity=Info->MaxMembers;SmokeFreeSeats=Info->AvailableSlots;
+                SmokeJoinByCode=Info->bAllowJoinById==EOS_TRUE;
+                EOS_LobbyDetails_Info_Release(Info);
+            }
+        }
         EOS_LobbyDetails_GetLobbyOwnerOptions OwnerOptions{};OwnerOptions.ApiVersion=EOS_LOBBYDETAILS_GETLOBBYOWNER_API_LATEST;
         const auto CurrentOwner=EOS_LobbyDetails_GetLobbyOwner(Details,&OwnerOptions);
         if(Owner&&Owner!=CurrentOwner){EOS_LobbyDetails_Release(Details);Fail(TEXT("Online host left the match"));return;}Owner=CurrentOwner;
@@ -184,8 +197,12 @@ struct FEOSMatchService::FImpl : TSharedFromThis<FEOSMatchService::FImpl>
     {
         if(!SmokeFinished&&FParse::Param(FCommandLine::Get(),TEXT("EOSConnectionSmoke"))&&(Online||Broken||Age>65))
         {
-            SmokeFinished=true;const bool Passed=Online&&!Broken&&User&&Owner&&!Code.IsEmpty();
-            const FString Report=FString::Printf(TEXT("{\"passed\":%s,\"signed_in\":%s,\"lobby_ready\":%s,\"host\":%s,\"peer_gameplay_tested\":false}"),Passed?TEXT("true"):TEXT("false"),User?TEXT("true"):TEXT("false"),Online?TEXT("true"):TEXT("false"),Host?TEXT("true"):TEXT("false"));
+            SmokeFinished=true;
+            EOS_P2P_GetRelayControlOptions Read{};Read.ApiVersion=EOS_P2P_GETRELAYCONTROL_API_LATEST;
+            EOS_ERelayControl Relay{};
+            const bool ForcedRelay=P2P && EOS_P2P_GetRelayControl(P2P,&Read,&Relay)==EOS_EResult::EOS_Success && Relay==EOS_ERelayControl::EOS_RC_ForceRelays;
+            const bool Passed=Online&&!Broken&&User&&Owner&&!Code.IsEmpty()&&SmokeCapacity==2&&SmokeJoinByCode&&ForcedRelay&&(!Host||SmokeFreeSeats==1);
+            const FString Report=FString::Printf(TEXT("{\"passed\":%s,\"signed_in\":%s,\"lobby_ready\":%s,\"host\":%s,\"max_players\":%u,\"free_seats\":%u,\"join_by_code\":%s,\"forced_relay\":%s,\"peer_gameplay_tested\":false}"),Passed?TEXT("true"):TEXT("false"),User?TEXT("true"):TEXT("false"),Online?TEXT("true"):TEXT("false"),Host?TEXT("true"):TEXT("false"),SmokeCapacity,SmokeFreeSeats,SmokeJoinByCode?TEXT("true"):TEXT("false"),ForcedRelay?TEXT("true"):TEXT("false"));
             FString Path=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("eos-connection.json"));FParse::Value(FCommandLine::Get(),TEXT("EOSReport="),Path);
             const bool Saved=FFileHelper::SaveStringToFile(Report,*Path);
             UE_LOG(LogTemp,Display,TEXT("EOSConnectionSmoke %s: %s"),Passed?TEXT("PASS"):TEXT("FAIL"),*Message);

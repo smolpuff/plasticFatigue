@@ -10,9 +10,22 @@ namespace FatigueGame
 class GameEntity
 {
 public:
+    // INFERRED development fallback. CRobotCrew is a native registration, but
+    // its parameter key 0xc6969165 is unresolved. Never add guessed native data
+    // to EntityTypeCatalog. Workforce is reserved by the trained roster only.
+    static const UnitDefinition* ResolveParameters(uint32_t Type,uint8_t Slot)
+    {
+        if(const auto* Native=EntityTypeCatalog::Parameters(Type,Slot))return Native;
+        if(Type!=SymbolId("CRobotCrew")||Slot>=3)return nullptr;
+        static const UnitDefinition Crew[] = {
+            {0,0,"INFERRED_FieldCrew",0,40,40,0,0,0,0,0,0,8},
+            {0,1,"INFERRED_FieldCrew",0,40,40,0,0,0,0,0,0,8},
+            {0,2,"INFERRED_FieldCrew",0,40,40,0,0,0,0,0,0,8}};
+        return &Crew[Slot];
+    }
     bool Initialize(uint32_t StableId,uint32_t NativeClassKey,uint8_t Owner,uint8_t FactionSlot)
     {
-        const UnitDefinition* Resolved=EntityTypeCatalog::Parameters(NativeClassKey,FactionSlot);
+        const UnitDefinition* Resolved=ResolveParameters(NativeClassKey,FactionSlot);
         if(StableId==0||Owner>=8||!Resolved)return false;
         Id=StableId;TypeKey=NativeClassKey;Player=Owner;Definition=Resolved;
         Vitals=UnitVitals::FromDefinition(*Resolved);Building=false;ResourceState=0;ReservedPeople=0;Construction={};return true;

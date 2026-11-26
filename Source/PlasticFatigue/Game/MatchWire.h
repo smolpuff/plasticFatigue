@@ -14,7 +14,7 @@ inline bool PlayableOrder(Order Action)
 }
 inline std::vector<uint8_t> Compatibility()
 {
-    const std::string Key=std::string("PF-online-state22-zlib1:")+NetworkBuildSha256;
+    const std::string Key=std::string("PF-online-state33-zlib1:")+NetworkBuildSha256;
     return {Key.begin(),Key.end()};
 }
 inline std::vector<uint8_t> Frame(Type Kind,const std::vector<uint8_t>& Payload)

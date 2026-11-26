@@ -20,8 +20,11 @@ struct BaseSystems {
  static constexpr float BankStorage=1000,SurfaceHarvest=20,UndergroundHarvest=40,SurfaceRegen=1,UndergroundRegen=2,SurfaceSolar=1,OrbitSolar=2,ThawSeconds=2;
  static float Storage(uint32_t T){return T==SymbolId("CEnergyBank")?BankStorage:T==SymbolId("CMatterConverter")?2050.f:0;}
  static float Workers(uint32_t T){return T==SymbolId("CCryoFarm")?40.f:T==SymbolId("CMatterConverter")?15.f:0;}
- static bool Buildable(uint32_t T){return T==SymbolId("CImagingPole")||T==SymbolId("CAIFacility")||T==SymbolId("CCryoFarm")||T==SymbolId("CMatterConverter")||T==SymbolId("CEnergyBank")||T==SymbolId("CSolarPanel")||T==SymbolId("CVehicleFactory")||T==SymbolId("CDataRelay")||T==SymbolId("COutpost")||T==SymbolId("CAircraftHanger")||T==SymbolId("CRobotPartFactory")||T==SymbolId("CRobotAssemblyBay")||T==SymbolId("CResearchFacility");}
- static std::vector<uint32_t> Production(uint32_t T){if(T==SymbolId("CVehicleFactory"))return {SymbolId("CHoverTruck"),SymbolId("CDrillTruck")};if(T==SymbolId("CAircraftHanger"))return {SymbolId("CHoverJet")};return {};}
+ static bool Buildable(uint32_t T){return T==SymbolId("CRailGun")||T==SymbolId("CPointDefenseSystem")||T==SymbolId("CMobileWall")||T==SymbolId("CImagingPole")||T==SymbolId("CAIFacility")||T==SymbolId("CCryoFarm")||T==SymbolId("CMatterConverter")||T==SymbolId("CEnergyBank")||T==SymbolId("CSolarPanel")||T==SymbolId("CVehicleFactory")||T==SymbolId("CDataRelay")||T==SymbolId("COutpost")||T==SymbolId("CAircraftHanger")||T==SymbolId("CRobotPartFactory")||T==SymbolId("CRobotAssemblyBay")||T==SymbolId("CResearchFacility");}
+ static std::vector<uint32_t> Production(uint32_t T){if(T==SymbolId("CVehicleFactory"))return {SymbolId("CHoverTruck"),SymbolId("CDrillTruck"),SymbolId("CMissileCar"),SymbolId("CMobileArtillery")};if(T==SymbolId("CAircraftHanger"))return {SymbolId("CHoverJet"),SymbolId("CHoverBomber")};return {};}
+ static bool SupportsRally(uint32_t Type){
+  return Type==SymbolId("CVehicleFactory")||Type==SymbolId("CAircraftHanger")||Type==SymbolId("CRobotAssemblyBay");
+ }
  static bool Produces(uint32_t Factory,uint32_t Unit){const auto Items=Production(Factory);return std::find(Items.begin(),Items.end(),Unit)!=Items.end();}
  static bool AirOutput(uint32_t Type){return Type==SymbolId("CHoverJet")||Type==SymbolId("CHoverBomber");}
  const Deposit* FindDeposit(uint32_t Id)const{for(const auto& D:Deposits)if(D.Id==Id)return &D;return nullptr;}

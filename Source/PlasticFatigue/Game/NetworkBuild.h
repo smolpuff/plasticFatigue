@@ -1,2 +1,2 @@
 #pragma once
-namespace FatigueGame {inline constexpr char NetworkBuildSha256[]="d354b7276204bd3b288b56e0f144f53f874bd8635ebda37b8cdc92a8148a8cd9";}
+namespace FatigueGame {inline constexpr char NetworkBuildSha256[]="dd93223ef3e8687bf099a41cce0bdc8a7b257c32f8d763e2306b41b146bd9eec";}

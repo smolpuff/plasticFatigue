@@ -12,9 +12,42 @@ void Step(MatchSession& S,int N){for(int I=0;I<N;++I)S.Step();}
 template<class P>void Until(MatchSession& S,P Pred,int Max=6500){for(int I=0;I<Max&&!Pred();++I)S.Step();CHECK(Pred());}
 int main(){
  CHECK(PartCatalog::Count()==51);
- const auto Arm=SymbolId("CBasicHandArm"),Advanced=SymbolId("CLongMissileArm");
+ const auto Arm=SymbolId("CBasicHandArm"),Advanced=SymbolId("CHammerHandArm");
  auto Make=[](){auto M=Fixture(10000);auto V=M.Economy(0).Snapshot();V[0]=V[1]=500;V[2]=10000;V[3]=20000;CHECK(const_cast<PlayerEconomy&>(M.Economy(0)).Restore(V));return M;};
  // Nothing manufactures without a player's queue; cancellation refunds investment.
+ {
+     auto M=Make();const auto F=M.Spawn(0,0,Kind::GroundVehicle,Layer::Surface,SymbolId("CRobotPartFactory"),1200,-3500,0);
+     const Workshop::Recipe Foreign{SymbolId("CGattlingGunArm"),0};
+     auto& Store=const_cast<Workshop&>(M.PartsState());
+     Store.Factories[F].Queue.push_back(Foreign);
+     // Former state32 could legitimately contain this shared-starter recipe.
+     auto Old=M.Save();Old.resize(Old.size()-8);Old[3]=0x57;StateWriter Footer;Footer.Put(StateHash(Old),8);
+     Old.insert(Old.end(),Footer.Bytes.begin(),Footer.Bytes.end());
+     MatchState Restored;CHECK(Restored.Load(Old)&&Restored.PartsState().Knows(0,0,Foreign));
+     CHECK(Restored.PartsState().Factories.at(F).Queue.front()==Foreign);
+ }
+ for(uint8_t Slot=0;Slot<3;++Slot){
+     auto M=Make();
+     const auto Factory=M.Spawn(0,Slot,Kind::GroundVehicle,Layer::Surface,SymbolId("CRobotPartFactory"),1200,-3500,0);
+     MatchSession S;S.Begin(M);
+     size_t Count=0;
+     for(size_t I=0;I<PartCatalog::Count();++I){
+         const auto& Part=PartCatalog::Begin()[I];if(Part.Kind)continue;
+         const auto ResultCode=Send(S,Factory,Order::PartQueue,1,Slot,Part.Type);
+         if(!PartCatalog::Starter(Part.Type,Slot)){CHECK(ResultCode==Result::InvalidOrder);continue;}
+         CHECK(ResultCode==Result::Accepted);++Count;
+         CHECK(Send(S,Factory,Order::PartQueue,1,(Slot+1)%3,Part.Type)==Result::InvalidOrder);
+     }
+     CHECK(Count==(Slot==0?7u:Slot==1?6u:8u));
+     Until(S,[&]{return S.State().PartsState().Parts.size()==Count;},30000);
+     float Cost=0;
+     for(const auto& Pair:S.State().PartsState().Parts){
+         const auto& C=Pair.second;const auto* D=EntityTypeCatalog::Parameters(C.Part.Type,Slot);
+         CHECK(C.Part.Slot==Slot&&C.Health==D->MaximumHealth);
+         Cost+=D->BaseCost;
+     }
+     CHECK(S.Economy(0).Metajoules()==10000-Cost);
+ }
  {auto M=Make();const auto F=M.Spawn(0,0,Kind::GroundVehicle,Layer::Surface,SymbolId("CRobotPartFactory"),1200,-3500,0);MatchSession S;S.Begin(M);Step(S,30);CHECK(S.State().PartsState().Parts.empty());CHECK(Send(S,F,Order::PartQueue,1,0,Advanced)==Result::InvalidOrder);CHECK(Send(S,F,Order::PartQueue,1,0,Arm)==Result::Accepted);Step(S,90);CHECK(S.State().PartsState().Factories.at(F).Progress>0);CHECK(Send(S,F,Order::PartQueue,-1,0,Arm)==Result::Accepted);S.Step();CHECK(std::abs(S.Economy(0).Metajoules()-10000)<.1f);CHECK(Send(S,F,Order::PartQueue,1,0,Arm)==Result::Accepted);Until(S,[&]{return !S.State().PartsState().Parts.empty();});const auto& C=S.State().PartsState().Parts.begin()->second;CHECK(C.Part.Type==Arm&&!C.Carrier&&!C.Bay&&C.Health==112);CHECK(std::abs(S.Economy(0).Metajoules()-9935)<.2f);}
  // Explicit contested pickup, single cargo, Stop preserves cargo, owned bay delivery and research.
  {auto M=Make();const auto B=M.Spawn(0,0,Kind::GroundVehicle,Layer::Surface,SymbolId("CRobotAssemblyBay"),0,-3500,0);const auto R=M.Spawn(0,0,Kind::GroundVehicle,Layer::Surface,SymbolId("CResearchFacility"),2400,-3500,0);auto& P=const_cast<Workshop&>(M.PartsState());const auto Id=P.Add({Advanced,1},1,0,-1000,-3500);CHECK(B&&R&&Id);MatchSession S;S.Begin(M);CHECK(Send(S,R,Order::Research,1,1,Advanced)==Result::InvalidOrder);CHECK(Send(S,First,Order::Pickup,0,0,Id)==Result::Accepted);CHECK(Send(S,Second,Order::Pickup,0,0,Id)==Result::Accepted);Until(S,[&]{return S.State().PartsState().Cargo(First)!=nullptr;});CHECK(S.State().PartsState().Find(Id)->Owner==0);CHECK(Send(S,First,Order::Stop)==Result::Accepted);Step(S,30);CHECK(S.State().PartsState().Cargo(First));CHECK(Send(S,First,Order::Deliver,0,0,B)==Result::Accepted);Until(S,[&]{return S.State().PartsState().Find(Id)->Bay==B;});CHECK(!S.State().PartsState().Cargo(First));CHECK(Send(S,R,Order::Research,1,1,Advanced)==Result::Accepted);Step(S,60);CHECK(!S.State().PartsState().Knows(0,0,{Advanced,1}));Until(S,[&]{return S.State().PartsState().Knows(0,0,{Advanced,1});});CHECK(S.State().PartsState().Find(Id)->Bay==B);}

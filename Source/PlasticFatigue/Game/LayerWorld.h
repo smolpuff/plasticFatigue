@@ -56,11 +56,11 @@ public:
   const auto End=Dig.Center(Goal);const auto Path=Dig.Path(Start,End);if(Path.empty()||Path.back().X!=End.X||Path.back().Y!=End.Y)return -1;
   auto A=Start;for(auto B:Path){const int Steps=1+std::max(std::abs(B.X-A.X),std::abs(B.Y-A.Y))/std::max(10,Dig.Cell/4);for(int J=0;J<=Steps;++J){const int I=Dig.Index(A.X+int(int64_t(B.X-A.X)*J/Steps),A.Y+int(int64_t(B.Y-A.Y)*J/Steps));if(I>=0&&Tiles[1][I]==Ground::Rock)return I;}A=B;}return Goal;
  }
- static LayerWorld Development(const GridNavigation& Surface) {
+ static LayerWorld Development(const GridNavigation& Surface,bool mirrored=false) {
   LayerWorld W;if(!Surface.Enabled()||!Surface.Valid())return W;W.Enabled=true;W.Revision=1;
   for(int L=0;L<3;++L){W.Grids[L]=Surface;W.Grids[L].Occluded.resize(Surface.Blocked.size());W.Tiles[L].resize(Surface.Blocked.size());
    for(int I=0;I<Surface.Width*Surface.Width;++I){const auto P=Surface.Center(I);Ground T=Ground::Open;if(L==0)T=Surface.Blocked[I]?Ground::Bedrock:Ground::Open;
-    if(L==1){T=(std::abs(P.X)<1200||std::abs(P.Y)<1200||std::abs(P.Y+3000)<750)?Ground::Open:Ground::Rock;if(P.X>8500&&P.Y>2000&&P.Y<6000)T=Ground::Bedrock;}
+    if(L==1){T=(std::abs(P.X)<1200||std::abs(P.Y)<1200||std::abs(P.Y+3000)<750||(mirrored&&std::abs(P.Y-3000)<750))?Ground::Open:Ground::Rock;if(P.X>8500&&P.Y>2000&&P.Y<6000)T=Ground::Bedrock;}
     if(L==2){T=Ground::Void;for(auto C:{NavPoint{-6000,6000},NavPoint{5000,-5000},NavPoint{4500,4500}}){const int64_t X=P.X-C.X,Y=P.Y-C.Y;if(X*X+Y*Y<2600*2600)T=Ground::Asteroid;}}
     W.Tiles[L][I]=T;}W.Rebuild(L);}
   // Native actor references are assigned by the development scenario setup.

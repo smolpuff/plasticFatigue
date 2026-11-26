@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "recorded_utc": "2026-11-25T08:58:17.0341502Z",
+  "started_utc": "2026-11-25T08:57:21.5001083Z",
+  "artifacts": "Evidence/Runs/lan-20261125T085721500",
+  "inner_exe_sha256": "c3b61fef923090afe5d4ee5dd889672ec4882b260d50b06c87d32375858dc281",
+  "rendered_processes": 2,
+  "menu_host_join": true,
+  "both_players_build_and_produce": true,
+  "three_layer_movement": true,
+  "foreign_arm_recovery_and_combat": false,
+  "mirror_faction_defaults": true,
+  "ownership_enforced": true,
+  "reports": [
+    {
+      "passed": true,
+      "player": 0,
+      "tick": 1251,
+      "hash": "1693664383636684",
+      "stage": 8,
+      "menu_host_join": true,
+      "both_players_build_and_produce": true,
+      "three_layer_movement": true,
+      "foreign_arm_recovery_and_combat": false,
+      "ownership_enforced": true,
+      "accepted": 11,
+      "rejected": 1
+    },
+    {
+      "passed": true,
+      "player": 1,
+      "tick": 1251,
+      "hash": "1693664383636684",
+      "stage": 8,
+      "menu_host_join": true,
+      "both_players_build_and_produce": true,
+      "three_layer_movement": true,
+      "foreign_arm_recovery_and_combat": false,
+      "ownership_enforced": true,
+      "accepted": 11,
+      "rejected": 1
+    }
+  ],
+  "scope": "Real rendered packaged host and client on TCP loopback; LAN UI implemented, separate-machine LAN/router, internet/EOS, reconnect and 4/8 players remain unqualified"
+}

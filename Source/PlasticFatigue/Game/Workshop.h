@@ -19,7 +19,7 @@ struct Workshop {
  struct Job {uint8_t Kind=0;uint32_t Target=0;}; // pickup, deliver
  uint32_t NextId=1;std::map<uint32_t,Component> Parts;std::map<uint32_t,Work> Factories,Research;
  std::map<uint32_t,Job> Jobs;std::array<std::set<Recipe>,8> Known;
- bool Knows(uint8_t Owner,uint8_t NativeSlot,Recipe R)const{return Owner<8&&PartCatalog::Valid(R.Type,R.Slot)&&((PartCatalog::Starter(R.Type)&&R.Slot==NativeSlot)||Known[Owner].contains(R));}
+ bool Knows(uint8_t Owner,uint8_t NativeSlot,Recipe R)const{return Owner<8&&PartCatalog::Valid(R.Type,R.Slot)&&((PartCatalog::Starter(R.Type,NativeSlot)&&R.Slot==NativeSlot)||Known[Owner].contains(R));}
  const Component* Cargo(uint32_t Truck)const{for(const auto& P:Parts)if(P.second.Carrier==Truck)return &P.second;return nullptr;}
  const Component* Find(uint32_t Id)const{auto I=Parts.find(Id);return I==Parts.end()?nullptr:&I->second;}
  uint32_t Add(Recipe R,uint8_t Owner,uint8_t Layer,int X,int Y){const auto* D=EntityTypeCatalog::Parameters(R.Type,R.Slot);if(!PartCatalog::Valid(R.Type,R.Slot)||Owner>8||Layer>2||NextId>=1000000||Parts.size()>=16384)return 0;const auto Id=NextId++;Parts.emplace(Id,Component{Id,R,Owner,Layer,X,Y,D->MaximumHealth,0,0});return Id;}

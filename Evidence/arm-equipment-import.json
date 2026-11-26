@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Katana",
+    "slots": [
+      "Rubber",
+      "Gunmetal",
+      "Steel",
+      "Warning"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      1787,
+      971,
+      476,
+      194
+    ],
+    "bounds_error_cm": 9.5367431640625e-06
+  },
+  {
+    "name": "Axe",
+    "slots": [
+      "Rubber",
+      "Gunmetal",
+      "Steel",
+      "Warning",
+      "Paint_Blue"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2857,
+      1393,
+      568,
+      216
+    ],
+    "bounds_error_cm": 1.049041748046875e-05
+  },
+  {
+    "name": "KShield",
+    "slots": [
+      "Steel",
+      "Rubber",
+      "Gunmetal",
+      "Paint_Blue",
+      "Paint_White",
+      "Warning"
+    ],
+    "nanite": true,
+    "lod_vertices": [
+      2782,
+      1411,
+      512,
+      224
+    ],
+    "bounds_error_cm": 3.5762786865234375e-06
+  },
+  {
+    "name": "EnergyShield",
+    "slots": [
+      "Steel",
+      "Rubber",
+      "Gunmetal",
+      "Optics",
+      "Paint_Blue",
+      "Shield"
+    ],
+    "nanite": false,
+    "lod_vertices": [
+      40911,
+      24225,
+      8685,
+      2898
+    ],
+    "bounds_error_cm": 7.62939453125e-06
+  }
+]

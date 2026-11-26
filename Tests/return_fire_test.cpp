@@ -47,5 +47,31 @@ int main()
     CHECK(Send(M,0,1,Order::Target,0,0,3)==Result::Accepted);
     for(int T=0;T<90;++T)M.Step();
     CHECK(!M.Find(3)->ReturningFire&&!M.Find(3)->Target);
+    // A scouted enemy can be shot beyond its own 2400cm sight radius.
+    // The actual hit must still let an AI defender identify and shoot its source.
+    M=Scenario();M.SetPlayerControlled(1);
+    const auto Attacker=M.AddDevelopmentCombot(1,0,0);
+    const auto Defender=M.AddDevelopmentCombot(0,3000,0,1);
+    CHECK(Attacker&&Defender);
+    auto& Positions=const_cast<FatigueMatch::World&>(M.Positions());
+    for(const auto& E:M.Objects())if(E.first!=Attacker&&E.first!=Defender)Positions.SetPosition(E.first,-9000,-9000);
+    Positions.SetPosition(2,3000,1800);auto& TestDiscovery=const_cast<ExplorationState&>(M.ExplorationData(FatigueMatch::Layer::Surface));std::fill(TestDiscovery.Owners.begin(),TestDiscovery.Owners.end(),uint8_t(0));M.Step();
+    CHECK(M.VisibleTo(0,Defender)&&!M.VisibleTo(1,Attacker));
+    const auto AI=M.Battle().Index(Attacker),DI=M.Battle().Index(Defender);
+    const auto InitialHP=M.Battle().World.Fighters[AI].Health;
+    CHECK(Send(M,0,Attacker,Order::Target,0,0,Defender)==Result::Accepted);
+    for(int T=0;T<90&&!M.Find(Defender)->ReturningFire;++T)M.Step();
+    CHECK(M.Find(Defender)->ReturningFire&&M.Find(Defender)->Target==Attacker);
+    CHECK(!M.VisibleTo(1,Attacker));
+    MatchState AIReplay;CHECK(AIReplay.Load(M.Save())&&AIReplay.Hash()==M.Hash());
+    for(int T=0;T<120;++T){M.Step();AIReplay.Step();CHECK(M.Hash()==AIReplay.Hash());}
+    const auto& HitPlayer=M.Battle().World.Fighters[AI];
+    CHECK(M.Battle().World.Fighters[DI].Shots>0&&HitPlayer.Health[0]<InitialHP[0]);
+    CHECK(!M.Battle().World.Fighters[DI].Held); // Ending defensive fire must not permanently freeze the AI.
+    CHECK(HitPlayer.Health[3]==InitialHP[3]&&HitPlayer.HealthFraction()<1.f);
+    CHECK(Positions.Find(Defender)->X==3000&&Positions.Find(Defender)->Y==0);
+    CHECK(!M.Find(2)->Target); // The player's uninvolved scout never auto-acquires.
+    CombatSample::Fighter Dead;Dead.HullHealth=0;CHECK(Dead.HealthFraction()==0.f);
     std::puts("PASS impact-triggered return fire, stationary defense, no spontaneous attack/chase, move/target priority and snapshot continuation");
+    std::puts("PASS AI return fire beyond sight after actual hit, real player limb damage, aggregate health bar and AI save continuation");
 }

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "packaged": false,
+  "binary_sha256": "35c99f0f0d2edcc79155d32cd95ad752398205995d5067ace856b8856a503686",
+  "artifacts": "C:\\Users\\canad\\dev\\plasticFatigue\\Evidence\\Runs\\arm-equipment-20261120T201216179",
+  "report": {
+    "passed": true,
+    "stage": 9,
+    "detail": "two ordered assemblies; four mounted meshes; both selected blades attacked; ejected axe retained its mesh",
+    "units": [
+      29,
+      30
+    ]
+  }
+}

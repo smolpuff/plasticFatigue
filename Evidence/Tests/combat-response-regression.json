@@ -1,0 +1,16 @@
+{
+  "source": "Executed combat_balance_probe before/after return-fire correction",
+  "before": {
+    "range_cm": 3000,
+    "player_component_damage_over_180_ticks": 0,
+    "red_enemy_shots": 0
+  },
+  "after": {
+    "range_cm": 3000,
+    "player_component_damage_over_180_ticks": 36,
+    "red_enemy_shots": 1
+  },
+  "damage_health_cooldown_values_changed": false,
+  "balance_tuning": "DEFERRED_BY_DIRECTOR",
+  "focused_regression_source": "Tests/return_fire_test.cpp"
+}
